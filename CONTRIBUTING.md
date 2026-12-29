@@ -1,0 +1,137 @@
+# Contributing to Tarsier.js
+
+Thanks for your interest in Tarsier.js! The project is in its initial scaffolding phase: the
+monorepo structure, configuration, and placeholder modules are in place, and the next step is
+implementing the Phase 1 foundation packages. Contributions that follow the rules below are
+welcome.
+
+By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
+
+## Prerequisites
+
+- Node.js `^22.22.0 || ^24.0.0 || >=26.0.0`
+- npm `>=10.9.3`
+- Use **npm** only. Do not add pnpm, Yarn, or Bun lockfiles, and do not add Docker configuration.
+
+## Getting started
+
+```sh
+npm install
+npm run build
+npm run typecheck
+npm test
+npm run lint
+npm run format:check
+```
+
+`npm install` uses npm workspaces (`packages/*` and `examples/*`). Workspace packages are linked
+into `node_modules/@tarsier/*`; internal dependencies use the `"*"` range, which npm resolves to the
+local workspace package.
+
+## Development priorities
+
+Do not start later-phase features before the foundation exists:
+
+1. **Phase 1 — Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
+2. **Phase 2 — Compilation:** `@tarsier/compiler`
+3. **Phase 3 — Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
+   `@tarsier/devtools`
+4. **Phase 4 — Server rendering:** `@tarsier/server-renderer`
+
+## Repository conventions
+
+### TypeScript and ESM
+
+- All framework source is TypeScript (`.ts`, or `.tsx` for JSX examples/components).
+- All packages are ESM (`"type": "module"`). Relative imports in package source use `.js`
+  extensions, for example `import { createSignal } from './signal/create-signal.js'`.
+- `tsconfig.base.json` enables strict mode plus `noImplicitAny`, `strictNullChecks`,
+  `strictFunctionTypes`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
+  `noImplicitOverride`, `noFallthroughCasesInSwitch`, `useUnknownInCatchVariables`,
+  `forceConsistentCasingInFileNames`, `verbatimModuleSyntax`, `isolatedModules`,
+  `noUnusedLocals`, `noUnusedParameters`, and `noImplicitReturns`.
+- Do not use `any` in public APIs. Use `unknown` when the type is not known.
+- Keep comments useful: a short file-level comment explaining each module's responsibility.
+
+### Placeholders must fail loudly
+
+- Unimplemented functions throw an `Error` whose message names the package and function, for
+  example `@tarsier/reactivity: createSignal() is not implemented yet.`
+- Never return fake data, silently do nothing, or claim success when a feature is not implemented.
+- Tests for scaffold behaviour assert that placeholders throw; planned behaviour is recorded with
+  `it.todo(...)` until it is implemented.
+- Scripts in `scripts/` throw until they do real work. Release automation stays disabled until the
+  packages are publishable.
+
+### Architecture rules
+
+- **Dependency direction:** `@tarsier/reactivity` → `@tarsier/core` → `@tarsier/runtime-dom`.
+  Never import a higher-level package from a lower-level one.
+- **No cycles.** Check new dependencies against the graph in the README and each package README.
+- **Single ownership implementation.** `@tarsier/reactivity` owns ownership and cleanup. Core's
+  `src/ownership/index.ts` and `src/lifecycle/on-cleanup.ts` must remain re-exports (or thin
+  framework adapters that delegate), never a second implementation.
+- **Core is platform-neutral.** `createApp` receives a `RendererAdapter` from `AppOptions`; core
+  must not import `@tarsier/runtime-dom` or browser-only runtime APIs.
+- **SSR is browser-free.** `@tarsier/server-renderer` depends only on `@tarsier/core` and is
+  type-checked without the `DOM` library.
+- **Compiler uses TypeScript.** Use the TypeScript compiler API for parsing and transforms instead
+  of reimplementing a parser or type checker.
+- **Keep packages focused.** Do not add dependencies that belong to another package.
+
+### JSX
+
+- The automatic runtime is configured with `"jsx": "react-jsx"` and
+  `"jsxImportSource": "@tarsier/core"`.
+- Runtime entry points are `@tarsier/core/jsx-runtime` and `@tarsier/core/jsx-dev-runtime`.
+- The `JSX` namespace is module-scoped and exported from the runtime modules. Do not add `any` to
+  public JSX types.
+- Do not claim JSX expressions are reactive until the compiler and runtime implement and test that
+  behaviour.
+
+### Tests and type tests
+
+- Vitest + Happy DOM: `packages/*/tests/*.test.ts` and `tests/integration/*.test.tsx`.
+- Type tests: `tests/type-tests/*.test-d.ts`, type-checked with `tsc -p tests/tsconfig.json` and
+  executed by Vitest typecheck mode.
+- `npm test` builds packages first because integration and type tests import the built `dist/`
+  entry points.
+- Add tests with every behaviour change. Replace `it.todo` entries with real assertions as features
+  land, and keep the negative placeholder tests only while a placeholder still exists.
+
+### Formatting and linting
+
+```sh
+npm run format       # Prettier write
+npm run format:check # Prettier check (used in CI)
+npm run lint         # ESLint flat config
+```
+
+## Changesets
+
+Public packages are versioned with [Changesets](https://github.com/changesets/changesets). When you
+change a package in a way that should affect its released version, add a changeset:
+
+```sh
+npm run changeset
+```
+
+Packages are currently `0.0.0` placeholders and the release workflow is disabled; changesets are
+still recorded so the first real release has accurate notes. Private examples are not published.
+
+## Pull request checklist
+
+- [ ] The change belongs to the current phase priority (or fixes scaffolding/tooling).
+- [ ] `npm run build`, `npm run typecheck`, `npm test`, `npm run lint`, and `npm run format:check`
+      pass.
+- [ ] No dependency cycles or architecture-rule violations were introduced.
+- [ ] Unimplemented paths throw clear errors; no fake success behaviour was added.
+- [ ] Public API types contain no `any`.
+- [ ] Documentation (package README, docs page) is updated and does not describe unimplemented
+      features as working.
+- [ ] A changeset was added when a publishable package changed.
+
+## Reporting issues
+
+Open an issue at <https://github.com/jobet1995/tarsierjs/issues> with reproduction steps, expected
+behaviour, and the exact commands you ran.

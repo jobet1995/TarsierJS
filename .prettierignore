@@ -1,0 +1,13 @@
+# Dependencies and generated build output
+node_modules
+dist
+coverage
+*.tsbuildinfo
+
+# Generated lockfile and caches
+package-lock.json
+docs/.vitepress/cache
+docs/.vitepress/dist
+
+# Long-form legal text
+LICENSE

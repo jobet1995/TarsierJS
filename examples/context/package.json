@@ -1,0 +1,22 @@
+{
+  "name": "@tarsier-examples/context",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Context propagation example application for Tarsier.js (placeholder).",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@tarsier/core": "*",
+    "@tarsier/runtime-dom": "*"
+  },
+  "devDependencies": {
+    "@tarsier/compiler": "*",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6"
+  }
+}

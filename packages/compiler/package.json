@@ -1,0 +1,63 @@
+{
+  "name": "@tarsier/compiler",
+  "version": "0.0.0",
+  "description": "JSX compilation, AST transforms, static analysis, and code generation for Tarsier.js, built on the TypeScript compiler API.",
+  "license": "MIT",
+  "author": "Jobet P. Casquejo",
+  "homepage": "https://github.com/jobet1995/tarsierjs#readme",
+  "bugs": {
+    "url": "https://github.com/jobet1995/tarsierjs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jobet1995/tarsierjs.git",
+    "directory": "packages/compiler"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/plugins/vite-plugin.d.ts",
+      "import": "./dist/plugins/vite-plugin.js",
+      "default": "./dist/plugins/vite-plugin.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "clean": "tsc -b --clean tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "vite": "^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "tarsierjs",
+    "compiler",
+    "jsx",
+    "vite-plugin",
+    "typescript"
+  ]
+}

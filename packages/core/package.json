@@ -1,0 +1,60 @@
+{
+  "name": "@tarsier/core",
+  "version": "0.0.0",
+  "description": "Public framework APIs, components, automatic JSX runtime, context, and application interfaces for Tarsier.js.",
+  "license": "MIT",
+  "author": "Jobet P. Casquejo",
+  "homepage": "https://github.com/jobet1995/tarsierjs#readme",
+  "bugs": {
+    "url": "https://github.com/jobet1995/tarsierjs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jobet1995/tarsierjs.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./jsx-runtime": {
+      "types": "./dist/jsx-runtime/index.d.ts",
+      "import": "./dist/jsx-runtime/index.js",
+      "default": "./dist/jsx-runtime/index.js"
+    },
+    "./jsx-dev-runtime": {
+      "types": "./dist/jsx-dev-runtime/index.d.ts",
+      "import": "./dist/jsx-dev-runtime/index.js",
+      "default": "./dist/jsx-dev-runtime/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "clean": "tsc -b --clean tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@tarsier/reactivity": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "tarsierjs",
+    "ui-framework",
+    "jsx",
+    "jsx-runtime",
+    "reactivity"
+  ]
+}

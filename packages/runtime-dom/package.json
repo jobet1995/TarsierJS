@@ -1,0 +1,51 @@
+{
+  "name": "@tarsier/runtime-dom",
+  "version": "0.0.0",
+  "description": "Browser DOM renderer for Tarsier.js that mounts component trees and updates individual nodes through reactive bindings.",
+  "license": "MIT",
+  "author": "Jobet P. Casquejo",
+  "homepage": "https://github.com/jobet1995/tarsierjs#readme",
+  "bugs": {
+    "url": "https://github.com/jobet1995/tarsierjs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jobet1995/tarsierjs.git",
+    "directory": "packages/runtime-dom"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "clean": "tsc -b --clean tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@tarsier/core": "*",
+    "@tarsier/reactivity": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "tarsierjs",
+    "dom",
+    "renderer",
+    "fine-grained-reactivity",
+    "runtime"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/reactivity" },
+    { "path": "./packages/core" },
+    { "path": "./packages/runtime-dom" },
+    { "path": "./packages/compiler" },
+    { "path": "./packages/router" },
+    { "path": "./packages/server-renderer" },
+    { "path": "./packages/cli" },
+    { "path": "./packages/devtools" },
+    { "path": "./packages/testing" }
+  ]
+}

@@ -1,0 +1,52 @@
+name: Release
+
+# Placeholder release workflow.
+#
+# TODO(Phase 4+): enable Changesets-based publishing once the Phase 1 packages
+# are implemented and tested. The job below is intentionally disabled with
+# `if: ${{ false }}` so a manual run can never claim a successful release.
+# When ready:
+#   1. remove the job-level `if` guard
+#   2. run `changeset version` (or changesets/action) on main
+#   3. publish with `npm publish --provenance --access public` (or changesets/action)
+#   4. create git tags and GitHub releases from the Changesets output
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  release:
+    name: Release (disabled placeholder)
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build, type-check, and test
+        run: |
+          npm run build
+          npm run typecheck
+          npm test
+
+      # Placeholder step: only reached after the job guard is removed and the
+      # real publishing steps are implemented.
+      - name: Publish with Changesets (not implemented)
+        run: |
+          echo "Release automation is not implemented yet. No packages were published."
+          exit 1

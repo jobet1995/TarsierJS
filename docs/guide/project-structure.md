@@ -1,0 +1,64 @@
+---
+title: Project structure
+---
+
+# Project structure
+
+Tarsier.js is an npm workspaces monorepo. All framework code is written in TypeScript and
+distributed as ESM packages with declaration files.
+
+```text
+tarsierjs/
+├── packages/          # Nine @tarsier/* ESM packages
+├── examples/          # Six standalone example applications (placeholders)
+├── docs/              # VitePress documentation (this site)
+├── tests/             # Integration, type, fixture, e2e, and benchmark placeholders
+├── scripts/           # Build/release orchestration placeholders
+├── .changeset/        # Changesets configuration
+└── .github/workflows/ # CI, test, build, and release (disabled) workflows
+```
+
+## Packages and phases
+
+| Package                    | Responsibility                                        | Phase |
+| -------------------------- | ----------------------------------------------------- | ----- |
+| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching | 1     |
+| `@tarsier/core`            | Public APIs, components, JSX runtime, context, app    | 1     |
+| `@tarsier/runtime-dom`     | Direct browser DOM renderer                           | 1     |
+| `@tarsier/compiler`        | TypeScript compiler API based JSX compilation         | 2     |
+| `@tarsier/testing`         | Render helpers and matchers for tests                 | 3     |
+| `@tarsier/router`          | Client-side routing                                   | 3     |
+| `@tarsier/cli`             | Project scaffolding and dev commands                  | 3     |
+| `@tarsier/devtools`        | Inspection, timeline, and performance tooling         | 3     |
+| `@tarsier/server-renderer` | Platform-neutral SSR and hydration                    | 4     |
+
+## Dependency direction
+
+```text
+@tarsier/reactivity
+        ↑
+    @tarsier/core
+        ↑
+ @tarsier/runtime-dom
+
+@tarsier/compiler ──► typescript (compiler API)
+@tarsier/router          ──► @tarsier/core, @tarsier/runtime-dom
+@tarsier/server-renderer ──► @tarsier/core (no browser-only DOM APIs)
+@tarsier/testing         ──► @tarsier/core, @tarsier/runtime-dom
+@tarsier/devtools        ──► @tarsier/core, @tarsier/reactivity
+@tarsier/cli             ──► development/build tooling
+```
+
+Rules enforced by review (and planned for `scripts/verify-packages.ts`):
+
+- `@tarsier/reactivity` owns the only ownership and cleanup implementation; core only re-exports it.
+- `@tarsier/core` never imports `@tarsier/runtime-dom`; the renderer adapter boundary lives in
+  `AppOptions`.
+- No circular package dependencies.
+- SSR code never imports browser-only DOM APIs.
+
+## TODO
+
+- [ ] Implement `scripts/verify-packages.ts` to check exports, manifests, and the dependency graph
+      automatically.
+- [ ] Generate this package table from package manifests if it starts drifting.
