@@ -4,13 +4,13 @@ title: Forms & validation
 
 # Forms & validation
 
-`@jobet1995/forms` treats forms as typed reactive state: values, per-field state, validation, and
+`@tarsierjs/forms` treats forms as typed reactive state: values, per-field state, validation, and
 submission flow through signals, so field bindings can update only the DOM nodes that changed.
 
 ## Usage
 
 ```ts
-import { createForm, email, minLength, required } from '@jobet1995/forms';
+import { createForm, email, minLength, required } from '@tarsierjs/forms';
 
 interface ContactForm {
   name: string;
@@ -79,7 +79,7 @@ Types: `Form`, `FormOptions`, `FormValues`, `FieldName`, `FieldState`, `Validato
 - Validators return a structured `ValidationResult` (`{ valid: true }` or
   `{ valid: false, message }`); built-in validators never throw for invalid input.
 - The package has no DOM or Node dependencies, so it also works during server rendering. `onSubmit`
-  can compose with `@jobet1995/data` clients or server handlers.
+  can compose with `@tarsierjs/data` clients or server handlers.
 
 ## See also
 

@@ -1,7 +1,7 @@
-// Public ownership re-exports for @jobet1995/core.
+// Public ownership re-exports for @tarsierjs/core.
 //
-// @jobet1995/reactivity owns the authoritative ownership and cleanup
+// @tarsierjs/reactivity owns the authoritative ownership and cleanup
 // implementation. Core exposes it publicly and may add thin framework-facing
 // adapters here later; it must never contain a second implementation.
-export { createRoot, getOwner, onCleanup, runWithOwner } from '@jobet1995/reactivity';
-export type { Owner } from '@jobet1995/reactivity';
+export { createRoot, getOwner, onCleanup, runWithOwner } from '@tarsierjs/reactivity';
+export type { Owner } from '@tarsierjs/reactivity';

@@ -10,38 +10,38 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 
 ### Added
 
-- **Foundation:** `@jobet1995/reactivity` (signals, effects, eager memos, ownership,
-  batching, cleanup, `untrack`), `@jobet1995/core` (JSX runtime and descriptors, components, context,
-  `onMount`/`onCleanup`, app boundary), and `@jobet1995/runtime-dom` (anchor-based direct DOM renderer,
+- **Foundation:** `@tarsierjs/reactivity` (signals, effects, eager memos, ownership,
+  batching, cleanup, `untrack`), `@tarsierjs/core` (JSX runtime and descriptors, components, context,
+  `onMount`/`onCleanup`, app boundary), and `@tarsierjs/runtime-dom` (anchor-based direct DOM renderer,
   attributes, events, directives, refs, fine-grained dynamic bindings, hydration hook).
-- **Compilation:** `@jobet1995/compiler` with TypeScript compiler API parsing, JSX/TS
+- **Compilation:** `@tarsierjs/compiler` with TypeScript compiler API parsing, JSX/TS
   transforms, `.trs` SFC parsing and compilation, scoped CSS via `data-tarsier-scope`, reactive
   thunk transform, static/dynamic JSX analysis, code generation with inline source maps,
-  diagnostics, and the `@jobet1995/compiler/vite` plugin for `.trs`, `.trx`, `.tsx`, and `.trc`.
-- **Developer experience:** `@jobet1995/router` (routes, nested matching, params, redirects,
-  guards, history adapter, `Link`, `RouterView`), `@jobet1995/testing` (`render`, `cleanup`, `screen`,
-  events, matcher types), `@jobet1995/cli` (`start`, `create`, `dev`, `build`, `preview`, `check`,
-  `generate`, project templates and generators), and `@jobet1995/devtools` (inspector, component tree, signal
+  diagnostics, and the `@tarsierjs/compiler/vite` plugin for `.trs`, `.trx`, `.tsx`, and `.trc`.
+- **Developer experience:** `@tarsierjs/router` (routes, nested matching, params, redirects,
+  guards, history adapter, `Link`, `RouterView`), `@tarsierjs/testing` (`render`, `cleanup`, `screen`,
+  events, matcher types), `@tarsierjs/cli` (`start`, `create`, `dev`, `build`, `preview`, `check`,
+  `generate`, project templates and generators), and `@tarsierjs/devtools` (inspector, component tree, signal
   inspector, timeline, performance monitor, bridge).
-- **Server rendering, content, and data:** `@jobet1995/server-renderer` (`renderToString`,
+- **Server rendering, content, and data:** `@tarsierjs/server-renderer` (`renderToString`,
   `renderToStream`, `escapeHtml`, `serializeState`, `hydrate` with mismatch reporting and recovery),
-  `@jobet1995/content` (collections of `.trm`/`.md` files, YAML frontmatter parser, GFM Markdown
+  `@tarsierjs/content` (collections of `.trm`/`.md` files, YAML frontmatter parser, GFM Markdown
   compiler, filesystem loader, typed queries, deterministic search index with serialization), and
-  `@jobet1995/data` (REST and GraphQL clients, shared TTL request cache with in-flight deduplication,
+  `@tarsierjs/data` (REST and GraphQL clients, shared TTL request cache with in-flight deduplication,
   platform-neutral fetch contract, structured client errors).
-- **Application features:** `@jobet1995/forms` (reactive form controller, dirty/touched
-  tracking, sync/async validators, built-in validators), `@jobet1995/i18n` (reactive locale signal,
-  fallback lookup, interpolation, plural/select formatting), `@jobet1995/head` (keyed head entries,
-  title templates, escaped SSR rendering), `@jobet1995/server` (REST router, GraphQL handler,
-  middleware composition, request dispatch), `@jobet1995/auth` (sessions, PBKDF2-SHA256 hasher,
-  OAuth with state and PKCE S256), `@jobet1995/store` (named reactive stores with subscriptions),
-  `@jobet1995/realtime` (reactive WebSocket and SSE clients with reconnects), and `@jobet1995/config`
+- **Application features:** `@tarsierjs/forms` (reactive form controller, dirty/touched
+  tracking, sync/async validators, built-in validators), `@tarsierjs/i18n` (reactive locale signal,
+  fallback lookup, interpolation, plural/select formatting), `@tarsierjs/head` (keyed head entries,
+  title templates, escaped SSR rendering), `@tarsierjs/server` (REST router, GraphQL handler,
+  middleware composition, request dispatch), `@tarsierjs/auth` (sessions, PBKDF2-SHA256 hasher,
+  OAuth with state and PKCE S256), `@tarsierjs/store` (named reactive stores with subscriptions),
+  `@tarsierjs/realtime` (reactive WebSocket and SSE clients with reconnects), and `@tarsierjs/config`
   (typed env parsing with public-prefix filtering and no ambient `process.env` access).
-- **Ecosystem and platform:** `@jobet1995/ui` (accessible headless `Dialog`, `Menu`, `Tabs`,
-  `Tooltip`, `Switch`), `@jobet1995/motion` (CSS-driven `Presence` with reduced-motion support),
-  `@jobet1995/image` (`Image` plus deterministic build-time optimization planning), `@jobet1995/pwa`
-  (manifest validation, service worker generation, browser registration), `@jobet1995/adapters`
-  (`./node` and `./fetch` subpaths for `@jobet1995/server`), and `@jobet1995/language-server` (document
+- **Ecosystem and platform:** `@tarsierjs/ui` (accessible headless `Dialog`, `Menu`, `Tabs`,
+  `Tooltip`, `Switch`), `@tarsierjs/motion` (CSS-driven `Presence` with reduced-motion support),
+  `@tarsierjs/image` (`Image` plus deterministic build-time optimization planning), `@tarsierjs/pwa`
+  (manifest validation, service worker generation, browser registration), `@tarsierjs/adapters`
+  (`./node` and `./fetch` subpaths for `@tarsierjs/server`), and `@tarsierjs/language-server` (document
   lifecycle, diagnostics, completions, symbols, definitions; LSP transport planned).
 - **Tarsier file types and editor support:** `.trs` components, `.trx` modules, `.trm` Markdown
   content, and `.trc` config, each with its own Tarsier family logo (`.trs` amber `<>`, `.trx`
@@ -87,6 +87,6 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 - Orchestration scripts in `scripts/` remain placeholders and throw; root scripts call `tsc -b`,
   Vitest, ESLint, and Prettier directly.
 - Planned follow-ups: CLI loading of `tarsier.config.trc`, an LSP transport/client for
-  `@jobet1995/language-server`, Playwright E2E and benchmark suites, coverage reporting, published
+  `@tarsierjs/language-server`, Playwright E2E and benchmark suites, coverage reporting, published
   package smoke tests, Deno JSX configuration docs, and in-place server DOM reuse during hydration
   (currently hydration compares markup, reports mismatches, and mounts client DOM after recovery).

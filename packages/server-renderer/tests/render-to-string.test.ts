@@ -1,7 +1,7 @@
 // @vitest-environment node
 
-import { createContext, onCleanup, onMount, useContext } from '@jobet1995/core';
-import { Fragment, jsx, jsxs } from '@jobet1995/core/jsx-runtime';
+import { createContext, onCleanup, onMount, useContext } from '@tarsierjs/core';
+import { Fragment, jsx, jsxs } from '@tarsierjs/core/jsx-runtime';
 import { describe, expect, it } from 'vitest';
 import { escapeHtml, renderToString, serializeState } from '../src/index.js';
 

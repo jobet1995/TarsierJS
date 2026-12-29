@@ -1,4 +1,4 @@
-// Public type re-exports for @jobet1995/image.
+// Public type re-exports for @tarsierjs/image.
 
 export type {
   ImageFormat,

@@ -1,4 +1,4 @@
-// Public entry point for @jobet1995/auth.
+// Public entry point for @tarsierjs/auth.
 //
 // Sessions, password hashing, and OAuth providers.
 export { createAuth } from './session/create-auth.js';

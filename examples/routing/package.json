@@ -12,12 +12,12 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@jobet1995/core": "*",
-    "@jobet1995/router": "*",
-    "@jobet1995/runtime-dom": "*"
+    "@tarsierjs/core": "*",
+    "@tarsierjs/router": "*",
+    "@tarsierjs/runtime-dom": "*"
   },
   "devDependencies": {
-    "@jobet1995/compiler": "*",
+    "@tarsierjs/compiler": "*",
     "typescript": "~6.0.3",
     "vite": "^8.4.6"
   }

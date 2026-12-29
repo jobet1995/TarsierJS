@@ -5,24 +5,24 @@ title: Installation
 # Installation
 
 ::: warning Not published yet
-All packages are implemented in this workspace, but the `@jobet1995/*` packages are still `0.1.0` and
+All packages are implemented in this workspace, but the `@tarsierjs/*` packages are still `0.1.0` and
 are **not published to npm** yet. The registry install commands below become available once
 packages are released; until then, use the workspace examples or link local packages.
 :::
 
 ## Supported package managers and runtimes
 
-Every `@jobet1995/*` package is a standard ESM package with conditional `exports` (`types`, `import`,
+Every `@tarsierjs/*` package is a standard ESM package with conditional `exports` (`types`, `import`,
 `default`). Once published, the same packages install with npm, pnpm, Yarn, Bun, and Deno — no
 package-manager-specific shim or build is required.
 
 | Tool | Install app packages                                      | Add the CLI (dev dependency)            |
 | ---- | --------------------------------------------------------- | --------------------------------------- |
-| npm  | `npm install @jobet1995/core @jobet1995/runtime-dom`      | `npm install --save-dev @jobet1995/cli` |
-| pnpm | `pnpm add @jobet1995/core @jobet1995/runtime-dom`         | `pnpm add --save-dev @jobet1995/cli`    |
-| Yarn | `yarn add @jobet1995/core @jobet1995/runtime-dom`         | `yarn add --dev @jobet1995/cli`         |
-| Bun  | `bun add @jobet1995/core @jobet1995/runtime-dom`          | `bun add --dev @jobet1995/cli`          |
-| Deno | `deno add npm:@jobet1995/core npm:@jobet1995/runtime-dom` | `deno add npm:@jobet1995/cli`           |
+| npm  | `npm install @tarsierjs/core @tarsierjs/runtime-dom`      | `npm install --save-dev @tarsierjs/cli` |
+| pnpm | `pnpm add @tarsierjs/core @tarsierjs/runtime-dom`         | `pnpm add --save-dev @tarsierjs/cli`    |
+| Yarn | `yarn add @tarsierjs/core @tarsierjs/runtime-dom`         | `yarn add --dev @tarsierjs/cli`         |
+| Bun  | `bun add @tarsierjs/core @tarsierjs/runtime-dom`          | `bun add --dev @tarsierjs/cli`          |
+| Deno | `deno add npm:@tarsierjs/core npm:@tarsierjs/runtime-dom` | `deno add npm:@tarsierjs/cli`           |
 
 Notes:
 
@@ -30,19 +30,19 @@ Notes:
   `npm:` specifiers:
 
   ```ts
-  import { createApp } from 'npm:@jobet1995/core';
+  import { createApp } from 'npm:@tarsierjs/core';
   ```
 
 - **Yarn:** Yarn Classic and Yarn Berry both install the same registry packages; module resolution
   uses each package's `exports` map and `types`.
-- **CLI:** `@jobet1995/cli` implements `start`, `create`, `dev`, `build`, `preview`, `check`, and
+- **CLI:** `@tarsierjs/cli` implements `start`, `create`, `dev`, `build`, `preview`, `check`, and
   `generate`; once published its `tarsier` binary runs through the usual manager runners
   (`npx tarsier`, `pnpm exec tarsier`, `yarn tarsier`, `bun run tarsier`). `tarsier start <project>`
   scaffolds a new project if needed and starts it with Vite. In this repository you can run it from
   `packages/cli/dist/cli.js` after `npm run build`. Deno CLI execution will be covered by release
   smoke tests.
-- **`@jobet1995/adapters`** has no root entry point; import `@jobet1995/adapters/node` or
-  `@jobet1995/adapters/fetch` (through `npm:` specifiers in Deno when importing directly). See the
+- **`@tarsierjs/adapters`** has no root entry point; import `@tarsierjs/adapters/node` or
+  `@tarsierjs/adapters/fetch` (through `npm:` specifiers in Deno when importing directly). See the
   [Adapters API](/api/adapters).
 
 See [CLI & project commands](/guide/cli) for the full command reference and generated folder
@@ -52,12 +52,12 @@ structure.
 
 | Layer                  | Packages                                                                                                                                                         |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundation             | `@jobet1995/reactivity`, `@jobet1995/core`, `@jobet1995/runtime-dom`                                                                                             |
-| Compilation            | `@jobet1995/compiler`                                                                                                                                            |
-| Developer experience   | `@jobet1995/testing`, `@jobet1995/router`, `@jobet1995/cli`, `@jobet1995/devtools`                                                                               |
-| Server, content & data | `@jobet1995/server-renderer`, `@jobet1995/content`, `@jobet1995/data`                                                                                            |
-| Application features   | `@jobet1995/forms`, `@jobet1995/i18n`, `@jobet1995/head`, `@jobet1995/server`, `@jobet1995/auth`, `@jobet1995/store`, `@jobet1995/realtime`, `@jobet1995/config` |
-| Ecosystem & platform   | `@jobet1995/ui`, `@jobet1995/motion`, `@jobet1995/image`, `@jobet1995/pwa`, `@jobet1995/adapters`, `@jobet1995/language-server`                                  |
+| Foundation             | `@tarsierjs/reactivity`, `@tarsierjs/core`, `@tarsierjs/runtime-dom`                                                                                             |
+| Compilation            | `@tarsierjs/compiler`                                                                                                                                            |
+| Developer experience   | `@tarsierjs/testing`, `@tarsierjs/router`, `@tarsierjs/cli`, `@tarsierjs/devtools`                                                                               |
+| Server, content & data | `@tarsierjs/server-renderer`, `@tarsierjs/content`, `@tarsierjs/data`                                                                                            |
+| Application features   | `@tarsierjs/forms`, `@tarsierjs/i18n`, `@tarsierjs/head`, `@tarsierjs/server`, `@tarsierjs/auth`, `@tarsierjs/store`, `@tarsierjs/realtime`, `@tarsierjs/config` |
+| Ecosystem & platform   | `@tarsierjs/ui`, `@tarsierjs/motion`, `@tarsierjs/image`, `@tarsierjs/pwa`, `@tarsierjs/adapters`, `@tarsierjs/language-server`                                  |
 
 Install any subset with the same command pattern for your package manager. See the
 [Capability map](/guide/capabilities) for every package and export.

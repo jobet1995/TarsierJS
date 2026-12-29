@@ -1,6 +1,6 @@
 // Headless `Switch` primitive.
-import type { ComponentReturn } from '@jobet1995/core';
-import { jsx } from '@jobet1995/core/jsx-runtime';
+import type { ComponentReturn } from '@tarsierjs/core';
+import { jsx } from '@tarsierjs/core/jsx-runtime';
 import type { SwitchProps } from './ui-types.js';
 import { eventKey, type UiKeyboardEvent } from './dom.js';
 

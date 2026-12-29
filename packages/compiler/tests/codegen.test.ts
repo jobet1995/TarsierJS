@@ -17,7 +17,7 @@ describe('codegen', () => {
 
     const code = generateCode(sourceFile);
 
-    expect(code).toContain('@jobet1995/core/jsx-runtime');
+    expect(code).toContain('@tarsierjs/core/jsx-runtime');
     expect(code).toContain('export default function Badge');
     expect(code).not.toContain('interface Props');
     expect(code).not.toContain('<span>');

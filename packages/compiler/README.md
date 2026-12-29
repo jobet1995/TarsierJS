@@ -1,4 +1,4 @@
-# @jobet1995/compiler
+# @tarsierjs/compiler
 
 > TypeScript compiler API transforms, `.trs` single-file components, reactive JSX bindings, and the
 > Tarsier Vite plugin.
@@ -19,7 +19,7 @@
 | `generateCode`        | Emits code with inline source maps and diagnostics helpers                 |
 | `formatDiagnostic`    | Formats compiler diagnostics for CLI/editor output                         |
 
-Vite subpath (`@jobet1995/compiler/vite`):
+Vite subpath (`@tarsierjs/compiler/vite`):
 
 - `tarsierCompilerPlugin(options?)` (also the default export) handles `.trs`, `.trx`, `.tsx`, and
   `.trc`, serves `.trs` styles through a `?tarsier-style.css` virtual module, injects
@@ -33,7 +33,7 @@ plain `.ts`/`.tsx` files keep their normal syntax.
 ## Usage
 
 ```ts
-import { compileSfc, parseSfc } from '@jobet1995/compiler';
+import { compileSfc, parseSfc } from '@tarsierjs/compiler';
 
 const { code, style } = parseSfc(source, 'Counter.trs');
 const output = compileSfc(source, { fileName: 'Counter.trs', dev: true });
@@ -41,7 +41,7 @@ const output = compileSfc(source, { fileName: 'Counter.trs', dev: true });
 
 ```ts
 // vite.config.ts
-import { tarsierCompilerPlugin } from '@jobet1995/compiler/vite';
+import { tarsierCompilerPlugin } from '@tarsierjs/compiler/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({ plugins: [tarsierCompilerPlugin()] });

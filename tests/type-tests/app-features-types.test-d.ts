@@ -1,17 +1,17 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import { createForm, email, required } from '@jobet1995/forms';
-import type { Form, ValidationResult, Validator } from '@jobet1995/forms';
-import { createHead, renderHead } from '@jobet1995/head';
-import type { HeadManager } from '@jobet1995/head';
-import { createI18n, formatMessage } from '@jobet1995/i18n';
-import type { I18n, I18nOptions } from '@jobet1995/i18n';
+import { createForm, email, required } from '@tarsierjs/forms';
+import type { Form, ValidationResult, Validator } from '@tarsierjs/forms';
+import { createHead, renderHead } from '@tarsierjs/head';
+import type { HeadManager } from '@tarsierjs/head';
+import { createI18n, formatMessage } from '@tarsierjs/i18n';
+import type { I18n, I18nOptions } from '@tarsierjs/i18n';
 import {
   composeMiddleware,
   createGraphQLHandler,
   createRestRouter,
   createServer,
-} from '@jobet1995/server';
-import type { ApiHandler, GraphQLHandler, RestRouter, TarsierServer } from '@jobet1995/server';
+} from '@tarsierjs/server';
+import type { ApiHandler, GraphQLHandler, RestRouter, TarsierServer } from '@tarsierjs/server';
 
 describe('application feature types', () => {
   it('types forms and validators', () => {

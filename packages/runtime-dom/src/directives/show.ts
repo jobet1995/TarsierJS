@@ -1,5 +1,5 @@
 // Reactive `show` directive.
-import { createEffect, createRoot } from '@jobet1995/reactivity';
+import { createEffect, createRoot } from '@tarsierjs/reactivity';
 
 /** Reactive visibility source for the `show` directive. */
 export type VisibilitySource = () => boolean;

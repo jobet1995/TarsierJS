@@ -2,7 +2,7 @@
 title: Testing API
 ---
 
-# `@jobet1995/testing` API
+# `@tarsierjs/testing` API
 
 Component rendering, cleanup, queries, and event helpers for DOM test environments such as Happy
 DOM. The package has no runtime dependency on Vitest.
@@ -33,7 +33,7 @@ implement or register matchers itself.
 
 ```tsx
 import { afterEach, expect, test } from 'vitest';
-import { cleanup, click, render, screen } from '@jobet1995/testing';
+import { cleanup, click, render, screen } from '@tarsierjs/testing';
 import Counter from './Counter.trs';
 
 afterEach(cleanup);
@@ -48,7 +48,7 @@ test('increments the counter', () => {
 
 ## Semantics
 
-- `render` mounts through `@jobet1995/runtime-dom` using the container's `ownerDocument`, tracks the
+- `render` mounts through `@tarsierjs/runtime-dom` using the container's `ownerDocument`, tracks the
   render for `cleanup()`, and makes the container the "active" container for `screen` queries.
   Auto-created containers are removed from `document.body` on unmount; explicit containers are left
   in place.

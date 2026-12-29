@@ -1,4 +1,4 @@
-# @jobet1995/store
+# @tarsierjs/store
 
 > Named reactive global stores built on Tarsier.js signals.
 
@@ -13,7 +13,7 @@ Types: `StoreOptions`, `Store`.
 ## Usage
 
 ```ts
-import { createStore } from '@jobet1995/store';
+import { createStore } from '@tarsierjs/store';
 
 interface CounterState {
   count: number;
@@ -41,7 +41,7 @@ unsubscribe();
 - `reset()` restores a copy of the initial state and notifies subscribers if anything changed.
 - `subscribe(listener)` returns an idempotent unsubscribe function. Listener errors do not stop
   later subscribers; the first error is rethrown after all listeners run.
-- Derived values compose with `createMemo` from `@jobet1995/reactivity` — no actions/getters
+- Derived values compose with `createMemo` from `@tarsierjs/reactivity` — no actions/getters
   boilerplate is required.
 
 ## Scripts
@@ -56,4 +56,4 @@ npm test
 
 ## Dependencies
 
-- `@jobet1995/reactivity`
+- `@tarsierjs/reactivity`

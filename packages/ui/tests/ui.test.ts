@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
-import type { TarsierElement } from '@jobet1995/core';
-import { jsx, jsxs } from '@jobet1995/core/jsx-runtime';
-import { createSignal } from '@jobet1995/reactivity';
-import { mount, type RenderHandle } from '@jobet1995/runtime-dom';
+import type { TarsierElement } from '@tarsierjs/core';
+import { jsx, jsxs } from '@tarsierjs/core/jsx-runtime';
+import { createSignal } from '@tarsierjs/reactivity';
+import { mount, type RenderHandle } from '@tarsierjs/runtime-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Dialog, Menu, Switch, Tabs, Tooltip } from '../src/index.js';
 

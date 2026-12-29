@@ -1,4 +1,4 @@
-# @jobet1995/reactivity
+# @tarsierjs/reactivity
 
 > Fine-grained reactive primitives, dependency tracking, ownership, and cleanup for Tarsier.js.
 
@@ -31,7 +31,7 @@ import {
   createRoot,
   createSignal,
   onCleanup,
-} from '@jobet1995/reactivity';
+} from '@tarsierjs/reactivity';
 
 const [count, setCount] = createSignal(0);
 const doubled = createMemo(() => count() * 2);
@@ -53,7 +53,7 @@ createRoot((dispose) => {
   `SignalOptions.equals`, and return the current value from the setter call.
 - Effects run synchronously when created (outside a batch) and after a `batch` completes; cleanup
   callbacks from the previous run execute before the next run.
-- Ownership and cleanup live here — `@jobet1995/core` re-exports them and never duplicates them.
+- Ownership and cleanup live here — `@tarsierjs/core` re-exports them and never duplicates them.
 
 ## Scripts
 
@@ -67,6 +67,6 @@ npm test
 
 ## Dependencies
 
-No runtime dependencies. `@jobet1995/core`, `@jobet1995/runtime-dom`, `@jobet1995/router`,
-`@jobet1995/forms`, `@jobet1995/i18n`, `@jobet1995/store`, `@jobet1995/realtime`, `@jobet1995/devtools`,
-`@jobet1995/testing`, and `@jobet1995/server-renderer` depend on it directly or transitively.
+No runtime dependencies. `@tarsierjs/core`, `@tarsierjs/runtime-dom`, `@tarsierjs/router`,
+`@tarsierjs/forms`, `@tarsierjs/i18n`, `@tarsierjs/store`, `@tarsierjs/realtime`, `@tarsierjs/devtools`,
+`@tarsierjs/testing`, and `@tarsierjs/server-renderer` depend on it directly or transitively.

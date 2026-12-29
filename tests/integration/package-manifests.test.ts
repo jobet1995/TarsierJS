@@ -44,7 +44,7 @@ describe('package manifests (installer compatibility)', () => {
     for (const { directory, manifest } of manifests) {
       const label = manifest.name ?? directory;
 
-      expect(manifest.name, label).toBe(`@jobet1995/${directory}`);
+      expect(manifest.name, label).toBe(`@tarsierjs/${directory}`);
       expect(manifest.private, label).not.toBe(true);
       expect(manifest.type, label).toBe('module');
       expect(manifest.publishConfig?.access, label).toBe('public');

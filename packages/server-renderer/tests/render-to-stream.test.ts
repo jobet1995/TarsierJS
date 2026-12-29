@@ -1,7 +1,7 @@
 // @vitest-environment node
 
-import { onCleanup } from '@jobet1995/core';
-import { jsx, jsxs } from '@jobet1995/core/jsx-runtime';
+import { onCleanup } from '@tarsierjs/core';
+import { jsx, jsxs } from '@tarsierjs/core/jsx-runtime';
 import { describe, expect, it } from 'vitest';
 import { renderToStream, renderToString } from '../src/index.js';
 

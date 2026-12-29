@@ -12,7 +12,7 @@ See the [Capability map](/guide/capabilities) for the full inventory of exports 
 
 ## Application modules
 
-### `@jobet1995/auth`
+### `@tarsierjs/auth`
 
 Sessions, password hashing, and OAuth providers. Storage is injected through `SessionStore`, so no
 database driver is bundled. `createAuth` manages session login/lookup/logout and expiry, delegates
@@ -21,20 +21,20 @@ default), and `defineOAuthProvider` builds authorization URLs with state and PKC
 and exchanges codes for tokens using injected or global `fetch`. Cookie/CSRF helpers can be added as
 server middleware wrappers.
 
-### `@jobet1995/store`
+### `@tarsierjs/store`
 
 Named reactive global stores built on signals. `createStore({ name, initialState })` returns a
 `Store` with `state()`, `setState(patch)`, `reset()`, and `subscribe(listener)`. No action/getter
 boilerplate — derived values use `createMemo`; create stores per request during SSR.
 
-### `@jobet1995/realtime`
+### `@tarsierjs/realtime`
 
-Reactive realtime clients backed by `@jobet1995/reactivity` status accessors:
+Reactive realtime clients backed by `@tarsierjs/reactivity` status accessors:
 `createRealtimeClient({ url })` for channel-based WebSocket messaging with reconnects, and
 `createEventStream({ url })` for Server-Sent Events (including multi-line data and `Last-Event-ID`).
 Both keep platform-neutral types with injectable runtime bindings for tests/SSR.
 
-### `@jobet1995/config`
+### `@tarsierjs/config`
 
 Typed environment configuration: `defineConfig({ publicPrefix, parse })` validates raw environment
 records and exposes `get()` plus `getPublic()` (only prefixed keys, safe for browser bundles). The
@@ -42,44 +42,44 @@ package never reads `process.env` directly and never leaks private keys to the c
 
 ## Ecosystem & platform modules
 
-### `@jobet1995/ui`
+### `@tarsierjs/ui`
 
 Headless, unstyled, accessible primitives: `Dialog`, `Menu`, `Tabs`, `Tooltip`, and `Switch`. They
 ship behavior, ARIA attributes, and keyboard wiring, not visuals — style them with your CSS or
-`.trs` `@style`. Built for direct DOM updates through `@jobet1995/runtime-dom`.
+`.trs` `@style`. Built for direct DOM updates through `@tarsierjs/runtime-dom`.
 
-### `@jobet1995/motion`
+### `@tarsierjs/motion`
 
 `Presence({ when, transition, durationMs })` keeps children mounted until a CSS-driven leave
 transition finishes. CSS-first (no JavaScript animation loop by default) and respects
 `prefers-reduced-motion` unless disabled.
 
-### `@jobet1995/image`
+### `@tarsierjs/image`
 
 `Image` renders responsive, layout-shift-safe images (required `alt`, intrinsic dimensions, lazy by
 default, `priority` opt-in). `optimizeImage` plans content-hashed AVIF/WebP/legacy variants at build
 time — no runtime image service or CDN required.
 
-### `@jobet1995/pwa`
+### `@tarsierjs/pwa`
 
 `defineManifest` validates and normalizes the Web App Manifest, `generateServiceWorker` creates
 precaching/runtime caching source with cache-first, network-first, and stale-while-revalidate rules
 plus offline/navigation fallbacks, and `registerServiceWorker` registers it in browsers (SSR-safe
 no-op) and returns an unregister/cleanup function.
 
-### `@jobet1995/adapters`
+### `@tarsierjs/adapters`
 
-Host adapters for the platform-neutral `@jobet1995/server`:
+Host adapters for the platform-neutral `@tarsierjs/server`:
 
-- `@jobet1995/adapters/node` → `toNodeHandler(server)` for `node:http`
-- `@jobet1995/adapters/fetch` → `toFetchHandler(server)` for Fetch API runtimes (edge, serverless)
+- `@tarsierjs/adapters/node` → `toNodeHandler(server)` for `node:http`
+- `@tarsierjs/adapters/fetch` → `toFetchHandler(server)` for Fetch API runtimes (edge, serverless)
 
 The package has no root entry point, so Node code never bundles Fetch-specific parts and vice versa.
 
-### `@jobet1995/language-server` and the VS Code extension
+### `@tarsierjs/language-server` and the VS Code extension
 
 Editor-tooling facade (`createLanguageServer`) for `.trs`, `.trx`, `.trm`, and `.trc` files and
-Tarsier.js projects: diagnostics from `@jobet1995/compiler`, completions, go-to-definition, and
+Tarsier.js projects: diagnostics from `@tarsierjs/compiler`, completions, go-to-definition, and
 document symbols. An LSP transport and the LSP client are still planned.
 
 The declarative VS Code extension in `editors/vscode` registers all four Tarsier file types — `.trs`
@@ -97,17 +97,17 @@ contains no runtime code (no LSP client yet) — see `editors/vscode/README.md` 
 
 ## API references
 
-- [`@jobet1995/auth` API](/api/auth) · [`@jobet1995/store` API](/api/store) ·
-  [`@jobet1995/realtime` API](/api/realtime) · [`@jobet1995/config` API](/api/config)
-- [`@jobet1995/ui` API](/api/ui) · [`@jobet1995/motion` API](/api/motion) ·
-  [`@jobet1995/image` API](/api/image) · [`@jobet1995/pwa` API](/api/pwa)
-- [`@jobet1995/adapters` API](/api/adapters) · [`@jobet1995/language-server` API](/api/language-server)
+- [`@tarsierjs/auth` API](/api/auth) · [`@tarsierjs/store` API](/api/store) ·
+  [`@tarsierjs/realtime` API](/api/realtime) · [`@tarsierjs/config` API](/api/config)
+- [`@tarsierjs/ui` API](/api/ui) · [`@tarsierjs/motion` API](/api/motion) ·
+  [`@tarsierjs/image` API](/api/image) · [`@tarsierjs/pwa` API](/api/pwa)
+- [`@tarsierjs/adapters` API](/api/adapters) · [`@tarsierjs/language-server` API](/api/language-server)
 
-Related tooling: [`@jobet1995/testing` API](/api/testing) ·
-[`@jobet1995/devtools` API](/api/devtools) · [`@jobet1995/cli` API](/api/cli) ·
-[`@jobet1995/server-renderer` API](/api/server-renderer) · [`@jobet1995/runtime-dom` API](/api/runtime-dom)
+Related tooling: [`@tarsierjs/testing` API](/api/testing) ·
+[`@tarsierjs/devtools` API](/api/devtools) · [`@tarsierjs/cli` API](/api/cli) ·
+[`@tarsierjs/server-renderer` API](/api/server-renderer) · [`@tarsierjs/runtime-dom` API](/api/runtime-dom)
 
-## Content search (inside `@jobet1995/content`)
+## Content search (inside `@tarsierjs/content`)
 
 `await buildSearchIndex(content, options)` builds a deterministic full-text index over loaded
 Markdown entries (title, headings, tags, body) with `search(query, limit)` returning ranked

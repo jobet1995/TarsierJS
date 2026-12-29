@@ -9,4 +9,4 @@ draft: false
 This page lives in `content/pages/` and demonstrates a `pages` collection alongside `posts`.
 
 Content entries are plain Markdown files with YAML frontmatter. The example parses and compiles
-them through `@jobet1995/content`, then searches across their titles, tags, and bodies.
+them through `@tarsierjs/content`, then searches across their titles, tags, and bodies.

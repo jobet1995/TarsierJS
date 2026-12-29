@@ -6,8 +6,8 @@ import type {
   ComponentReturn,
   CSSProperties,
   TarsierElement,
-} from '@jobet1995/core';
-import type { JSX } from '@jobet1995/core/jsx-runtime';
+} from '@tarsierjs/core';
+import type { JSX } from '@tarsierjs/core/jsx-runtime';
 import type { GreetingProps } from '../fixtures/basic-component';
 import { Greeting } from '../fixtures/basic-component';
 

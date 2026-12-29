@@ -1,4 +1,4 @@
-import type { ContentEntry } from '@jobet1995/content';
+import type { ContentEntry } from '@tarsierjs/content';
 import type { PostData } from '../content';
 
 export interface PostCardProps {

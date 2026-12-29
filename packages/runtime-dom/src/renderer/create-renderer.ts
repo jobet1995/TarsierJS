@@ -1,5 +1,5 @@
 // Browser renderer factory.
-import type { AnyComponent, RenderHandle } from '@jobet1995/core';
+import type { AnyComponent, RenderHandle } from '@tarsierjs/core';
 import type { DomContainer } from '../elements/element-types.js';
 import { mountWithDocument } from './dom-renderer.js';
 import type { DomRenderer, RendererOptions } from './renderer-types.js';

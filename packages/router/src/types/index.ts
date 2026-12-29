@@ -1,4 +1,4 @@
-// Public type re-exports for @jobet1995/router.
+// Public type re-exports for @tarsierjs/router.
 
 export type { LinkProps } from '../components/link.js';
 export type { NavigationGuard, NavigationGuardResult } from '../navigation/guards.js';

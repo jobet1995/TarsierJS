@@ -18,8 +18,8 @@ complete application stack without copying the programming model of any other fr
 | **JSX is the only markup**                | Components in `.tsx` and `.trs` share the same syntax, the same typed intrinsic elements, and the same automatic runtime. There is no second template DSL to learn.                                                                            |
 | **Content is first-class**                | The framework ships a CMS-like, file-based content layer: Markdown files in collections with frontmatter, typed schemas, typed queries, and a search index — no external CMS required.                                                         |
 | **Full-stack type continuity**            | Typed content entries, form values, i18n messages, route params, REST/GraphQL clients, server routes, and head descriptors all flow through TypeScript. Public APIs are explicit functions and plain objects.                                  |
-| **Platform-neutral core + thin adapters** | Core, compiler, content, data, forms, i18n, head, server, store, realtime, and auth logic avoid DOM/Node globals. Host-specific code lives in adapters (`@jobet1995/runtime-dom`, `@jobet1995/adapters/node`, `@jobet1995/adapters/fetch`).    |
-| **Complete, but modular**                 | Every capability is its own small ESM package. Start with `@jobet1995/reactivity` + `@jobet1995/core` + `@jobet1995/runtime-dom` and add routing, content, forms, auth, UI, PWA, and so on only when needed. Only the foundation is mandatory. |
+| **Platform-neutral core + thin adapters** | Core, compiler, content, data, forms, i18n, head, server, store, realtime, and auth logic avoid DOM/Node globals. Host-specific code lives in adapters (`@tarsierjs/runtime-dom`, `@tarsierjs/adapters/node`, `@tarsierjs/adapters/fetch`).    |
+| **Complete, but modular**                 | Every capability is its own small ESM package. Start with `@tarsierjs/reactivity` + `@tarsierjs/core` + `@tarsierjs/runtime-dom` and add routing, content, forms, auth, UI, PWA, and so on only when needed. Only the foundation is mandatory. |
 | **No hidden magic**                       | No decorators, no code-generation macros, no implicit file-system routing, no implicit env loading, and no `any` in public APIs. Files and functions do what their names say.                                                                  |
 | **Honest by construction**                | APIs do not return fake data, documentation distinguishes implemented features from planned ones, and tests prove behavior rather than only asserting scaffolding.                                                                             |
 
@@ -34,7 +34,7 @@ complete application stack without copying the programming model of any other fr
 | Props                 | Runtime prop objects or macros   | `defineProps`-style macros                                  | Typed function parameters                                                                                                              |
 | Content               | Separate CMS or plugin           | Content module or external integration                      | Built-in Markdown collections + typed queries + search                                                                                 |
 | Data                  | Fetch/query library of choice    | `$fetch` / GraphQL modules                                  | Typed REST + GraphQL clients with shared request cache                                                                                 |
-| Server                | API routes tied to a host        | Server routes tied to a plugin                              | Platform-neutral `@jobet1995/server` + tiny Node/Fetch adapters                                                                        |
+| Server                | API routes tied to a host        | Server routes tied to a plugin                              | Platform-neutral `@tarsierjs/server` + tiny Node/Fetch adapters                                                                        |
 | Extras                | Add-on libraries                 | Provider ecosystem                                          | Optional official modules: forms, i18n, head, auth, store, realtime, config, UI, motion, image, PWA, search, adapters, language server |
 | Styling               | CSS-in-JS or separate CSS files  | Scoped `<style>` blocks                                     | Optional `@style` section in `.trs`, scoped by default                                                                                 |
 
@@ -43,7 +43,7 @@ complete application stack without copying the programming model of any other fr
 - No virtual DOM, no template DSL, no decorators, no compiler macros.
 - No bundled database driver/ORM — sessions and data access are injected through explicit interfaces
   and stores.
-- No bundled visual design system — `@jobet1995/ui` is headless and unstyled on purpose.
+- No bundled visual design system — `@tarsierjs/ui` is headless and unstyled on purpose.
 - No mandatory directory conventions beyond `.trs` files and content collections; the CLI scaffolds a
   structure, it does not require one.
 - No runtime image service or external CMS dependency; content and images are built locally.

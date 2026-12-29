@@ -77,6 +77,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
+    "migrate:scope": "npm run build && node scripts/migrate-scope.mjs",
     "prestart": "npm run build",
     "preview:docs": "vitepress preview docs",
     "publish:packages": "npm run build && node scripts/publish.mjs",

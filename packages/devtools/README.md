@@ -1,4 +1,4 @@
-# @jobet1995/devtools
+# @tarsierjs/devtools
 
 > Framework inspection for component trees, signals, timelines, performance, and devtools bridges.
 
@@ -26,7 +26,7 @@ Types include `Inspector`, `InspectorOptions`, `ComponentRegistry`, `ComponentTr
 ## Usage
 
 ```ts
-import { createInspector } from '@jobet1995/devtools';
+import { createInspector } from '@tarsierjs/devtools';
 
 const inspector = createInspector();
 const component = inspector.registerComponent('Counter');
@@ -53,5 +53,5 @@ npm test
 
 ## Dependencies
 
-- `@jobet1995/core`
-- `@jobet1995/reactivity`
+- `@tarsierjs/core`
+- `@tarsierjs/reactivity`

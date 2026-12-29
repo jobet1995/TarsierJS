@@ -1,11 +1,11 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import { compileSfc, parseSfc } from '@jobet1995/compiler';
+import { compileSfc, parseSfc } from '@tarsierjs/compiler';
 import type {
   SfcCompileResult,
   SfcDescriptor,
   SfcStyleBlock,
   SfcStyleMode,
-} from '@jobet1995/compiler';
+} from '@tarsierjs/compiler';
 
 describe('single-file component types', () => {
   it('types SFC parsing and compilation', () => {

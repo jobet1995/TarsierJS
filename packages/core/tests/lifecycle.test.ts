@@ -1,12 +1,12 @@
 // @vitest-environment node
 
 import { describe, expect, it } from 'vitest';
-import { onCleanup as reactivityOnCleanup } from '@jobet1995/reactivity';
+import { onCleanup as reactivityOnCleanup } from '@tarsierjs/reactivity';
 import { onCleanup, onMount } from '../src/index.js';
 import { createComponentScope, runWithComponentScope } from '../src/internal/component-context.js';
 
 describe('lifecycle', () => {
-  it('re-exports onCleanup from @jobet1995/reactivity without a second implementation', () => {
+  it('re-exports onCleanup from @tarsierjs/reactivity without a second implementation', () => {
     expect(onCleanup).toBe(reactivityOnCleanup);
   });
 

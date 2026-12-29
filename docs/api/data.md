@@ -2,7 +2,7 @@
 title: Data API
 ---
 
-# `@jobet1995/data` API
+# `@tarsierjs/data` API
 
 Typed REST and GraphQL clients with a shared, platform-neutral request cache.
 

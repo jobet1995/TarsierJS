@@ -2,11 +2,11 @@
 title: Core API
 ---
 
-# `@jobet1995/core` API
+# `@tarsierjs/core` API
 
-`@jobet1995/core` provides public framework APIs, the automatic JSX runtime, components, context,
+`@tarsierjs/core` provides public framework APIs, the automatic JSX runtime, components, context,
 lifecycle hooks, and the renderer adapter boundary. It is platform-neutral; browser rendering lives
-in `@jobet1995/runtime-dom` and server rendering in `@jobet1995/server-renderer`.
+in `@tarsierjs/runtime-dom` and server rendering in `@tarsierjs/server-renderer`.
 
 ## Exports
 
@@ -15,7 +15,7 @@ in `@jobet1995/runtime-dom` and server rendering in `@jobet1995/server-renderer`
 | `createApp`                                                      | function | Creates an app around a root component and a `RendererAdapter`; `mount()` creates an ownership root and throws if already mounted; `unmount()` is idempotent and remounting after unmount is allowed. |
 | `createContext`, `useContext`                                    | function | `createContext(defaultValue)` returns `{ id, defaultValue, Provider }`; `useContext(context)` returns the nearest provided value or the default.                                                      |
 | `onMount`                                                        | function | Registers a callback during component rendering that runs after the first DOM insertion; throws outside rendering.                                                                                    |
-| `onCleanup`, `createRoot`, `getOwner`, `runWithOwner`            | function | Re-exported from `@jobet1995/reactivity`.                                                                                                                                                             |
+| `onCleanup`, `createRoot`, `getOwner`, `runWithOwner`            | function | Re-exported from `@tarsierjs/reactivity`.                                                                                                                                                             |
 | `App`, `AppOptions`, `RenderHandle`, `RendererAdapter`           | types    | Application and renderer adapter contracts.                                                                                                                                                           |
 | `Component`, `AnyComponent`, `ComponentProps`, `ComponentReturn` | types    | Function component types: `(props) => TarsierElement \| null`.                                                                                                                                        |
 | `ComponentChild`, `ComponentChildren`, `EmptyProps`, `Props`     | types    | Child and props helper types.                                                                                                                                                                         |
@@ -33,8 +33,8 @@ nothing; returning anything else throws. Props are passed as a plain object (wit
 
 | Subpath                           | Exports                                    | Behaviour                                                                        |
 | --------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------- |
-| `@jobet1995/core/jsx-runtime`     | `jsx`, `jsxs`, `Fragment`, `JSX` namespace | Create element descriptors (`$$typeof`, `type`, `props`, `key`).                 |
-| `@jobet1995/core/jsx-dev-runtime` | `jsxDEV`, `Fragment`, `JSX` namespace      | Development factory; ignores dev-only arguments and creates the same descriptor. |
+| `@tarsierjs/core/jsx-runtime`     | `jsx`, `jsxs`, `Fragment`, `JSX` namespace | Create element descriptors (`$$typeof`, `type`, `props`, `key`).                 |
+| `@tarsierjs/core/jsx-dev-runtime` | `jsxDEV`, `Fragment`, `JSX` namespace      | Development factory; ignores dev-only arguments and creates the same descriptor. |
 
 `Fragment` is the symbol `Symbol.for("tarsier.fragment")`. The `JSX` namespace is exported from the
 runtime modules rather than declared globally. See [JSX](/fundamentals/jsx) for configuration.
@@ -53,6 +53,6 @@ through context. See [Context](/advanced/context).
 unmounts the renderer handle and disposes the ownership root; it is safe to call repeatedly, and the
 app can be mounted again after unmounting.
 
-`@jobet1995/core` does not ship a browser renderer. `@jobet1995/runtime-dom` implements
+`@tarsierjs/core` does not ship a browser renderer. `@tarsierjs/runtime-dom` implements
 `RendererAdapter` with `createRenderer()`, and [Custom renderers](/advanced/custom-renderers)
 documents the boundary, the DOM runtime, and SSR hydration.

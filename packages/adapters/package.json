@@ -1,5 +1,5 @@
 {
-  "name": "@jobet1995/adapters",
+  "name": "@tarsierjs/adapters",
   "version": "0.1.0",
   "description": "Host adapters that connect Tarsier.js servers to Node.js HTTP and Fetch API runtimes.",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@jobet1995/server": "^0.1.0"
+    "@tarsierjs/server": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

@@ -1,5 +1,5 @@
-import { jsx } from '@jobet1995/core/jsx-runtime';
-import type { ComponentReturn } from '@jobet1995/core';
+import { jsx } from '@tarsierjs/core/jsx-runtime';
+import type { ComponentReturn } from '@tarsierjs/core';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '../src/index.js';
 

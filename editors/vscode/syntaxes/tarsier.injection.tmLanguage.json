@@ -9,7 +9,7 @@
       "patterns": [
         {
           "name": "meta.import.tarsier",
-          "match": "(@jobet1995/[\\w@./-]+)",
+          "match": "(@tarsierjs/[\\w@./-]+)",
           "captures": {
             "1": { "name": "string.quoted.tarsier support.module.tarsier" }
           }

@@ -1,5 +1,5 @@
 // Public types for the `Presence` transition primitive.
-import type { ComponentChildren } from '@jobet1995/core';
+import type { ComponentChildren } from '@tarsierjs/core';
 
 /** Built-in enter/leave transition presets. */
 export type TransitionName = 'fade' | 'slide-up' | 'slide-down' | 'scale' | 'none';

@@ -1,4 +1,4 @@
-// Public entry point for @jobet1995/server-renderer.
+// Public entry point for @tarsierjs/server-renderer.
 //
 // Server-side rendering, state serialization, and hydration. This package must
 // stay free of browser-only DOM APIs.

@@ -1,5 +1,5 @@
 {
-  "name": "@jobet1995/cli",
+  "name": "@tarsierjs/cli",
   "version": "0.1.0",
   "description": "Project scaffolding and development commands for Tarsier.js.",
   "license": "MIT",
@@ -34,6 +34,10 @@
   ],
   "engines": {
     "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "@tarsierjs/compiler": "^0.1.0",
+    "vite": "^8.4.6"
   },
   "scripts": {
     "build": "tsc -b tsconfig.json",

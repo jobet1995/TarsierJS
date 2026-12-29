@@ -1,6 +1,6 @@
 // Automatic JSX runtime entry point for Tarsier.js.
 //
-// With `jsxImportSource: "@jobet1995/core"`, TypeScript resolves JSX types from
+// With `jsxImportSource: "@tarsierjs/core"`, TypeScript resolves JSX types from
 // the module-scoped `JSX` namespace exported here.
 
 import type {

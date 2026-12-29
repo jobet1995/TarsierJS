@@ -15,7 +15,7 @@ export function createApp<P extends object, Container>(
   return {
     mount(): void {
       if (mounted) {
-        throw new Error('@jobet1995/core: this application is already mounted.');
+        throw new Error('@tarsierjs/core: this application is already mounted.');
       }
       mounted = true;
 

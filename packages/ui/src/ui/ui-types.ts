@@ -1,5 +1,5 @@
 // Public props types for headless UI primitives.
-import type { ComponentChildren } from '@jobet1995/core';
+import type { ComponentChildren } from '@tarsierjs/core';
 
 /** Props for the headless `Dialog` primitive. */
 export interface DialogProps {

@@ -2,7 +2,7 @@
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import type * as Vite from 'vite';
-import type { tarsierCompilerPlugin as TarsierCompilerPlugin } from '@jobet1995/compiler/vite';
+import type { tarsierCompilerPlugin as TarsierCompilerPlugin } from '@tarsierjs/compiler/vite';
 
 export async function resolveProjectRoot(directory: string, cwd: string): Promise<string> {
   const root = path.resolve(cwd, directory);
@@ -24,19 +24,19 @@ export async function loadVite(): Promise<typeof Vite> {
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `@jobet1995/cli: failed to load Vite. Install "vite" to use this command. (${detail})`,
+      `@tarsierjs/cli: failed to load Vite. Install "vite" to use this command. (${detail})`,
     );
   }
 }
 
 export async function loadTarsierVitePlugin(): Promise<typeof TarsierCompilerPlugin> {
   try {
-    const module = await import('@jobet1995/compiler/vite');
+    const module = await import('@tarsierjs/compiler/vite');
     return module.tarsierCompilerPlugin;
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `@jobet1995/cli: failed to load the Tarsier Vite plugin from "@jobet1995/compiler/vite". (${detail})`,
+      `@tarsierjs/cli: failed to load the Tarsier Vite plugin from "@tarsierjs/compiler/vite". (${detail})`,
     );
   }
 }

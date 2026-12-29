@@ -1,9 +1,9 @@
 // Core component and element types.
 //
 // This module is intentionally DOM-free so platform-neutral packages such as
-// @jobet1995/server-renderer can import it without pulling in browser-only
+// @tarsierjs/server-renderer can import it without pulling in browser-only
 // types. Typed HTML/SVG intrinsic elements live in the JSX namespace exported
-// from `@jobet1995/core/jsx-runtime`.
+// from `@tarsierjs/core/jsx-runtime`.
 
 declare const TARSIER_ELEMENT_BRAND: unique symbol;
 

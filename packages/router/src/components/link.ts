@@ -1,7 +1,7 @@
 // `<Link>` component: renders an anchor and intercepts plain left clicks to
 // perform client-side navigation without a full page reload.
-import type { ComponentChildren, ComponentReturn } from '@jobet1995/core';
-import { jsx } from '@jobet1995/core/jsx-runtime';
+import type { ComponentChildren, ComponentReturn } from '@tarsierjs/core';
+import { jsx } from '@tarsierjs/core/jsx-runtime';
 import { navigateInternal } from '../navigation/navigate.js';
 import { getActiveRouter } from '../router/active-router.js';
 import { getRouterState } from '../router/router-state.js';

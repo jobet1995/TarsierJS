@@ -1,8 +1,8 @@
 // Global JSX bridge for tooling that expects a global `JSX` namespace.
 //
-// Tarsier.js uses the automatic JSX runtime (`jsxImportSource: "@jobet1995/core"`).
+// Tarsier.js uses the automatic JSX runtime (`jsxImportSource: "@tarsierjs/core"`).
 // TypeScript resolves JSX types from the module-scoped `JSX` namespace exported
-// by `@jobet1995/core/jsx-runtime`; this declaration file only mirrors that
+// by `@tarsierjs/core/jsx-runtime`; this declaration file only mirrors that
 // namespace globally for editors and tools that do not understand
 // `jsxImportSource`.
 //

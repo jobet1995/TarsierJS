@@ -1,4 +1,4 @@
-import { tarsierCompilerPlugin } from '@jobet1995/compiler/vite';
+import { tarsierCompilerPlugin } from '@tarsierjs/compiler/vite';
 import { defineConfig } from 'vite';
 
 // Vite configuration for the Forms example.

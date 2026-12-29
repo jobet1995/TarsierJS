@@ -1,5 +1,5 @@
 // Platform-neutral server-side rendering internals.
-import type { AnyComponent, Component } from '@jobet1995/core';
+import type { AnyComponent, Component } from '@tarsierjs/core';
 import {
   createComponentScope,
   createElementDescriptor,
@@ -8,7 +8,7 @@ import {
   isRuntimeElement,
   runWithComponentScope,
   type RuntimeElement,
-} from '@jobet1995/core/internal';
+} from '@tarsierjs/core/internal';
 import { escapeHtml } from './escape-html.js';
 
 export type ServerRenderContext = ReadonlyMap<symbol, unknown>;
@@ -170,7 +170,7 @@ function* renderValueChunks(value: unknown, context: ServerRenderContext): Gener
     return;
   }
   if (!isRuntimeElement(value)) {
-    throw new Error('@jobet1995/server-renderer: unsupported render value.');
+    throw new Error('@tarsierjs/server-renderer: unsupported render value.');
   }
   yield* renderElementChunks(value, context);
 }
@@ -216,13 +216,13 @@ function* renderElementChunks(
     scope.mounted = true;
     scope.mountHooks.splice(0);
     if (rendered !== null && !isRuntimeElement(rendered)) {
-      throw new Error('@jobet1995/core: components must return a Tarsier element or null.');
+      throw new Error('@tarsierjs/core: components must return a Tarsier element or null.');
     }
     yield* renderValueChunks(rendered, context);
     return;
   }
 
-  throw new Error('@jobet1995/server-renderer: invalid element type.');
+  throw new Error('@tarsierjs/server-renderer: invalid element type.');
 }
 
 export function renderChunks(

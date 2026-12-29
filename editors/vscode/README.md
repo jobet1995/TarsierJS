@@ -41,7 +41,7 @@ Both injection grammars are contributed with `injectTo` targeting `source.ts`, `
 grammar and only gain Tarsier scopes on import/re-export specifiers; `.trs`, `.trx`, and `.trc` reuse
 the same injections instead of duplicating import regexes.
 
-Import scopes: `support.module.tarsier` for `@jobet1995/*` packages and `support.module.tarsier-file`
+Import scopes: `support.module.tarsier` for `@tarsierjs/*` packages and `support.module.tarsier-file`
 for `*.trs` / `*.trx` module specifiers. Regular `.ts` / `.tsx` syntax is never replaced.
 
 ## Installing locally
@@ -77,14 +77,14 @@ whenever you like.
 
 - This extension is **declarative only**: there is no `main` entry, no activation code, and no
   language server client yet. Diagnostics, completions, and go-to-definition for all four language
-  ids will be wired to `@jobet1995/language-server` once that package is implemented.
+  ids will be wired to `@tarsierjs/language-server` once that package is implemented.
 - **Language registration only:** the compiler and CLI do not compile `.trs`/`.trx` or load
   `.trm`/`.trc` yet. VS Code shows icons and syntax highlighting; it does not execute or type-check
   these files.
 - **TypeScript language features:** `.trs`, `.trx`, and `.trc` use their own Tarsier language ids,
   so VS Code's built-in TypeScript IntelliSense does not attach to them yet, and `.trm` uses its own
   Markdown language id. Highlighting works today through the embedded grammars; IntelliSense,
-  diagnostics, and formatting will arrive with the `@jobet1995/language-server` client.
+  diagnostics, and formatting will arrive with the `@tarsierjs/language-server` client.
 - **Grammars:** `source.tarsier` and `source.trx` delegate code to VS Code's built-in TSX grammar,
   `source.trc` to the built-in TypeScript grammar, and `source.tarsier` delegates `@style` content
   to the built-in CSS grammar, so highlighting depends on those built-in grammars (bundled with

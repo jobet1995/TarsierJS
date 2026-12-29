@@ -1,4 +1,4 @@
-// Public validation types for @jobet1995/forms.
+// Public validation types for @tarsierjs/forms.
 
 /** Result returned by a field validator. */
 export interface ValidationResult {

@@ -2,9 +2,9 @@
 //
 // The package is authored without the DOM lib so it stays platform-neutral;
 // these structural interfaces describe the browser methods used at runtime
-// once refs and events have been provided by @jobet1995/runtime-dom.
-import { onCleanup, onMount } from '@jobet1995/core';
-import { getActiveComponentScope, type ComponentScopeState } from '@jobet1995/core/internal';
+// once refs and events have been provided by @tarsierjs/runtime-dom.
+import { onCleanup, onMount } from '@tarsierjs/core';
+import { getActiveComponentScope, type ComponentScopeState } from '@tarsierjs/core/internal';
 
 export interface UiKeyboardEvent {
   readonly type?: string;

@@ -1,6 +1,6 @@
 // Browser entry point for the CMS example.
-import { createApp } from '@jobet1995/core';
-import { createRenderer } from '@jobet1995/runtime-dom';
+import { createApp } from '@tarsierjs/core';
+import { createRenderer } from '@tarsierjs/runtime-dom';
 import { App } from './app.trx';
 import './styles.css';
 

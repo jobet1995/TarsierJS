@@ -65,7 +65,7 @@ const SVG_TAGS = new Set([
 function resolveDocument(explicit?: Document): Document {
   if (explicit) return explicit;
   if (typeof document !== 'undefined') return document;
-  throw new Error('@jobet1995/runtime-dom: a Document is required when no global document exists.');
+  throw new Error('@tarsierjs/runtime-dom: a Document is required when no global document exists.');
 }
 
 /** Returns `true` for tag names that live in the SVG namespace. */

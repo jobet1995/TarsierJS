@@ -7,7 +7,7 @@
     "moduleResolution": "Bundler",
     "moduleDetection": "force",
     "jsx": "react-jsx",
-    "jsxImportSource": "@jobet1995/core",
+    "jsxImportSource": "@tarsierjs/core",
     "types": [],
     "strict": true,
     "noImplicitAny": true,

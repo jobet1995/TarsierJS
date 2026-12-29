@@ -1,4 +1,4 @@
-// Public type re-exports for @jobet1995/pwa.
+// Public type re-exports for @tarsierjs/pwa.
 
 export type { ManifestDisplay, ManifestIcon, WebManifest } from '../manifest/manifest-types.js';
 export type { RegisterServiceWorkerOptions } from '../register/register-service-worker.js';

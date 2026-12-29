@@ -1,4 +1,4 @@
-// Public entry point for @jobet1995/ui.
+// Public entry point for @tarsierjs/ui.
 //
 // Headless, unstyled, accessible UI primitives built for Tarsier.js direct DOM
 // rendering.

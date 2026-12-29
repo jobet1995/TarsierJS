@@ -22,7 +22,7 @@ interface SourceInfo {
 }
 
 function fail(message: string): never {
-  throw new Error(`@jobet1995/image: optimizeImage(): ${message}`);
+  throw new Error(`@tarsierjs/image: optimizeImage(): ${message}`);
 }
 
 function formatFromExtension(extension: string): ImageFormat {

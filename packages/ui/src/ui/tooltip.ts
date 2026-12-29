@@ -1,12 +1,12 @@
 // Headless `Tooltip` primitive.
-import type { ComponentChildren, ComponentReturn, TarsierElement } from '@jobet1995/core';
-import { Fragment, jsx } from '@jobet1995/core/jsx-runtime';
+import type { ComponentChildren, ComponentReturn, TarsierElement } from '@tarsierjs/core';
+import { Fragment, jsx } from '@tarsierjs/core/jsx-runtime';
 import {
   createElementDescriptor,
   isRuntimeElement,
   type ComponentScopeState,
   type RuntimeElement,
-} from '@jobet1995/core/internal';
+} from '@tarsierjs/core/internal';
 import type { TooltipProps } from './ui-types.js';
 import {
   applyRef,

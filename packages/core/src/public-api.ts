@@ -1,8 +1,8 @@
-// Curated public API surface of @jobet1995/core.
+// Curated public API surface of @tarsierjs/core.
 //
 // The package root re-exports this module. The automatic JSX runtime is exposed
-// separately through the `@jobet1995/core/jsx-runtime` and
-// `@jobet1995/core/jsx-dev-runtime` subpaths.
+// separately through the `@tarsierjs/core/jsx-runtime` and
+// `@tarsierjs/core/jsx-dev-runtime` subpaths.
 
 export { createApp } from './app/create-app.js';
 export type { App, AppOptions, RenderHandle, RendererAdapter } from './app/app-types.js';
@@ -27,7 +27,7 @@ export type { Context, ContextProviderProps } from './context/context-types.js';
 export { onMount } from './lifecycle/on-mount.js';
 export { onCleanup } from './lifecycle/on-cleanup.js';
 
-// Ownership and cleanup are re-exported from @jobet1995/reactivity. Core does
+// Ownership and cleanup are re-exported from @tarsierjs/reactivity. Core does
 // not implement its own ownership system.
 export { createRoot, getOwner, runWithOwner } from './ownership/index.js';
 export type { Owner } from './ownership/index.js';

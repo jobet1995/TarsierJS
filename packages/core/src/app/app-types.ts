@@ -1,7 +1,7 @@
 // Application types and the renderer adapter boundary.
 //
 // Core is platform-neutral and never imports a browser renderer. Platform
-// packages (for example @jobet1995/runtime-dom) implement `RendererAdapter`, and
+// packages (for example @tarsierjs/runtime-dom) implement `RendererAdapter`, and
 // the application entry point composes core with that adapter.
 import type { AnyComponent } from '../types/component.js';
 

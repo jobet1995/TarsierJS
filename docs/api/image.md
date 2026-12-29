@@ -2,7 +2,7 @@
 title: Image API
 ---
 
-# `@jobet1995/image` API
+# `@tarsierjs/image` API
 
 Responsive, layout-shift-safe `Image` component and deterministic build-time optimization planning.
 
@@ -24,7 +24,7 @@ priority?, class? }`.
 ## Usage
 
 ```ts
-import { optimizeImage } from '@jobet1995/image';
+import { optimizeImage } from '@tarsierjs/image';
 
 const result = await optimizeImage('/images/hero-1200x630.png', {
   formats: ['avif', 'webp', 'png'],
@@ -35,7 +35,7 @@ const result = await optimizeImage('/images/hero-1200x630.png', {
 ```
 
 ```tsx
-import { Image } from '@jobet1995/image';
+import { Image } from '@tarsierjs/image';
 
 export function Hero() {
   return (

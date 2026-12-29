@@ -2,7 +2,7 @@
 title: Devtools API
 ---
 
-# `@jobet1995/devtools` API
+# `@tarsierjs/devtools` API
 
 Optional inspection primitives for component trees, signals, timelines, performance samples, and
 front-end bridges. The package is separate from the runtime so it can be excluded from production
@@ -38,7 +38,7 @@ import {
   unregisterComponent,
   clearComponentTree,
   resetComponentTree,
-} from '@jobet1995/devtools';
+} from '@tarsierjs/devtools';
 ```
 
 | Export                        | Description                                                              |
@@ -67,7 +67,7 @@ import {
   unregisterSignal,
   clearSignalRegistry,
   getRegisteredSignals,
-} from '@jobet1995/devtools';
+} from '@tarsierjs/devtools';
 ```
 
 `createSignalInspector(options?)` accepts `{ enabled?, initialSignals?, includeGlobal? }` and returns
@@ -102,7 +102,7 @@ clears all; `getRegisteredSignals()` returns current snapshots.
 ## Usage
 
 ```ts
-import { createInspector } from '@jobet1995/devtools';
+import { createInspector } from '@tarsierjs/devtools';
 
 const inspector = createInspector();
 const component = inspector.registerComponent('Counter');

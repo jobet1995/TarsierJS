@@ -2,7 +2,7 @@
 title: PWA API
 ---
 
-# `@jobet1995/pwa` API
+# `@tarsierjs/pwa` API
 
 Web App Manifest validation, service worker generation, and browser registration.
 
@@ -29,7 +29,7 @@ themeColor?, icons }`.
 ## Usage
 
 ```ts
-import { defineManifest, generateServiceWorker, registerServiceWorker } from '@jobet1995/pwa';
+import { defineManifest, generateServiceWorker, registerServiceWorker } from '@tarsierjs/pwa';
 
 const manifest = defineManifest({
   name: 'Tarsier App',
@@ -88,7 +88,7 @@ Returns deterministic service worker JavaScript. Options:
   resolves to a no-op disposer instead of throwing.
 - Listens for `updatefound`; when a new worker installs while controlled, dispatches a
   `tarsier:sw-update` `CustomEvent` on `window`.
-- Registration failures reject with a `@jobet1995/pwa` error containing the script URL. The returned
+- Registration failures reject with a `@tarsierjs/pwa` error containing the script URL. The returned
   disposer removes listeners and unregisters the worker; it is idempotent.
 
 ## See also

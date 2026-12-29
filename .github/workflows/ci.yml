@@ -53,5 +53,5 @@ jobs:
         run: npm run build:docs
 
       # TODO(Phase 2+): add steps to build and smoke-test the examples once
-      # @jobet1995/core, @jobet1995/runtime-dom, and @jobet1995/compiler can run.
+      # @tarsierjs/core, @tarsierjs/runtime-dom, and @tarsierjs/compiler can run.
       # The Vite plugin used by every example currently throws by design.

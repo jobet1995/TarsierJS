@@ -1,4 +1,4 @@
-# @jobet1995/content
+# @tarsierjs/content
 
 > CMS-like Markdown collections (`.trm`), frontmatter parsing, Markdown compilation, and full-text
 > search for Tarsier.js.
@@ -25,7 +25,7 @@ Types include `CollectionDefinition`, `CollectionSchema`, `ContentEntry`, `Front
 ## Usage
 
 ```ts
-import { defineCollection, getCollection, loadContent } from '@jobet1995/content';
+import { defineCollection, getCollection, loadContent } from '@tarsierjs/content';
 
 interface PostData {
   readonly title: string;
@@ -56,7 +56,7 @@ import {
   compileMarkdown,
   parseFrontmatter,
   restoreSearchIndex,
-} from '@jobet1995/content';
+} from '@tarsierjs/content';
 
 const { data, body } = parseFrontmatter(source);
 const { html, headings } = compileMarkdown(body);

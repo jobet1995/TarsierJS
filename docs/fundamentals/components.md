@@ -7,7 +7,7 @@ title: Components
 Components are plain functions that receive a props object and return a Tarsier element or `null`:
 
 ```tsx
-import type { JSX } from '@jobet1995/core/jsx-runtime';
+import type { JSX } from '@tarsierjs/core/jsx-runtime';
 
 interface GreetingProps {
   name: string;
@@ -45,16 +45,16 @@ component.
   type.
 
 The canonical definitions live in `packages/core/src/types/component.ts`. They are deliberately
-DOM-free so `@jobet1995/server-renderer` can import them.
+DOM-free so `@tarsierjs/server-renderer` can import them.
 
 ## Mounting an app
 
-Use `createApp` from `@jobet1995/core` with a renderer adapter such as `createRenderer()` from
-`@jobet1995/runtime-dom`:
+Use `createApp` from `@tarsierjs/core` with a renderer adapter such as `createRenderer()` from
+`@tarsierjs/runtime-dom`:
 
 ```ts
-import { createApp } from '@jobet1995/core';
-import { createRenderer } from '@jobet1995/runtime-dom';
+import { createApp } from '@tarsierjs/core';
+import { createRenderer } from '@tarsierjs/runtime-dom';
 
 const app = createApp(App, {
   renderer: createRenderer(),

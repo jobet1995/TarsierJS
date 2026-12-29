@@ -2,9 +2,9 @@
 title: Compiler API
 ---
 
-# `@jobet1995/compiler` API
+# `@tarsierjs/compiler` API
 
-`@jobet1995/compiler` is built on the TypeScript compiler API. It parses and transforms TypeScript and
+`@tarsierjs/compiler` is built on the TypeScript compiler API. It parses and transforms TypeScript and
 JSX, analyses static/dynamic JSX, compiles `.trs` single-file components, and ships a Vite plugin.
 
 ## Exports
@@ -13,10 +13,10 @@ JSX, analyses static/dynamic JSX, compiles `.trs` single-file components, and sh
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `parseSourceFile`     | `parseSourceFile(sourceText, fileName = 'module.tsx'): ts.SourceFile` — parses with the TypeScript compiler API. `.tsx`/`.trs`/`.trx` use TSX, `.jsx` uses JSX, `.js`/`.mjs`/`.cjs` use JS, others TS.                                                                                                               |
 | `transformTypeScript` | Erases TypeScript-only syntax and returns a re-parsed `SourceFile`, preserving JSX (`jsx: Preserve`; target ES2022, module ESNext unless overridden by compiler options).                                                                                                                                            |
-| `transformJsx`        | Lowers JSX to automatic-runtime calls (`jsx`/`jsxs`, or `jsxDEV` when `development: true`). `jsxImportSource` defaults to `@jobet1995/core` (resolving to `/jsx-runtime` or `/jsx-dev-runtime`).                                                                                                                     |
+| `transformJsx`        | Lowers JSX to automatic-runtime calls (`jsx`/`jsxs`, or `jsxDEV` when `development: true`). `jsxImportSource` defaults to `@tarsierjs/core` (resolving to `/jsx-runtime` or `/jsx-dev-runtime`).                                                                                                                     |
 | `analyzeStaticJsx`    | Returns `{ staticNodeCount, dynamicNodeCount }` by conservatively classifying intrinsic/fragment JSX subtrees; components, spreads, and runtime expressions are dynamic.                                                                                                                                             |
 | `isDynamicExpression` | Conservatively returns `true` for expressions that must stay reactive. Literals, `undefined`, `true`/`false`/`null`, literal-only unary/binary/conditional/array/object/template expressions are static (`false`); calls, member access, identifiers other than `undefined`, and unknown nodes are dynamic (`true`). |
-| `generateCode`        | Prints a `SourceFile` as ESM JavaScript with an inline base64 source map. Lowers TypeScript and JSX with the automatic runtime (`jsxImportSource` default `@jobet1995/core`, `development` default `false`).                                                                                                         |
+| `generateCode`        | Prints a `SourceFile` as ESM JavaScript with an inline base64 source map. Lowers TypeScript and JSX with the automatic runtime (`jsxImportSource` default `@tarsierjs/core`, `development` default `false`).                                                                                                         |
 | `formatDiagnostic`    | Formats `{ severity, code, message, fileName?, start?, length? }` as `severity code: message at fileName:start+length` (location omitted when `fileName` is absent).                                                                                                                                                 |
 | `parseSfc`            | Splits a `.trs` file into its TypeScript + JSX module and optional `@style` block. See [Single-file components](#single-file-components).                                                                                                                                                                            |
 | `compileSfc`          | Compiles a `.trs` file into an ESM component module, optional scoped/global CSS, descriptor, and source map. Requires a default export.                                                                                                                                                                              |
@@ -33,15 +33,15 @@ bindings, so dynamic attributes and children update without re-running the compo
 
 ## Vite plugin subpath
 
-`@jobet1995/compiler/vite` exports `tarsierCompilerPlugin` (named and default):
+`@tarsierjs/compiler/vite` exports `tarsierCompilerPlugin` (named and default):
 
 ```ts
-import { tarsierCompilerPlugin } from '@jobet1995/compiler/vite';
+import { tarsierCompilerPlugin } from '@tarsierjs/compiler/vite';
 
 export default defineConfig({ plugins: [tarsierCompilerPlugin()] });
 ```
 
-Options: `jsxImportSource` (default `@jobet1995/core`) and `development` (defaults to
+Options: `jsxImportSource` (default `@tarsierjs/core`) and `development` (defaults to
 `config.command === 'serve'` unless set).
 
 The plugin runs with `enforce: 'pre'`, skips ids containing `\0` or `?` and `node_modules`, and
@@ -71,7 +71,7 @@ one optional trailing `@style` section (scoped by default; `@style global` opts 
 ### `compileSfc(source, options?)`
 
 Options: `fileName` (default `Component.trs`), `dev` (emit `jsxDEV` via
-`@jobet1995/core/jsx-dev-runtime`), `scopeId`, and `jsxImportSource` (default `@jobet1995/core`).
+`@tarsierjs/core/jsx-dev-runtime`), `scopeId`, and `jsxImportSource` (default `@tarsierjs/core`).
 
 1. Validates that the module has a default export; throws a clear error otherwise.
 2. Applies the reactive JSX thunk transform and, for scoped styles, adds

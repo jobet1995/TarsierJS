@@ -1,5 +1,5 @@
 // Route definition, location, and matching types.
-import type { AnyComponent } from '@jobet1995/core';
+import type { AnyComponent } from '@tarsierjs/core';
 
 /** Query parameters attached to a route location. */
 export type QueryParams = Readonly<Record<string, string>>;

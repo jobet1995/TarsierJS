@@ -1,7 +1,7 @@
 // Routing example: client-side routing with <Link> and <RouterView>.
-import { onCleanup } from '@jobet1995/core';
-import type { JSX } from '@jobet1995/core/jsx-runtime';
-import { RouterView, createRouter, defineRoutes } from '@jobet1995/router';
+import { onCleanup } from '@tarsierjs/core';
+import type { JSX } from '@tarsierjs/core/jsx-runtime';
+import { RouterView, createRouter, defineRoutes } from '@tarsierjs/router';
 import NavBar from './components/NavBar.trs';
 import About from './pages/About.trs';
 import Home from './pages/Home.trs';

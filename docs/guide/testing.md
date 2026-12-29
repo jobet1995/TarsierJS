@@ -38,7 +38,7 @@ does not need a DOM starts with a Vitest control comment:
 That convention applies to reactivity, core, compiler (including `.trs` SFCs), content, data, forms,
 i18n, head, server, auth, store, realtime, config, UI, motion, image, PWA, adapters,
 language-server, router, server-renderer, CLI, and devtools tests as appropriate. Happy DOM is used
-for `@jobet1995/runtime-dom`, `@jobet1995/testing`, router/UI/motion/PWA DOM behavior, and root
+for `@tarsierjs/runtime-dom`, `@tarsierjs/testing`, router/UI/motion/PWA DOM behavior, and root
 integration tests. Platform-neutral package tests that accidentally rely on a browser global fail
 immediately instead of passing by luck.
 
@@ -51,7 +51,7 @@ Other conventions:
 - **Fixtures:** put real `.tsx`, `.trs`, `.trx`, `.trm` content collection, and API payload fixtures
   under `tests/fixtures/` instead of growing inline strings inside tests.
 - **Time:** use `vi.useFakeTimers()` for cache TTLs, scheduling, timeouts, and debounce behaviour.
-- **Cleanup:** component tests call `cleanup()` from `@jobet1995/testing` in `afterEach` when using
+- **Cleanup:** component tests call `cleanup()` from `@tarsierjs/testing` in `afterEach` when using
   the testing render helper.
 
 ## What the test suite covers
@@ -119,6 +119,6 @@ npx tsc -p tests/tsconfig.json --noEmit  # type tests only
 - Add real tests for new behavior and type tests for public API changes. Avoid leaving new
   `it.todo` entries without a tracking issue.
 - No coverage provider or thresholds are configured yet. When adding one, require strong coverage for
-  `@jobet1995/reactivity`, `@jobet1995/core`, and `@jobet1995/runtime-dom`.
+  `@tarsierjs/reactivity`, `@tarsierjs/core`, and `@tarsierjs/runtime-dom`.
 - `scripts/verify-packages.ts` (placeholder) will enforce dependency-graph rules and packed tarball
   contents; keep `npm audit` at zero vulnerabilities.

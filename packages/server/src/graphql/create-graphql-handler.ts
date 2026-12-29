@@ -223,7 +223,7 @@ export function createGraphQLHandler(options: GraphQLHandlerOptions): GraphQLHan
         errors: [
           {
             message:
-              '@jobet1995/server: GraphQL execution is not implemented for this schema because it is not executable; provide a function or an object with an execute() method.',
+              '@tarsierjs/server: GraphQL execution is not implemented for this schema because it is not executable; provide a function or an object with an execute() method.',
           },
         ],
       });

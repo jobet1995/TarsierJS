@@ -1,4 +1,5 @@
 // `tarsier start` command: scaffold a project if needed and start it with Vite.
+import { spawn } from 'node:child_process';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { generateProject, type ProjectTemplate } from '../generators/project-generator.js';
@@ -88,6 +89,41 @@ export async function prepareStartProject(
   return { root, projectName, created: true, template };
 }
 
+async function installDependencies(
+  root: string,
+  logger: ReturnType<typeof createLogger>,
+): Promise<void> {
+  const userAgent = process.env['npm_config_user_agent'] ?? '';
+  let command = 'npm';
+  if (userAgent.startsWith('pnpm/')) {
+    command = 'pnpm';
+  } else if (userAgent.startsWith('yarn/')) {
+    command = 'yarn';
+  } else if (userAgent.startsWith('bun/')) {
+    command = 'bun';
+  }
+  const args = ['install'];
+
+  logger.info(`Installing dependencies in ${root} using ${command}...`);
+  await new Promise<void>((resolve, reject) => {
+    const child = spawn(command, args, {
+      cwd: root,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    });
+    child.on('error', (error) => {
+      reject(new Error(`Failed to start "${command} install": ${error.message}`));
+    });
+    child.on('exit', (code) => {
+      if (code === 0) {
+        resolve();
+      } else {
+        reject(new Error(`Dependency installation failed for ${root} (exit code ${code ?? 1}).`));
+      }
+    });
+  });
+}
+
 /**
  * Runs the `start` command with raw CLI arguments (excluding the command name).
  */
@@ -137,6 +173,10 @@ export async function startCommand(args: readonly string[], cwd = process.cwd())
     logger.info(
       `Starting existing Tarsier.js project "${prepared.projectName}" in ${prepared.root}.`,
     );
+  }
+
+  if (!(await pathExists(path.join(prepared.root, 'node_modules')))) {
+    await installDependencies(prepared.root, logger);
   }
 
   const devArgs: string[] = [prepared.root];

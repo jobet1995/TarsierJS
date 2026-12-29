@@ -1,6 +1,6 @@
 // Platform-neutral server-side rendering to a string.
-import type { AnyComponent } from '@jobet1995/core';
-import { createRoot } from '@jobet1995/core';
+import type { AnyComponent } from '@tarsierjs/core';
+import { createRoot } from '@tarsierjs/core';
 import { renderRootString } from './rendering.js';
 
 /** Renders a root component to an HTML string without browser-only APIs. */

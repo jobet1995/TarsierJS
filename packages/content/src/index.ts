@@ -1,4 +1,4 @@
-// Public entry point for @jobet1995/content.
+// Public entry point for @tarsierjs/content.
 export { defineCollection } from './collections/define-collection.js';
 export { parseFrontmatter } from './frontmatter/parse-frontmatter.js';
 export { compileMarkdown } from './markdown/compile-markdown.js';

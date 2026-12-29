@@ -1,6 +1,6 @@
-// Publishes every public @jobet1995/* package in dependency order.
+// Publishes every public @tarsierjs/* package in dependency order.
 // Usage: npm run publish:packages -- [extra npm publish flags, e.g. --dry-run or --otp=123456]
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,15 +56,33 @@ for (const directory of packageOrder) {
     throw new Error(`${manifest.name} must set publishConfig.access to "public".`);
   }
   for (const [dependency, range] of Object.entries(manifest.dependencies ?? {})) {
-    if (dependency.startsWith('@jobet1995/') && range === '*') {
+    if (dependency.startsWith('@tarsierjs/') && range === '*') {
       throw new Error(`${manifest.name} must pin ${dependency} instead of using "*".`);
     }
+  }
+}
+
+function isPublished(name, version) {
+  try {
+    const output = execFileSync('npm', ['view', `${name}@${version}`, 'version'], {
+      cwd: projectRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      shell: process.platform === 'win32',
+    });
+    return output.trim() === version;
+  } catch {
+    return false;
   }
 }
 
 for (const directory of packageOrder) {
   const packageDirectory = path.join(projectRoot, 'packages', directory);
   const manifest = JSON.parse(await readFile(path.join(packageDirectory, 'package.json'), 'utf8'));
+  if (!extraArgs.includes('--dry-run') && isPublished(manifest.name, manifest.version)) {
+    console.log(`Skipping ${manifest.name}@${manifest.version} (already published).`);
+    continue;
+  }
   console.log(`\n=== ${manifest.name}@${manifest.version} ===`);
 
   const exitCode = await new Promise((resolve, reject) => {
@@ -86,5 +104,5 @@ for (const directory of packageOrder) {
 console.log(
   extraArgs.includes('--dry-run')
     ? '\nDry run complete. No packages were published.'
-    : '\nAll @jobet1995 packages published.',
+    : '\nAll @tarsierjs packages published.',
 );

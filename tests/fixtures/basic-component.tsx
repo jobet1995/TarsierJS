@@ -1,5 +1,5 @@
 // Static fixture component used by integration tests and type tests.
-import type { JSX } from '@jobet1995/core/jsx-runtime';
+import type { JSX } from '@tarsierjs/core/jsx-runtime';
 
 export interface GreetingProps {
   readonly name?: string;

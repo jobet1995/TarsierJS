@@ -65,5 +65,5 @@ jobs:
           if-no-files-found: error
 
   # TODO(Phase 2+): add an `examples` job that builds every example through the
-  # Tarsier.js Vite plugin once @jobet1995/compiler is implemented. Examples and
+  # Tarsier.js Vite plugin once @tarsierjs/compiler is implemented. Examples and
   # their Vite configs currently fail loudly by design.

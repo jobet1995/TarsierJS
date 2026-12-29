@@ -1,4 +1,4 @@
-// Public type re-exports for @jobet1995/head.
+// Public type re-exports for @tarsierjs/head.
 
 export type {
   HeadEntry,

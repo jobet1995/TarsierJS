@@ -1,4 +1,4 @@
-import { createSignal } from '@jobet1995/reactivity';
+import { createSignal } from '@tarsierjs/reactivity';
 import { describe, expect, it, vi } from 'vitest';
 import {
   applyRef,

@@ -41,7 +41,7 @@ export function registerServiceWorker(options?: RegisterServiceWorkerOptions): P
   const formatError = (error: unknown): Error => {
     const message = error instanceof Error ? error.message : String(error);
     return new Error(
-      `@jobet1995/pwa: failed to register service worker "${scriptUrl}": ${message}`,
+      `@tarsierjs/pwa: failed to register service worker "${scriptUrl}": ${message}`,
     );
   };
 

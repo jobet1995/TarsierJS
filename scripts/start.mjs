@@ -21,7 +21,7 @@ try {
   ({ generateProject } = await import('../packages/cli/dist/index.js'));
 } catch (error) {
   console.error(
-    `Unable to load the built @jobet1995/cli generator. Run "npm run build" first. (${error instanceof Error ? error.message : String(error)})`,
+    `Unable to load the built @tarsierjs/cli generator. Run "npm run build" first. (${error instanceof Error ? error.message : String(error)})`,
   );
   process.exit(1);
 }

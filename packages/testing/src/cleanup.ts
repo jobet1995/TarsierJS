@@ -8,18 +8,18 @@ interface RenderRecord {
 
 const records: RenderRecord[] = [];
 
-/** Registers a mounted render tree. Internal to @jobet1995/testing. */
+/** Registers a mounted render tree. Internal to @tarsierjs/testing. */
 export function registerRender(record: RenderRecord): void {
   records.push(record);
 }
 
-/** Removes a render tree from the active registry. Internal to @jobet1995/testing. */
+/** Removes a render tree from the active registry. Internal to @tarsierjs/testing. */
 export function unregisterRender(record: RenderRecord): void {
   const index = records.lastIndexOf(record);
   if (index !== -1) records.splice(index, 1);
 }
 
-/** Returns the container for the most recent active render. Internal to @jobet1995/testing. */
+/** Returns the container for the most recent active render. Internal to @tarsierjs/testing. */
 export function getActiveContainer(): Element | null {
   const record = records[records.length - 1];
   return record === undefined ? null : record.container;

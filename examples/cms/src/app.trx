@@ -1,7 +1,7 @@
 // CMS example: `.trm` collections parsed, validated, compiled, and searched
-// with @jobet1995/content, then rendered through fine-grained Tarsier bindings.
-import type { JSX } from '@jobet1995/core/jsx-runtime';
-import { createMemo, createSignal } from '@jobet1995/reactivity';
+// with @tarsierjs/content, then rendered through fine-grained Tarsier bindings.
+import type { JSX } from '@tarsierjs/core/jsx-runtime';
+import { createMemo, createSignal } from '@tarsierjs/reactivity';
 import MarkdownBody from './components/MarkdownBody.trs';
 import PostCard from './components/PostCard.trs';
 import { aboutPage, authorName, posts, searchPosts } from './content';
@@ -30,7 +30,7 @@ export function App(): JSX.Element {
         <p class="cms__eyebrow">CMS example</p>
         <h1>Content collections from .trm files</h1>
         <p>
-          Parsed with <code>@jobet1995/content</code>, compiled from Markdown, and searched through a
+          Parsed with <code>@tarsierjs/content</code>, compiled from Markdown, and searched through a
           build-time index.
         </p>
         <label class="search">

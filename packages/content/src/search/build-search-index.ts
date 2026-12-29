@@ -253,7 +253,7 @@ function createSearchIndex(
 
 function normalizeDocument(value: unknown): SearchDocument {
   if (!isRecord(value)) {
-    throw new Error('@jobet1995/content: invalid serialized search index document.');
+    throw new Error('@tarsierjs/content: invalid serialized search index document.');
   }
   const rawTags = value['tags'];
   const tags: string[] = [];
@@ -283,7 +283,7 @@ export function restoreSearchIndex(serialized: string | SerializedSearchIndex): 
       value = JSON.parse(serialized) as unknown;
     } catch (error) {
       throw new Error(
-        `@jobet1995/content: invalid serialized search index: ${errorMessage(error)}`,
+        `@tarsierjs/content: invalid serialized search index: ${errorMessage(error)}`,
       );
     }
   } else {
@@ -292,7 +292,7 @@ export function restoreSearchIndex(serialized: string | SerializedSearchIndex): 
 
   if (!isRecord(value) || !Array.isArray(value['documents'])) {
     throw new Error(
-      '@jobet1995/content: invalid serialized search index: expected an object with a documents array.',
+      '@tarsierjs/content: invalid serialized search index: expected an object with a documents array.',
     );
   }
 

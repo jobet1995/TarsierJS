@@ -1,5 +1,5 @@
 {
-  "name": "@jobet1995/ui",
+  "name": "@tarsierjs/ui",
   "version": "0.1.0",
   "description": "Headless, unstyled, accessible UI primitives built for Tarsier.js direct DOM rendering.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@jobet1995/core": "^0.1.0"
+    "@tarsierjs/core": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

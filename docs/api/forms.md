@@ -2,7 +2,7 @@
 title: Forms API
 ---
 
-# `@jobet1995/forms` API
+# `@tarsierjs/forms` API
 
 Typed reactive form state, validation, and submission.
 
@@ -10,7 +10,7 @@ Typed reactive form state, validation, and submission.
 
 | Export       | Kind     | Description                                                               |
 | ------------ | -------- | ------------------------------------------------------------------------- |
-| `createForm` | function | Creates a typed form controller backed by `@jobet1995/reactivity` signals |
+| `createForm` | function | Creates a typed form controller backed by `@tarsierjs/reactivity` signals |
 | `required`   | function | Validator rejecting `null`, `undefined`, empty arrays, and blank strings  |
 | `minLength`  | function | Validator requiring a string of at least `length` characters (inclusive)  |
 | `maxLength`  | function | Validator requiring a string of at most `length` characters (inclusive)   |

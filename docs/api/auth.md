@@ -2,7 +2,7 @@
 title: Auth API
 ---
 
-# `@jobet1995/auth` API
+# `@tarsierjs/auth` API
 
 Sessions, password hashing, and OAuth 2.0 / PKCE helpers with injected storage.
 
@@ -30,7 +30,7 @@ redirectUri, scopes?, fetch?, fetchImpl? }`.
 ## Usage
 
 ```ts
-import { createAuth, defineOAuthProvider } from '@jobet1995/auth';
+import { createAuth, defineOAuthProvider } from '@tarsierjs/auth';
 
 const auth = createAuth({
   sessions: {

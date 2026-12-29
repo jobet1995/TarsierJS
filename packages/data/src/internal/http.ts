@@ -21,14 +21,14 @@ export function resolveFetch(provided: FetchLike | undefined): FetchLike {
   };
   if (typeof host.fetch !== 'function') {
     throw new Error(
-      '@jobet1995/data: no fetch implementation available. Pass a `fetch` option or define globalThis.fetch.',
+      '@tarsierjs/data: no fetch implementation available. Pass a `fetch` option or define globalThis.fetch.',
     );
   }
   return (input, init) => {
     const current = host.fetch;
     if (typeof current !== 'function') {
       throw new Error(
-        '@jobet1995/data: no fetch implementation available. Pass a `fetch` option or define globalThis.fetch.',
+        '@tarsierjs/data: no fetch implementation available. Pass a `fetch` option or define globalThis.fetch.',
       );
     }
     return host.fetch!(input, init);
@@ -117,7 +117,7 @@ export async function readFetchResponse(response: FetchResponse): Promise<Parsed
         value = JSON.parse(rawText) as unknown;
       } catch (error) {
         if (contentType !== null && contentType.toLowerCase().includes('json')) {
-          throw new Error(`@jobet1995/data: failed to parse JSON response: ${errorMessage(error)}`);
+          throw new Error(`@tarsierjs/data: failed to parse JSON response: ${errorMessage(error)}`);
         }
         value = rawText;
       }

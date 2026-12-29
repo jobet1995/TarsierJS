@@ -2,9 +2,9 @@
 title: Store API
 ---
 
-# `@jobet1995/store` API
+# `@tarsierjs/store` API
 
-Named reactive stores built on `@jobet1995/reactivity` signals.
+Named reactive stores built on `@tarsierjs/reactivity` signals.
 
 ## Exports
 
@@ -20,7 +20,7 @@ Named reactive stores built on `@jobet1995/reactivity` signals.
 ## Usage
 
 ```ts
-import { createStore } from '@jobet1995/store';
+import { createStore } from '@tarsierjs/store';
 
 interface CounterState {
   count: number;
@@ -51,7 +51,7 @@ unsubscribe();
   function. Listener errors do not stop later subscribers; the first thrown error is rethrown after
   notifying everyone.
 - `reset()` restores a copy of the initial state and notifies subscribers if anything changed.
-- Derived values compose with `createMemo` from `@jobet1995/reactivity`; no action/getter
+- Derived values compose with `createMemo` from `@tarsierjs/reactivity`; no action/getter
   boilerplate is required.
 
 ## See also

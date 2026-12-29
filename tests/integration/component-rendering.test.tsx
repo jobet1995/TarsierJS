@@ -1,5 +1,5 @@
-import { Fragment, type JSX } from '@jobet1995/core/jsx-runtime';
-import { createRenderer, mount } from '@jobet1995/runtime-dom';
+import { Fragment, type JSX } from '@tarsierjs/core/jsx-runtime';
+import { createRenderer, mount } from '@tarsierjs/runtime-dom';
 import { describe, expect, it } from 'vitest';
 import { Greeting } from '../fixtures/basic-component';
 

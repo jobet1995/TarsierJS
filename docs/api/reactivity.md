@@ -2,7 +2,7 @@
 title: Reactivity API
 ---
 
-# `@jobet1995/reactivity` API
+# `@tarsierjs/reactivity` API
 
 The reactivity package implements the framework's fine-grained reactive engine: signals, memos,
 effects, batching, and the ownership/disposal tree.
@@ -50,6 +50,6 @@ effects, batching, and the ownership/disposal tree.
 
 ## Ownership
 
-This package owns the framework's only ownership and cleanup implementation. `@jobet1995/core`
+This package owns the framework's only ownership and cleanup implementation. `@tarsierjs/core`
 re-exports `onCleanup`, `createRoot`, `getOwner`, `runWithOwner`, and `Owner` from
-`@jobet1995/reactivity`; other packages depend on it instead of duplicating it.
+`@tarsierjs/reactivity`; other packages depend on it instead of duplicating it.

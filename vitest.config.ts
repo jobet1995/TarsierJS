@@ -9,7 +9,7 @@ export default defineConfig({
   oxc: {
     jsx: {
       runtime: 'automatic',
-      importSource: '@jobet1995/core',
+      importSource: '@tarsierjs/core',
     },
   },
   test: {

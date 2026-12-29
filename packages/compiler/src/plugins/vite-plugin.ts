@@ -6,7 +6,7 @@ import { compileSfc } from '../sfc/compile-sfc.js';
 
 /** Options for the Tarsier.js Vite plugin. */
 export interface TarsierPluginOptions {
-  /** JSX import source. Defaults to "@jobet1995/core". */
+  /** JSX import source. Defaults to "@tarsierjs/core". */
   readonly jsxImportSource?: string;
   /** Emit development runtime calls (`jsxDEV`). */
   readonly development?: boolean;
@@ -38,7 +38,7 @@ function parseMap(mapText: string | undefined): RawSourceMap | null {
 export function tarsierCompilerPlugin(options?: TarsierPluginOptions): Plugin {
   const styles = new Map<string, string>();
   let development = options?.development ?? false;
-  const jsxImportSource = options?.jsxImportSource ?? '@jobet1995/core';
+  const jsxImportSource = options?.jsxImportSource ?? '@tarsierjs/core';
 
   return {
     name: 'tarsier',

@@ -1,6 +1,6 @@
-// Public type re-exports for @jobet1995/runtime-dom.
+// Public type re-exports for @tarsierjs/runtime-dom.
 
-export type { RenderHandle, RendererAdapter } from '@jobet1995/core';
+export type { RenderHandle, RendererAdapter } from '@tarsierjs/core';
 
 export type { ClassValue } from '../attributes/class.js';
 export type { StyleObject, StyleValue } from '../attributes/style.js';

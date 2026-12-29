@@ -9,7 +9,7 @@ import { compileModuleText, parseTranspiled } from '../internal/ts-utils.js';
  */
 export function transformJsx(sourceFile: ts.SourceFile, options?: TransformOptions): ts.SourceFile {
   const result = compileModuleText(sourceFile.getFullText(), sourceFile.fileName, {
-    jsxImportSource: options?.jsxImportSource ?? '@jobet1995/core',
+    jsxImportSource: options?.jsxImportSource ?? '@tarsierjs/core',
     development: options?.development ?? false,
   });
   return parseTranspiled(sourceFile.fileName, result.code);

@@ -1,7 +1,7 @@
-import { createApp, onCleanup, onMount } from '@jobet1995/core';
-import type { JSX } from '@jobet1995/core/jsx-runtime';
-import { createSignal } from '@jobet1995/reactivity';
-import { createRenderer } from '@jobet1995/runtime-dom';
+import { createApp, onCleanup, onMount } from '@tarsierjs/core';
+import type { JSX } from '@tarsierjs/core/jsx-runtime';
+import { createSignal } from '@tarsierjs/reactivity';
+import { createRenderer } from '@tarsierjs/runtime-dom';
 import { describe, expect, it } from 'vitest';
 
 describe('application lifecycle (integration)', () => {

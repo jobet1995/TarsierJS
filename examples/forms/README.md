@@ -1,6 +1,6 @@
 # Forms example
 
-Demonstrates typed reactive forms with `@jobet1995/forms`:
+Demonstrates typed reactive forms with `@tarsierjs/forms`:
 
 - `createForm` manages `name`, `email`, `topic`, and `message` fields with signals.
 - Built-in validators (`required`, `minLength`, `maxLength`, `pattern`, `email`) run on blur and on

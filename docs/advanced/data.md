@@ -4,14 +4,14 @@ title: REST & GraphQL data
 
 # REST & GraphQL data
 
-`@jobet1995/data` provides typed **REST** and **GraphQL** clients plus a shared request cache.
+`@tarsierjs/data` provides typed **REST** and **GraphQL** clients plus a shared request cache.
 Clients are platform-neutral: pass a `fetch` implementation or use `globalThis.fetch` in browsers,
 Node 22+, and Fetch runtimes.
 
 ## Clients
 
 ```ts
-import { createGraphQLClient, createRequestCache, createRestClient } from '@jobet1995/data';
+import { createGraphQLClient, createRequestCache, createRestClient } from '@tarsierjs/data';
 
 const cache = createRequestCache({ ttlMs: 5000 });
 

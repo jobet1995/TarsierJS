@@ -1,4 +1,4 @@
-# @jobet1995/head
+# @tarsierjs/head
 
 > Platform-neutral document head and SEO metadata management for Tarsier.js.
 
@@ -16,7 +16,7 @@ Types: `HeadEntry`, `HeadManager`, `HeadOptions`, `HeadTagName`, `ResolvedHead`.
 ## Usage
 
 ```ts
-import { createHead, renderHead } from '@jobet1995/head';
+import { createHead, renderHead } from '@tarsierjs/head';
 
 const head = createHead({
   titleTemplate: '%s · Tarsier.js',

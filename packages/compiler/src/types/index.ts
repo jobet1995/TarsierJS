@@ -1,4 +1,4 @@
-// Public type re-exports for @jobet1995/compiler.
+// Public type re-exports for @tarsierjs/compiler.
 
 export type { CompilerAst, TransformOptions } from '../ast/ast-types.js';
 export type { CompilerDiagnostic, DiagnosticSeverity } from '../diagnostics/compiler-errors.js';

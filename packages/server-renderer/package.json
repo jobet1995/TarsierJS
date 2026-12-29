@@ -1,5 +1,5 @@
 {
-  "name": "@jobet1995/server-renderer",
+  "name": "@tarsierjs/server-renderer",
   "version": "0.1.0",
   "description": "Platform-neutral server-side rendering and hydration support for Tarsier.js.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@jobet1995/core": "^0.1.0"
+    "@tarsierjs/core": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

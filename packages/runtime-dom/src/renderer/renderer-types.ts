@@ -1,5 +1,5 @@
 // Public types for the browser DOM renderer.
-import type { RendererAdapter } from '@jobet1995/core';
+import type { RendererAdapter } from '@tarsierjs/core';
 import type { DomContainer } from '../elements/element-types.js';
 
 /** Browser renderer adapter that mounts component trees into DOM containers. */

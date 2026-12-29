@@ -1,5 +1,5 @@
 {
-  "name": "@jobet1995/config",
+  "name": "@tarsierjs/config",
   "version": "0.1.0",
   "description": "Typed, validated environment configuration with public/private key boundaries for Tarsier.js.",
   "license": "MIT",

@@ -1,5 +1,5 @@
-// Reactive internationalization controller backed by @jobet1995/reactivity.
-import { createSignal } from '@jobet1995/reactivity';
+// Reactive internationalization controller backed by @tarsierjs/reactivity.
+import { createSignal } from '@tarsierjs/reactivity';
 import { formatMessage } from '../format/format-message.js';
 import type { I18n, I18nOptions, MessageCatalog, TranslationParams } from './i18n-types.js';
 

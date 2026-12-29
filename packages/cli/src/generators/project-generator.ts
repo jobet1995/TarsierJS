@@ -36,11 +36,11 @@ function escapeHtml(value: string): string {
 
 function packageJson(name: string, template: ProjectTemplate): string {
   const dependencies: Record<string, string> = {
-    '@jobet1995/core': TARSIER_DEPENDENCY_RANGE,
-    '@jobet1995/runtime-dom': TARSIER_DEPENDENCY_RANGE,
+    '@tarsierjs/core': TARSIER_DEPENDENCY_RANGE,
+    '@tarsierjs/runtime-dom': TARSIER_DEPENDENCY_RANGE,
   };
-  if (template === 'basic') dependencies['@jobet1995/reactivity'] = TARSIER_DEPENDENCY_RANGE;
-  if (template === 'router') dependencies['@jobet1995/router'] = TARSIER_DEPENDENCY_RANGE;
+  if (template === 'basic') dependencies['@tarsierjs/reactivity'] = TARSIER_DEPENDENCY_RANGE;
+  if (template === 'router') dependencies['@tarsierjs/router'] = TARSIER_DEPENDENCY_RANGE;
 
   return `${JSON.stringify(
     {
@@ -58,7 +58,8 @@ function packageJson(name: string, template: ProjectTemplate): string {
       },
       dependencies,
       devDependencies: {
-        '@jobet1995/compiler': TARSIER_DEPENDENCY_RANGE,
+        '@tarsierjs/cli': TARSIER_DEPENDENCY_RANGE,
+        '@tarsierjs/compiler': TARSIER_DEPENDENCY_RANGE,
         typescript: '~6.0.3',
         vite: '^8.4.6',
       },
@@ -77,7 +78,7 @@ function tsconfigJson(): string {
         moduleResolution: 'Bundler',
         lib: ['ES2022', 'DOM', 'DOM.Iterable'],
         jsx: 'react-jsx',
-        jsxImportSource: '@jobet1995/core',
+        jsxImportSource: '@tarsierjs/core',
         strict: true,
         noEmit: true,
         skipLibCheck: true,
@@ -162,8 +163,8 @@ button {
 }
 
 function mainModule(): string {
-  return `import { createApp } from '@jobet1995/core';
-import { createRenderer } from '@jobet1995/runtime-dom';
+  return `import { createApp } from '@tarsierjs/core';
+import { createRenderer } from '@tarsierjs/runtime-dom';
 import { App } from './app.trx';
 import './styles.css';
 
@@ -176,7 +177,7 @@ if (container !== null) {
 }
 
 function counterComponent(): string {
-  return `import { createSignal } from '@jobet1995/reactivity';
+  return `import { createSignal } from '@tarsierjs/reactivity';
 
 export default function Counter() {
   const [count, setCount] = createSignal(0);
@@ -199,7 +200,7 @@ export default function Counter() {
 
 function appModule(name: string, template: ProjectTemplate): string {
   if (template === 'minimal') {
-    return `import type { JSX } from '@jobet1995/core/jsx-runtime';
+    return `import type { JSX } from '@tarsierjs/core/jsx-runtime';
 
 export function App(): JSX.Element {
   return (
@@ -213,9 +214,9 @@ export function App(): JSX.Element {
   }
 
   if (template === 'router') {
-    return `import { onCleanup } from '@jobet1995/core';
-import type { JSX } from '@jobet1995/core/jsx-runtime';
-import { RouterView, createRouter, defineRoutes } from '@jobet1995/router';
+    return `import { onCleanup } from '@tarsierjs/core';
+import type { JSX } from '@tarsierjs/core/jsx-runtime';
+import { RouterView, createRouter, defineRoutes } from '@tarsierjs/router';
 import NavBar from './components/NavBar.trs';
 import AboutPage from './routes/AboutPage.trs';
 import HomePage from './routes/HomePage.trs';
@@ -240,7 +241,7 @@ export function App(): JSX.Element {
 `;
   }
 
-  return `import type { JSX } from '@jobet1995/core/jsx-runtime';
+  return `import type { JSX } from '@tarsierjs/core/jsx-runtime';
 import Counter from './components/Counter.trs';
 
 export function App(): JSX.Element {
@@ -256,7 +257,7 @@ export function App(): JSX.Element {
 }
 
 function navBarComponent(): string {
-  return `import { Link } from '@jobet1995/router';
+  return `import { Link } from '@tarsierjs/router';
 
 export default function NavBar() {
   return (
@@ -304,14 +305,14 @@ function tarsierConfig(): string {
     entry: 'src/main.trx',
   },
   compiler: {
-    jsxImportSource: '@jobet1995/core',
+    jsxImportSource: '@tarsierjs/core',
   },
 };
 `;
 }
 
 function viteConfig(): string {
-  return `import { tarsierCompilerPlugin } from '@jobet1995/compiler/vite';
+  return `import { tarsierCompilerPlugin } from '@tarsierjs/compiler/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -396,7 +397,7 @@ export async function generateProject(options: ProjectGeneratorOptions): Promise
       ['src/routes/HomePage.trs', routePageComponent('Home', 'Welcome to your Tarsier.js app.')],
       [
         'src/routes/AboutPage.trs',
-        routePageComponent('About', 'Built with @jobet1995/router and fine-grained reactivity.'),
+        routePageComponent('About', 'Built with @tarsierjs/router and fine-grained reactivity.'),
       ],
     );
   } else {

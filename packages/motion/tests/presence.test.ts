@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-import { jsx } from '@jobet1995/core/jsx-runtime';
-import { createSignal } from '@jobet1995/reactivity';
-import { mount } from '@jobet1995/runtime-dom';
+import { jsx } from '@tarsierjs/core/jsx-runtime';
+import { createSignal } from '@tarsierjs/reactivity';
+import { mount } from '@tarsierjs/runtime-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Presence } from '../src/index.js';
 import type { PresenceProps, TransitionName } from '../src/index.js';

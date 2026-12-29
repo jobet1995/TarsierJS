@@ -2,7 +2,7 @@
 title: Realtime API
 ---
 
-# `@jobet1995/realtime` API
+# `@tarsierjs/realtime` API
 
 Reactive WebSocket and Server-Sent Events clients whose connection status is exposed as Tarsier.js
 signals.
@@ -26,7 +26,7 @@ signals.
 ## Usage
 
 ```ts
-import { createEventStream, createRealtimeClient } from '@jobet1995/realtime';
+import { createEventStream, createRealtimeClient } from '@tarsierjs/realtime';
 
 const client = createRealtimeClient({ url: 'wss://example.com/realtime' });
 client.status(); // reactive Accessor<ConnectionStatus>

@@ -2,7 +2,7 @@
 title: Language Server API
 ---
 
-# `@jobet1995/language-server` API
+# `@tarsierjs/language-server` API
 
 Editor-tooling facade for `.trs`, `.trx`, `.trc`, `.tsx`, `.ts`, and Markdown documents in
 Tarsier.js projects. The facade is transport-agnostic; an LSP stdio/JSON-RPC transport and VS Code
@@ -43,7 +43,7 @@ LSP client are still planned.
 ## Usage
 
 ```ts
-import { createLanguageServer } from '@jobet1995/language-server';
+import { createLanguageServer } from '@tarsierjs/language-server';
 
 const server = createLanguageServer({ workspaceRoot: process.cwd() });
 
@@ -63,11 +63,11 @@ server.dispose();
 
 ## Behavior
 
-- **Diagnostics:** uses `@jobet1995/compiler` for `.trs` SFC parsing and compilation errors (missing
+- **Diagnostics:** uses `@tarsierjs/compiler` for `.trs` SFC parsing and compilation errors (missing
   default export, `@style` placement/indentation, etc.) and TypeScript source diagnostics for
   `.trx`/`.tsx`/`.ts`/`.trc`; Markdown documents currently return no diagnostics. Diagnostics include
   severity, code, message, file name, and optional start/length ranges.
-- **Completions:** `@jobet1995/*` import specifiers, `.trs` `@style` / `@style global` sections, CSS
+- **Completions:** `@tarsierjs/*` import specifiers, `.trs` `@style` / `@style global` sections, CSS
   properties, JSX tags/components, JSX attributes, and fallback completions for document symbols,
   imported bindings, and TypeScript keywords.
 - **Document symbols:** components, functions, consts/variables, interfaces, types, classes, and
@@ -75,7 +75,7 @@ server.dispose();
 - **Go-to-definition:** local declarations, local component/import bindings, and relative module
   specifiers, returning a `Location` or `null`.
 - Accepts either a `TextDocument` or the URI of an open document for query methods; input validation
-  errors throw descriptive `@jobet1995/language-server` errors. Disposing invalidates further use.
+  errors throw descriptive `@tarsierjs/language-server` errors. Disposing invalidates further use.
 - **Transport-free:** no DOM or Node types in public APIs. The declarative VS Code extension in
   `editors/vscode` currently contributes icons and grammars only; wiring an LSP client remains
   planned.

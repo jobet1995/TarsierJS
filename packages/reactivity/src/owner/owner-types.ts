@@ -6,7 +6,7 @@
  *
  * @remarks
  * This module is the authoritative ownership implementation for the whole
- * framework. `@jobet1995/core` only re-exports these APIs.
+ * framework. `@tarsierjs/core` only re-exports these APIs.
  */
 export interface Owner {
   /** Disposes every effect, memo, and cleanup registered under this owner. */

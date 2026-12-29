@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { createEffect, createRoot } from '@jobet1995/reactivity';
+import { createEffect, createRoot } from '@tarsierjs/reactivity';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createEventStream,

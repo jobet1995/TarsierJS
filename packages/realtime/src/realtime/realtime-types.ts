@@ -1,5 +1,5 @@
 // Public types for the reactive realtime (WebSocket) client.
-import type { Accessor } from '@jobet1995/reactivity';
+import type { Accessor } from '@tarsierjs/reactivity';
 
 /** Connection lifecycle state. */
 export type ConnectionStatus = 'idle' | 'connecting' | 'open' | 'reconnecting' | 'closed';

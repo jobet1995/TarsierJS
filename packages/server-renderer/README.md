@@ -1,4 +1,4 @@
-# @jobet1995/server-renderer
+# @tarsierjs/server-renderer
 
 > Platform-neutral server-side rendering, HTML escaping, state serialization, and hydration for
 > Tarsier.js.
@@ -20,7 +20,7 @@ Types: `HydrationMismatch`, `HydrationOptions` (`recover?`, `onMismatch?`), `Hyd
 ## Usage
 
 ```tsx
-import { renderToString, serializeState } from '@jobet1995/server-renderer';
+import { renderToString, serializeState } from '@tarsierjs/server-renderer';
 import { App } from './app.trx';
 
 const html = renderToString(App);
@@ -31,7 +31,7 @@ const page = `<!doctype html><html><body><div id="root">${html}</div>
 Streaming:
 
 ```ts
-import { renderToStream } from '@jobet1995/server-renderer';
+import { renderToStream } from '@tarsierjs/server-renderer';
 
 for await (const chunk of renderToStream(App)) {
   response.write(chunk);
@@ -41,7 +41,7 @@ for await (const chunk of renderToStream(App)) {
 Hydration in the browser:
 
 ```ts
-import { hydrate } from '@jobet1995/server-renderer';
+import { hydrate } from '@tarsierjs/server-renderer';
 
 const handle = hydrate(App, document.getElementById('root')!, {
   onMismatch: (mismatch) => console.warn(mismatch.path, mismatch.expected, mismatch.actual),
@@ -52,7 +52,7 @@ const handle = hydrate(App, document.getElementById('root')!, {
 
 - The package itself never imports DOM libraries and is type-checked without the `DOM` lib.
 - `hydrate` delegates to the DOM renderer through the global hook `Symbol.for('tarsier.hydrate')`
-  registered by `@jobet1995/runtime-dom`.
+  registered by `@tarsierjs/runtime-dom`.
 - Server markup and client output are compared while ignoring empty text anchors. By default the
   first mismatch is reported to `onMismatch` and throws. With `recover: true`, mismatches are
   reported and a fresh client tree is mounted.
@@ -71,4 +71,4 @@ npm test
 
 ## Dependencies
 
-- `@jobet1995/core`
+- `@tarsierjs/core`

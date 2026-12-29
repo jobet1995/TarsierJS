@@ -71,7 +71,7 @@ function requireContainer(method: string): Element {
   const container = getActiveContainer();
   if (container === null) {
     throw new Error(
-      `@jobet1995/testing: no active render found for screen.${method}(); call render() first.`,
+      `@tarsierjs/testing: no active render found for screen.${method}(); call render() first.`,
     );
   }
   return container;
@@ -84,7 +84,7 @@ export const screen: Screen = {
     const match = queryText(container, text);
     if (match === null) {
       throw new Error(
-        `@jobet1995/testing: unable to find an element with text ${describeMatcher(text)}.`,
+        `@tarsierjs/testing: unable to find an element with text ${describeMatcher(text)}.`,
       );
     }
     return match;
@@ -100,7 +100,7 @@ export const screen: Screen = {
     const container = requireContainer('getByRole');
     const match = queryRole(container, role);
     if (match === null) {
-      throw new Error(`@jobet1995/testing: unable to find an element with role "${role}".`);
+      throw new Error(`@tarsierjs/testing: unable to find an element with role "${role}".`);
     }
     return match;
   },

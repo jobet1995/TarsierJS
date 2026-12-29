@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { createEffect, createRoot } from '@jobet1995/reactivity';
+import { createEffect, createRoot } from '@tarsierjs/reactivity';
 import { describe, expect, it, vi } from 'vitest';
 import { createForm, email, required } from '../src/index.js';
 
@@ -46,7 +46,7 @@ describe('createForm', () => {
     expect(form.field('name').dirty).toBe(false);
   });
 
-  it('exposes reactive field state backed by @jobet1995/reactivity signals', () => {
+  it('exposes reactive field state backed by @tarsierjs/reactivity signals', () => {
     const form = createForm({
       initialValues: { name: 'Ada', other: 'x' },
       validators: { name: [required()] },

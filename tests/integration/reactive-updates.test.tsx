@@ -1,6 +1,6 @@
-import type { JSX } from '@jobet1995/core/jsx-runtime';
-import { batch, createSignal } from '@jobet1995/reactivity';
-import { mount } from '@jobet1995/runtime-dom';
+import type { JSX } from '@tarsierjs/core/jsx-runtime';
+import { batch, createSignal } from '@tarsierjs/reactivity';
+import { mount } from '@tarsierjs/runtime-dom';
 import { describe, expect, it } from 'vitest';
 import { createReactiveCounter } from '../fixtures/reactive-component';
 

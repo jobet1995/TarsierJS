@@ -1,5 +1,5 @@
 // Reactive WebSocket client with JSON channel envelopes and reconnect logic.
-import { createSignal } from '@jobet1995/reactivity';
+import { createSignal } from '@tarsierjs/reactivity';
 import type {
   ConnectionStatus,
   RealtimeClient,
@@ -44,7 +44,7 @@ function resolveWebSocket(): WebSocketConstructor {
   const candidate = (globalThis as unknown as { WebSocket?: unknown }).WebSocket;
   if (typeof candidate !== 'function') {
     throw new Error(
-      '@jobet1995/realtime: WebSocket is not available. Provide a global WebSocket implementation.',
+      '@tarsierjs/realtime: WebSocket is not available. Provide a global WebSocket implementation.',
     );
   }
   return candidate as WebSocketConstructor;
@@ -56,7 +56,7 @@ function getTimers(): TimerFunctions {
     clearTimeout?: unknown;
   };
   if (typeof scope.setTimeout !== 'function' || typeof scope.clearTimeout !== 'function') {
-    throw new Error('@jobet1995/realtime: timer functions are not available.');
+    throw new Error('@tarsierjs/realtime: timer functions are not available.');
   }
   return scope as unknown as TimerFunctions;
 }
@@ -326,7 +326,7 @@ export function createRealtimeClient(options: RealtimeClientOptions): RealtimeCl
     send(channel: string, data: unknown): void {
       const current = socket;
       if (current === null) {
-        throw new Error('@jobet1995/realtime: cannot send before connect().');
+        throw new Error('@tarsierjs/realtime: cannot send before connect().');
       }
       current.send(JSON.stringify({ channel, data }));
     },

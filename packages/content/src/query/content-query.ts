@@ -14,11 +14,11 @@ export function getCollection<TData extends object = Readonly<Record<string, unk
   if (!Object.prototype.hasOwnProperty.call(content.collections, name)) {
     const available = Object.keys(content.collections).sort();
     const suffix = available.length > 0 ? ` Available collections: ${available.join(', ')}.` : '';
-    throw new Error(`@jobet1995/content: unknown collection "${name}" (not found).${suffix}`);
+    throw new Error(`@tarsierjs/content: unknown collection "${name}" (not found).${suffix}`);
   }
   const collection = content.collections[name];
   if (!collection) {
-    throw new Error(`@jobet1995/content: unknown collection "${name}".`);
+    throw new Error(`@tarsierjs/content: unknown collection "${name}".`);
   }
   return collection.entries as unknown as readonly ContentEntry<TData>[];
 }

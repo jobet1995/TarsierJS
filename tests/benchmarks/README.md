@@ -14,6 +14,6 @@ as a design property rather than a measured claim.
 ## TODO
 
 - [ ] Choose a benchmark runner (not installed or configured yet).
-- [ ] Add signal and scheduler benchmarks alongside `@jobet1995/reactivity`.
-- [ ] Add DOM update benchmarks alongside `@jobet1995/runtime-dom`.
+- [ ] Add signal and scheduler benchmarks alongside `@tarsierjs/reactivity`.
+- [ ] Add DOM update benchmarks alongside `@tarsierjs/runtime-dom`.
 - [ ] Add a root script and CI job once benchmarks produce stable results.

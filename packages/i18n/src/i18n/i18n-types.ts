@@ -1,5 +1,5 @@
 // Public types for Tarsier.js internationalization.
-import type { Accessor } from '@jobet1995/reactivity';
+import type { Accessor } from '@tarsierjs/reactivity';
 
 /** Message catalog keyed by message id (for example `"nav.home"`). */
 export type MessageCatalog = Readonly<Record<string, string>>;

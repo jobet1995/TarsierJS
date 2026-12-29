@@ -1,5 +1,5 @@
 {
-  "name": "@jobet1995/content",
+  "name": "@tarsierjs/content",
   "version": "0.1.0",
   "description": "CMS-like content collections, Markdown files, frontmatter parsing, and typed content queries for Tarsier.js.",
   "license": "MIT",

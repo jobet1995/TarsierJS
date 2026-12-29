@@ -1,6 +1,6 @@
-# @jobet1995/adapters
+# @tarsierjs/adapters
 
-> Host adapters connecting the platform-neutral `@jobet1995/server` to Node HTTP and Fetch API
+> Host adapters connecting the platform-neutral `@tarsierjs/server` to Node HTTP and Fetch API
 > runtimes.
 
 **Status:** implemented (`0.1.0`, not yet published to npm).
@@ -12,8 +12,8 @@ never bundles Fetch-specific parts and vice versa.
 
 | Subpath                     | Export           | Description                                                                      |
 | --------------------------- | ---------------- | -------------------------------------------------------------------------------- |
-| `@jobet1995/adapters/node`  | `toNodeHandler`  | Converts a `TarsierServer` into a `node:http` request handler                    |
-| `@jobet1995/adapters/fetch` | `toFetchHandler` | Converts a `TarsierServer` into a Fetch `(Request) => Promise<Response>` handler |
+| `@tarsierjs/adapters/node`  | `toNodeHandler`  | Converts a `TarsierServer` into a `node:http` request handler                    |
+| `@tarsierjs/adapters/fetch` | `toFetchHandler` | Converts a `TarsierServer` into a Fetch `(Request) => Promise<Response>` handler |
 
 Types: `NodeHttpHandler`, `FetchHandler`.
 
@@ -23,8 +23,8 @@ Types: `NodeHttpHandler`, `FetchHandler`.
 
 ```ts
 import { createServer as createHttpServer } from 'node:http';
-import { createServer } from '@jobet1995/server';
-import { toNodeHandler } from '@jobet1995/adapters/node';
+import { createServer } from '@tarsierjs/server';
+import { toNodeHandler } from '@tarsierjs/adapters/node';
 
 const server = createServer({
   rest: [restRouter],
@@ -43,8 +43,8 @@ payload).
 ### Fetch API
 
 ```ts
-import { createServer } from '@jobet1995/server';
-import { toFetchHandler } from '@jobet1995/adapters/fetch';
+import { createServer } from '@tarsierjs/server';
+import { toFetchHandler } from '@tarsierjs/adapters/fetch';
 
 const server = createServer({ rest: [restRouter], fallback: renderPage });
 const handler = toFetchHandler(server);
@@ -68,4 +68,4 @@ npm test
 
 ## Dependencies
 
-- `@jobet1995/server`
+- `@tarsierjs/server`

@@ -5,7 +5,7 @@ import {
   getCollection,
   loadContent,
   parseFrontmatter,
-} from '@jobet1995/content';
+} from '@tarsierjs/content';
 import type {
   CollectionDefinition,
   CompiledMarkdown,
@@ -13,7 +13,7 @@ import type {
   LoadedContent,
   MarkdownHeading,
   ParsedFrontmatter,
-} from '@jobet1995/content';
+} from '@tarsierjs/content';
 
 interface PostData {
   readonly title: string;

@@ -1,4 +1,4 @@
-// Public type re-exports for @jobet1995/ui.
+// Public type re-exports for @tarsierjs/ui.
 
 export type {
   DialogProps,

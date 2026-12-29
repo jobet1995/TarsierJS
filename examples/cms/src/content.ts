@@ -1,6 +1,6 @@
 // Browser-side content pipeline for the CMS example.
 //
-// Vite imports the `.trm` sources as raw strings (`?raw`), and @jobet1995/content
+// Vite imports the `.trm` sources as raw strings (`?raw`), and @tarsierjs/content
 // parses frontmatter, validates schemas, compiles Markdown, and builds a search
 // index. For Node/build-time loading from disk, use `loadContent` instead.
 import {
@@ -15,7 +15,7 @@ import {
   type MarkdownHeading,
   type SearchIndex,
   type SearchResult,
-} from '@jobet1995/content';
+} from '@tarsierjs/content';
 
 import authorJobetSource from '../content/authors/jobet.trm?raw';
 import aboutSource from '../content/pages/about.trm?raw';

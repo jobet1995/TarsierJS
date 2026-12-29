@@ -4,15 +4,15 @@ title: Server & API routes
 
 # Server & API routes
 
-`@jobet1995/server` provides a platform-neutral server layer for **REST API routes**, **GraphQL
+`@tarsierjs/server` provides a platform-neutral server layer for **REST API routes**, **GraphQL
 endpoint handling**, **middleware**, and a fallback handler for page rendering. Host runtimes adapt
 their native request/response objects to the normalized `ApiRequest` / `ApiResponse` shapes.
 
 ## Usage
 
 ```ts
-import { createGraphQLHandler, createRestRouter, createServer } from '@jobet1995/server';
-import type { ApiHandler, ApiRequest } from '@jobet1995/server';
+import { createGraphQLHandler, createRestRouter, createServer } from '@tarsierjs/server';
+import type { ApiHandler, ApiRequest } from '@tarsierjs/server';
 
 const rest = createRestRouter([
   {
@@ -75,15 +75,15 @@ Types: `ApiRequest`, `ApiResponse`, `ApiHandler`, `HeaderMap`, `HttpMethod`, `Re
   object with `execute` from your GraphQL library. No GraphQL runtime is bundled.
 - **Resolution order:** middleware → REST routers → GraphQL handlers → fallback; `404` when nothing
   matches, consistent `500` responses for thrown errors.
-- **Full-stack integrations:** `fallback` works with `@jobet1995/server-renderer`, routes can read
-  content from `@jobet1995/content`, and handlers share request/response conventions with
-  `@jobet1995/data`.
+- **Full-stack integrations:** `fallback` works with `@tarsierjs/server-renderer`, routes can read
+  content from `@tarsierjs/content`, and handlers share request/response conventions with
+  `@tarsierjs/data`.
 
 ## Host adapters
 
-- **`@jobet1995/adapters/node`** — `toNodeHandler(server)` reads `node:http` incoming requests
+- **`@tarsierjs/adapters/node`** — `toNodeHandler(server)` reads `node:http` incoming requests
   (including JSON, form, and text bodies) and writes status, headers, and response bodies.
-- **`@jobet1995/adapters/fetch`** — `toFetchHandler(server)` accepts a standard `Request` and returns a
+- **`@tarsierjs/adapters/fetch`** — `toFetchHandler(server)` accepts a standard `Request` and returns a
   `Response`, suitable for edge/serverless Fetch runtimes.
 
 The adapters package has no root entry point, so host-specific code stays split by subpath.
@@ -91,6 +91,6 @@ The adapters package has no root entry point, so host-specific code stays split 
 ## Page rendering and content
 
 For server-rendered pages, render a component with `renderToString` or `renderToStream` from
-`@jobet1995/server-renderer`, load `.trm` content with `@jobet1995/content`, and return the HTML from a
+`@tarsierjs/server-renderer`, load `.trm` content with `@tarsierjs/content`, and return the HTML from a
 route or fallback handler. See [Content & CMS](/advanced/content) and
 [File types](/guide/file-types).

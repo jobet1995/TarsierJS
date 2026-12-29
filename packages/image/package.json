@@ -1,5 +1,5 @@
 {
-  "name": "@jobet1995/image",
+  "name": "@tarsierjs/image",
   "version": "0.1.0",
   "description": "Responsive Image component and build-time image optimization for Tarsier.js.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@jobet1995/core": "^0.1.0"
+    "@tarsierjs/core": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

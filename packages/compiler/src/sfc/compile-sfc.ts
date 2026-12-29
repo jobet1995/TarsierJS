@@ -105,7 +105,7 @@ export function compileSfc(source: string, options?: SfcCompileOptions): SfcComp
       target: ts.ScriptTarget.ES2022,
       module: ts.ModuleKind.ESNext,
       jsx: options?.dev === true ? ts.JsxEmit.ReactJSXDev : ts.JsxEmit.ReactJSX,
-      jsxImportSource: options?.jsxImportSource ?? '@jobet1995/core',
+      jsxImportSource: options?.jsxImportSource ?? '@tarsierjs/core',
       sourceMap: true,
       removeComments: false,
     },

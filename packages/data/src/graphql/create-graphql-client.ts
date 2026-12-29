@@ -98,7 +98,7 @@ function operationKey(
 export function createGraphQLClient(options: GraphQLClientOptions): GraphQLClient {
   const endpoint = options.endpoint ?? options.url;
   if (typeof endpoint !== 'string' || endpoint.trim() === '') {
-    throw new Error('@jobet1995/data: createGraphQLClient() requires an endpoint URL.');
+    throw new Error('@tarsierjs/data: createGraphQLClient() requires an endpoint URL.');
   }
   const endpointUrl: string = endpoint;
   const defaultHeaders = options.headers;

@@ -1,4 +1,4 @@
-# @jobet1995/core
+# @tarsierjs/core
 
 > Public APIs, component types, automatic JSX runtime, context, lifecycle, and the app boundary for
 > Tarsier.js.
@@ -14,22 +14,22 @@
 - Context: `createContext`, `useContext`, `Context`, `ContextProviderProps`. Context uses
   `Context.Provider` as a component and `useContext(context)` to read the current value.
 - Lifecycle: `onMount`, `onCleanup`.
-- Ownership re-exports from `@jobet1995/reactivity`: `createRoot`, `getOwner`, `runWithOwner`,
+- Ownership re-exports from `@tarsierjs/reactivity`: `createRoot`, `getOwner`, `runWithOwner`,
   `Owner`.
 
 Subpaths:
 
-- `@jobet1995/core/jsx-runtime` — automatic runtime (`jsx`, `jsxs`, `Fragment`, `JSX` namespace).
-- `@jobet1995/core/jsx-dev-runtime` — development runtime (`jsxDEV`, `Fragment`, `JSX`).
-- `@jobet1995/core/internal` — renderer/compiler internals (descriptor helpers and component scope),
+- `@tarsierjs/core/jsx-runtime` — automatic runtime (`jsx`, `jsxs`, `Fragment`, `JSX` namespace).
+- `@tarsierjs/core/jsx-dev-runtime` — development runtime (`jsxDEV`, `Fragment`, `JSX`).
+- `@tarsierjs/core/internal` — renderer/compiler internals (descriptor helpers and component scope),
   not part of the stable public API.
 
 ## Usage
 
 ```tsx
-import { createApp, createContext, onMount, useContext } from '@jobet1995/core';
-import { createSignal } from '@jobet1995/reactivity';
-import { createRenderer } from '@jobet1995/runtime-dom';
+import { createApp, createContext, onMount, useContext } from '@tarsierjs/core';
+import { createSignal } from '@tarsierjs/reactivity';
+import { createRenderer } from '@tarsierjs/runtime-dom';
 
 const ThemeContext = createContext('light');
 
@@ -49,8 +49,8 @@ createApp(App, { renderer: createRenderer(), container: document.getElementById(
 ```
 
 Core stays platform-neutral: `createApp` accepts any `RendererAdapter` through `AppOptions`, and
-never imports `@jobet1995/runtime-dom`. The JSX runtime returns descriptors consumed by renderers and
-`@jobet1995/server-renderer`.
+never imports `@tarsierjs/runtime-dom`. The JSX runtime returns descriptors consumed by renderers and
+`@tarsierjs/server-renderer`.
 
 ## Scripts
 
@@ -64,4 +64,4 @@ npm test
 
 ## Dependencies
 
-- `@jobet1995/reactivity`
+- `@tarsierjs/reactivity`

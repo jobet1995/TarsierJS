@@ -1,4 +1,4 @@
-// Public entry point for @jobet1995/pwa.
+// Public entry point for @tarsierjs/pwa.
 //
 // Web App Manifest helpers, service worker generation, and browser
 // registration.

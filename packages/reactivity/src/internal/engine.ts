@@ -109,11 +109,11 @@ function registerCleanup(cleanup: () => void): void {
   const owner = activeOwner;
   if (owner === null) {
     throw new Error(
-      '@jobet1995/reactivity: onCleanup() must be called inside an active owner or effect.',
+      '@tarsierjs/reactivity: onCleanup() must be called inside an active owner or effect.',
     );
   }
   if (owner.disposed) {
-    throw new Error('@jobet1995/reactivity: cannot register cleanup on a disposed owner.');
+    throw new Error('@tarsierjs/reactivity: cannot register cleanup on a disposed owner.');
   }
   owner.cleanups.push(cleanup);
 }
@@ -390,7 +390,7 @@ export function createEffectInternal(
   const parent = activeOwner;
   if (parent !== null) {
     if (parent.disposed) {
-      throw new Error('@jobet1995/reactivity: cannot create an effect under a disposed owner.');
+      throw new Error('@tarsierjs/reactivity: cannot create an effect under a disposed owner.');
     }
     parent.cleanups.push(() => {
       disposeEffectNode(node);
@@ -419,7 +419,7 @@ export function createMemoInternal<T>(computation: () => T, options?: MemoOption
   const parent = activeOwner;
   if (parent !== null) {
     if (parent.disposed) {
-      throw new Error('@jobet1995/reactivity: cannot create a memo under a disposed owner.');
+      throw new Error('@tarsierjs/reactivity: cannot create a memo under a disposed owner.');
     }
     parent.cleanups.push(() => {
       disposeMemoNode(node);
@@ -443,7 +443,7 @@ export function createRootInternal<T>(fn: RootCallback<T>): T {
   const parent = activeOwner;
   if (parent !== null) {
     if (parent.disposed) {
-      throw new Error('@jobet1995/reactivity: cannot create a root under a disposed owner.');
+      throw new Error('@tarsierjs/reactivity: cannot create a root under a disposed owner.');
     }
     parent.cleanups.push(() => {
       disposeOwner(owner);

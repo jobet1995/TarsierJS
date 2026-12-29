@@ -47,14 +47,14 @@ Vite) and `npm run preview`.
 
 ## Minimal application
 
-A Tarsier.js browser app composes `@jobet1995/core` with the browser renderer from
-`@jobet1995/runtime-dom`, and uses `@jobet1995/compiler/vite` to compile `.trs`, `.trx`, and `.tsx`
+A Tarsier.js browser app composes `@tarsierjs/core` with the browser renderer from
+`@tarsierjs/runtime-dom`, and uses `@tarsierjs/compiler/vite` to compile `.trs`, `.trx`, and `.tsx`
 files.
 
 `src/components/Counter.trs`:
 
 ```tsx
-import { createSignal } from '@jobet1995/reactivity';
+import { createSignal } from '@tarsierjs/reactivity';
 
 export default function Counter() {
   const [count, setCount] = createSignal(0);
@@ -77,8 +77,8 @@ button {
 `src/main.trx`:
 
 ```tsx
-import { createApp } from '@jobet1995/core';
-import { createRenderer } from '@jobet1995/runtime-dom';
+import { createApp } from '@tarsierjs/core';
+import { createRenderer } from '@tarsierjs/runtime-dom';
 import Counter from './components/Counter.trs';
 
 const container = document.getElementById('root');
@@ -90,7 +90,7 @@ if (container !== null) {
 `vite.config.ts`:
 
 ```ts
-import { tarsierCompilerPlugin } from '@jobet1995/compiler/vite';
+import { tarsierCompilerPlugin } from '@tarsierjs/compiler/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -99,7 +99,7 @@ export default defineConfig({
 ```
 
 The shared TypeScript configuration uses the automatic JSX runtime with
-`"jsx": "react-jsx"` and `"jsxImportSource": "@jobet1995/core"`.
+`"jsx": "react-jsx"` and `"jsxImportSource": "@tarsierjs/core"`.
 
 ## What happens in a component
 
