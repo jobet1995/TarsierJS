@@ -9,7 +9,7 @@ framework code is written in TypeScript and distributed as ESM packages with dec
 
 ```text
 tarsierjs/
-├── packages/          # Eleven @tarsier/* ESM packages
+├── packages/          # Twenty-five @tarsier/* ESM packages
 ├── examples/          # Seven standalone example applications (placeholders)
 ├── docs/              # VitePress documentation (this site)
 ├── tests/             # Integration, type, fixture, e2e, and benchmark placeholders
@@ -33,12 +33,29 @@ tarsierjs/
 | `@tarsier/server-renderer` | Platform-neutral SSR and hydration                                      | 4     |
 | `@tarsier/content`         | CMS-like collections of Markdown files                                  | 4     |
 | `@tarsier/data`            | REST and GraphQL clients with request caching                           | 4     |
+| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                | 5     |
+| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                       | 5     |
+| `@tarsier/head`            | SSR-ready document head and SEO metadata management                     | 5     |
+| `@tarsier/server`          | Platform-neutral server, REST routes, GraphQL handler, middleware       | 5     |
+| `@tarsier/auth`            | Sessions, password hashing, OAuth providers                             | 5     |
+| `@tarsier/store`           | Named reactive global stores                                            | 5     |
+| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                       | 5     |
+| `@tarsier/config`          | Typed validated environment configuration                               | 5     |
+| `@tarsier/ui`              | Headless, accessible UI primitives                                      | 6     |
+| `@tarsier/motion`          | CSS-driven presence and transition primitives                           | 6     |
+| `@tarsier/image`           | Responsive image component and build-time optimization                  | 6     |
+| `@tarsier/pwa`             | Manifest, service worker generation, and registration                   | 6     |
+| `@tarsier/adapters`        | Node HTTP and Fetch API host adapters for `@tarsier/server`             | 6     |
+| `@tarsier/language-server` | Editor tooling foundation for `.trs` and Tarsier projects               | 6     |
 
 The browser UI layer (`@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`) comes first,
 followed by compilation, developer tooling, and the Phase 4 layers: server rendering
 (`@tarsier/server-renderer`), CMS-like Markdown content (`@tarsier/content`), and REST/GraphQL data
-(`@tarsier/data`). Together they cover the full stack, from direct DOM rendering in the browser to
-server-side rendering, hydration, and content-driven applications.
+(`@tarsier/data`). Phase 5 adds application features — forms, i18n, head, server, auth, store,
+realtime, and config. Phase 6 completes the ecosystem with headless UI primitives, motion, images,
+PWA, host adapters, and a language-server foundation. Together they cover the full stack, from
+direct DOM rendering in the browser to server-side rendering, hydration, and content-driven
+applications. See the [Capability map](/guide/capabilities) for every package and export.
 
 ## Dependency direction
 
@@ -53,6 +70,18 @@ server-side rendering, hydration, and content-driven applications.
 @tarsier/router          ──► @tarsier/core, @tarsier/runtime-dom
 @tarsier/content         ──► Markdown files (CMS-like collections; build/server I/O)
 @tarsier/data            ──► REST & GraphQL APIs (platform-neutral clients)
+@tarsier/forms           ──► @tarsier/reactivity
+@tarsier/i18n            ──► @tarsier/reactivity
+@tarsier/head            ──► document head descriptors (no DOM globals)
+@tarsier/server          ──► REST & GraphQL API routes, middleware
+@tarsier/auth            ──► session/OAuth interfaces (storage injected, no DB driver)
+@tarsier/store           ──► @tarsier/reactivity
+@tarsier/realtime        ──► @tarsier/reactivity
+@tarsier/config          ──► typed env records (no process globals)
+@tarsier/ui, motion, image ──► @tarsier/core
+@tarsier/pwa             ──► build-time manifest/service worker + browser registration
+@tarsier/adapters        ──► @tarsier/server (./node and ./fetch subpaths)
+@tarsier/language-server ──► @tarsier/compiler (diagnostics)
 @tarsier/server-renderer ──► @tarsier/core (no browser-only DOM APIs)
 @tarsier/testing         ──► @tarsier/core, @tarsier/runtime-dom
 @tarsier/devtools        ──► @tarsier/core, @tarsier/reactivity
@@ -68,6 +97,13 @@ Rules enforced by review (and planned for `scripts/verify-packages.ts`):
 - SSR code never imports browser-only DOM APIs.
 - `@tarsier/content` reads Markdown collections at build/server time; `@tarsier/data` must stay
   platform-neutral so the same REST and GraphQL clients work in the browser and during SSR.
+- `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`,
+  `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`, `@tarsier/ui`, `@tarsier/motion`,
+  `@tarsier/image`, and `@tarsier/language-server` are platform-neutral and must not use DOM or Node
+  globals in their public APIs.
+- Host- or browser-specific code is isolated to dedicated packages: `@tarsier/pwa` enables the
+  `DOM` library for registration, and `@tarsier/adapters` is split into `./node` and `./fetch`
+  subpaths so neither host bundles the other.
 
 ## TODO
 

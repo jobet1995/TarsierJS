@@ -23,8 +23,9 @@ features:
   - title: Full-stack by design
     details:
       One framework for browser UI, JSX compilation, routing, CMS-like Markdown content, REST and
-      GraphQL data, project tooling, devtools, testing, and server-side rendering with hydration.
-      Planned across Phases 1–4.
+      GraphQL data and API routes, forms, i18n, head management, auth, stores, realtime,
+      headless UI, motion, images, PWA, devtools, testing, and server-side rendering with
+      hydration. Planned across Phases 1–6.
   - title: Markdown CMS collections
     details: >-
       Content is organised like a CMS: typed collections of Markdown files with frontmatter,
@@ -33,6 +34,18 @@ features:
     details: >-
       Typed clients for REST endpoints and GraphQL APIs, with a shared request cache for server
       rendering and hydration. Planned for Phase 4.
+  - title: Forms, i18n & head
+    details: >-
+      Typed form state and validation, reactive message catalogs, and SSR-ready document head
+      management. Planned for Phase 5.
+  - title: REST & GraphQL API routes
+    details: >-
+      Platform-neutral server runtime with REST routes, GraphQL endpoint handling, and middleware.
+      Planned for Phase 5.
+  - title: Ecosystem modules
+    details: >-
+      Optional modules for authentication, stores, realtime, config, headless UI, motion, images,
+      PWA, host adapters, and editor tooling. Planned for Phases 5–6.
   - title: TypeScript-first
     details: >-
       Strict TypeScript, ESM packages, a scoped automatic JSX runtime with typed HTML and SVG

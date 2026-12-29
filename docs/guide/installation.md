@@ -40,7 +40,17 @@ npm install @tarsier/core @tarsier/runtime-dom
 # npm install @tarsier/content          (Phase 4)
 # npm install @tarsier/data             (Phase 4)
 # npm install @tarsier/server-renderer  (Phase 4)
+# npm install @tarsier/forms            (Phase 5)
+# npm install @tarsier/i18n             (Phase 5)
+# npm install @tarsier/head             (Phase 5)
+# npm install @tarsier/server           (Phase 5)
+# npm install @tarsier/auth @tarsier/store @tarsier/realtime @tarsier/config   (Phase 5)
+# npm install @tarsier/ui @tarsier/motion @tarsier/image @tarsier/pwa          (Phase 6)
+# npm install @tarsier/adapters @tarsier/language-server                       (Phase 6)
 ```
+
+Import `@tarsier/adapters/node` or `@tarsier/adapters/fetch` for the two host adapters (the package
+has no root entry point). See the [Capability map](/guide/capabilities) for the complete list.
 
 ## TODO
 

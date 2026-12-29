@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { describe, expect, it } from 'vitest';
 import { getCollection, loadContent } from '../src/index.js';
 import type { LoadedContent } from '../src/index.js';

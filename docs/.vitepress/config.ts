@@ -9,6 +9,9 @@ const guideSidebar = [
       { text: 'Installation', link: '/guide/installation' },
       { text: 'Quick start', link: '/guide/quick-start' },
       { text: 'Project structure', link: '/guide/project-structure' },
+      { text: 'Design principles', link: '/guide/design' },
+      { text: 'Capability map', link: '/guide/capabilities' },
+      { text: 'Testing', link: '/guide/testing' },
     ],
   },
 ];
@@ -43,8 +46,13 @@ const advancedSidebar = [
     text: 'Advanced',
     items: [
       { text: 'Context', link: '/advanced/context' },
+      { text: 'Forms & validation', link: '/advanced/forms' },
+      { text: 'Internationalization', link: '/advanced/i18n' },
       { text: 'Content & CMS', link: '/advanced/content' },
       { text: 'REST & GraphQL data', link: '/advanced/data' },
+      { text: 'Server & API routes', link: '/advanced/server' },
+      { text: 'Head & SEO', link: '/advanced/head' },
+      { text: 'Ecosystem modules', link: '/advanced/ecosystem' },
       { text: 'Custom renderers', link: '/advanced/custom-renderers' },
       { text: 'Performance', link: '/advanced/performance' },
     ],
@@ -61,6 +69,10 @@ const apiSidebar = [
       { text: 'Compiler', link: '/api/compiler' },
       { text: 'Content', link: '/api/content' },
       { text: 'Data', link: '/api/data' },
+      { text: 'Forms', link: '/api/forms' },
+      { text: 'i18n', link: '/api/i18n' },
+      { text: 'Head', link: '/api/head' },
+      { text: 'Server', link: '/api/server' },
     ],
   },
 ];
@@ -68,7 +80,7 @@ const apiSidebar = [
 export default defineConfig({
   title: 'Tarsier.js',
   description:
-    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, with code-first .trs single-file components, CMS-like Markdown content, REST and GraphQL data, and server-side rendering.',
+    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, with code-first .trs single-file components, CMS-like Markdown content, REST and GraphQL data and API routes, forms, i18n, head management, auth, realtime, optional ecosystem modules, and server-side rendering.',
   lang: 'en-US',
   cleanUrls: true,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],

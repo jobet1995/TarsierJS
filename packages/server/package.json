@@ -1,0 +1,49 @@
+{
+  "name": "@tarsier/server",
+  "version": "0.0.0",
+  "description": "Platform-neutral server runtime, REST API routes, GraphQL endpoint handling, and middleware for Tarsier.js.",
+  "license": "MIT",
+  "author": "Jobet P. Casquejo",
+  "homepage": "https://github.com/jobet1995/tarsierjs#readme",
+  "bugs": {
+    "url": "https://github.com/jobet1995/tarsierjs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jobet1995/tarsierjs.git",
+    "directory": "packages/server"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "clean": "tsc -b --clean tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "tarsierjs",
+    "full-stack",
+    "server",
+    "rest",
+    "graphql",
+    "api-routes",
+    "middleware"
+  ]
+}

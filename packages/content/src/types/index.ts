@@ -16,3 +16,9 @@ export type {
   MarkdownHeading,
   MarkdownOptions,
 } from '../markdown/markdown-types.js';
+export type {
+  SearchDocument,
+  SearchIndex,
+  SearchOptions,
+  SearchResult,
+} from '../search/search-types.js';

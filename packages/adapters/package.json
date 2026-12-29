@@ -1,0 +1,54 @@
+{
+  "name": "@tarsier/adapters",
+  "version": "0.0.0",
+  "description": "Host adapters that connect Tarsier.js servers to Node.js HTTP and Fetch API runtimes.",
+  "license": "MIT",
+  "author": "Jobet P. Casquejo",
+  "homepage": "https://github.com/jobet1995/tarsierjs#readme",
+  "bugs": {
+    "url": "https://github.com/jobet1995/tarsierjs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jobet1995/tarsierjs.git",
+    "directory": "packages/adapters"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./node": {
+      "types": "./dist/node/node-adapter.d.ts",
+      "import": "./dist/node/node-adapter.js",
+      "default": "./dist/node/node-adapter.js"
+    },
+    "./fetch": {
+      "types": "./dist/fetch/fetch-adapter.d.ts",
+      "import": "./dist/fetch/fetch-adapter.js",
+      "default": "./dist/fetch/fetch-adapter.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "clean": "tsc -b --clean tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@tarsier/server": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "tarsierjs",
+    "full-stack",
+    "adapters",
+    "node",
+    "fetch",
+    "edge",
+    "serverless"
+  ]
+}

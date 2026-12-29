@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { describe, expect, it } from 'vitest';
 import { createRoot, getOwner, onCleanup, runWithOwner } from '../src/index.js';
 

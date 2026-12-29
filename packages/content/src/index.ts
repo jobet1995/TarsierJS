@@ -7,4 +7,5 @@ export { parseFrontmatter } from './frontmatter/parse-frontmatter.js';
 export { compileMarkdown } from './markdown/compile-markdown.js';
 export { loadContent } from './loader/load-content.js';
 export { getCollection } from './query/content-query.js';
+export { buildSearchIndex } from './search/build-search-index.js';
 export type * from './types/index.js';

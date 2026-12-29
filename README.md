@@ -17,23 +17,37 @@ designed to cover the whole application stack:
   plugin.
 - **Routing:** client-side routing with route matching, navigation guards, history integration, and
   navigation components.
-- **Content (CMS):** content is organised the way a CMS organises it â€” collections of Markdown
+- **Content (CMS):** content is organised the way a CMS organises it — collections of Markdown
   files with frontmatter, typed schemas, and queryable entries (`@tarsier/content`).
 - **Data:** typed REST and GraphQL clients with a shared request cache for server rendering and
   browser code (`@tarsier/data`).
+- **Forms & i18n:** typed form state with validation (`@tarsier/forms`) and reactive message
+  catalogs with interpolation (`@tarsier/i18n`).
+- **Head & SEO:** SSR-ready document head descriptor management (`@tarsier/head`).
+- **Server API:** platform-neutral REST routes, GraphQL endpoint handling, and middleware
+  (`@tarsier/server`).
+- **Application & ecosystem modules:** optional first-party packages for authentication
+  (`@tarsier/auth`), stores (`@tarsier/store`), realtime (`@tarsier/realtime`), config
+  (`@tarsier/config`), headless UI (`@tarsier/ui`), motion (`@tarsier/motion`), images
+  (`@tarsier/image`), PWA (`@tarsier/pwa`), host adapters (`@tarsier/adapters`), and editor tooling
+  (`@tarsier/language-server`).
 - **Tooling:** project scaffolding and dev commands (`@tarsier/cli`), framework inspection
   (`@tarsier/devtools`), and testing utilities (`@tarsier/testing`).
 - **Server:** platform-neutral server-side rendering (string and streaming) with hydration
   (`@tarsier/server-renderer`), kept free of browser-only APIs.
 
-> ## âš ï¸ Project status: initial scaffolding
+> ## ⚠️ Project status: initial scaffolding
 >
 > **No layer of the stack is implemented yet.** This repository contains the monorepo folder
 > structure, workspace manifests, strict TypeScript configuration, placeholder source modules,
 > placeholder tests, documentation pages, example shells, and tooling configuration.
 >
-> - The full stack â€” browser UI, compiler, router, CMS-like Markdown content, REST/GraphQL data,
->   CLI, devtools, testing, and SSR/hydration â€” is scaffolded as placeholders.
+> - The full stack — browser UI, compiler, router, CMS-like Markdown content, REST/GraphQL data
+>   and API routes, forms, i18n, head management, auth, stores, realtime, config, headless UI,
+>   motion, images, PWA, host adapters, language server, CLI, devtools, testing, and SSR/hydration —
+>   is scaffolded as placeholders. See the
+>   [capability map](docs/guide/capabilities.md) and
+>   [design principles](docs/guide/design.md).
 > - Runtime exports are typed placeholders that **throw "not implemented" errors**.
 > - Example applications fail at startup by design (the compiler Vite plugin is a placeholder).
 > - Packages are `0.0.0` and are **not published** to npm.
@@ -46,31 +60,45 @@ designed to cover the whole application stack:
 
 ```text
 tarsierjs/
-â”œâ”€â”€ packages/
-â”‚   â”œâ”€â”€ reactivity/        # @tarsier/reactivity      (Phase 1)
-â”‚   â”œâ”€â”€ core/              # @tarsier/core            (Phase 1)
-â”‚   â”œâ”€â”€ runtime-dom/       # @tarsier/runtime-dom     (Phase 1)
-â”‚   â”œâ”€â”€ compiler/          # @tarsier/compiler        (Phase 2)
-â”‚   â”œâ”€â”€ router/            # @tarsier/router          (Phase 3)
-â”‚   â”œâ”€â”€ content/           # @tarsier/content         (Phase 4) â€” CMS-like Markdown content
-â”‚   â”œâ”€â”€ data/              # @tarsier/data            (Phase 4) â€” REST & GraphQL clients
-â”‚   â”œâ”€â”€ server-renderer/   # @tarsier/server-renderer (Phase 4)
-â”‚   â”œâ”€â”€ cli/               # @tarsier/cli             (Phase 3)
-â”‚   â”œâ”€â”€ devtools/          # @tarsier/devtools        (Phase 3)
-â”‚   â””â”€â”€ testing/           # @tarsier/testing         (Phase 3)
-â”œâ”€â”€ examples/              # counter, todo, forms, context, routing, dashboard, cms
-â”œâ”€â”€ docs/                  # VitePress documentation site
-â”œâ”€â”€ tests/                 # integration, type-tests, fixtures, e2e, benchmarks
-â”œâ”€â”€ scripts/               # orchestration placeholders (throw until implemented)
-â”œâ”€â”€ .changeset/            # Changesets configuration
-â”œâ”€â”€ .github/workflows/     # ci.yml, test.yml, build.yml, release.yml (disabled)
-â”œâ”€â”€ eslint.config.js
-â”œâ”€â”€ vitest.config.ts
-â”œâ”€â”€ tsconfig.base.json     # shared strict compiler options
-â”œâ”€â”€ tsconfig.json          # solution file with package project references
-â”œâ”€â”€ tsconfig.node.json     # type-checks scripts, Vitest config, and docs config
-â”œâ”€â”€ package.json
-â””â”€â”€ package-lock.json
+├── packages/
+│   ├── reactivity/        # @tarsier/reactivity      (Phase 1)
+│   ├── core/              # @tarsier/core            (Phase 1)
+│   ├── runtime-dom/       # @tarsier/runtime-dom     (Phase 1)
+│   ├── compiler/          # @tarsier/compiler        (Phase 2)
+│   ├── router/            # @tarsier/router          (Phase 3)
+│   ├── content/           # @tarsier/content         (Phase 4) — CMS-like Markdown content
+│   ├── data/              # @tarsier/data            (Phase 4) — REST & GraphQL clients
+│   ├── server-renderer/   # @tarsier/server-renderer (Phase 4)
+│   ├── forms/             # @tarsier/forms           (Phase 5) — typed forms & validation
+│   ├── i18n/              # @tarsier/i18n            (Phase 5) — reactive i18n
+│   ├── head/              # @tarsier/head            (Phase 5) — head & SEO metadata
+│   ├── server/            # @tarsier/server          (Phase 5) — REST & GraphQL API routes
+│   ├── auth/              # @tarsier/auth            (Phase 5) — sessions & OAuth
+│   ├── store/             # @tarsier/store           (Phase 5) — named reactive stores
+│   ├── realtime/          # @tarsier/realtime        (Phase 5) — WebSocket & SSE
+│   ├── config/            # @tarsier/config          (Phase 5) — typed env configuration
+│   ├── ui/                # @tarsier/ui              (Phase 6) — headless UI primitives
+│   ├── motion/            # @tarsier/motion          (Phase 6) — presence & transitions
+│   ├── image/             # @tarsier/image           (Phase 6) — responsive images
+│   ├── pwa/               # @tarsier/pwa             (Phase 6) — manifest, service worker
+│   ├── adapters/          # @tarsier/adapters        (Phase 6) — Node & Fetch host adapters
+│   ├── language-server/   # @tarsier/language-server (Phase 6) — editor tooling
+│   ├── cli/               # @tarsier/cli             (Phase 3)
+│   ├── devtools/          # @tarsier/devtools        (Phase 3)
+│   └── testing/           # @tarsier/testing         (Phase 3)
+├── examples/              # counter, todo, forms, context, routing, dashboard, cms
+├── docs/                  # VitePress documentation site
+├── tests/                 # integration, type-tests, fixtures, e2e, benchmarks
+├── scripts/               # orchestration placeholders (throw until implemented)
+├── .changeset/            # Changesets configuration
+├── .github/workflows/     # ci.yml, test.yml, build.yml, release.yml (disabled)
+├── eslint.config.js
+├── vitest.config.ts
+├── tsconfig.base.json     # shared strict compiler options
+├── tsconfig.json          # solution file with package project references
+├── tsconfig.node.json     # type-checks scripts, Vitest config, and docs config
+├── package.json
+└── package-lock.json
 ```
 
 ## Packages
@@ -88,29 +116,57 @@ tarsierjs/
 | `@tarsier/server-renderer` | Platform-neutral `renderToString`, `renderToStream`, `hydrate`                         | 4     | Placeholder exports |
 | `@tarsier/content`         | CMS-like collections of Markdown files, frontmatter, typed queries                     | 4     | Placeholder exports |
 | `@tarsier/data`            | Typed REST and GraphQL clients with a shared request cache                             | 4     | Placeholder exports |
+| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                               | 5     | Placeholder exports |
+| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                                      | 5     | Placeholder exports |
+| `@tarsier/head`            | SSR-ready document head and SEO metadata management                                    | 5     | Placeholder exports |
+| `@tarsier/server`          | REST routes, GraphQL endpoint handler, middleware, platform-neutral server             | 5     | Placeholder exports |
+| `@tarsier/auth`            | Sessions, password hashing, and OAuth providers                                        | 5     | Placeholder exports |
+| `@tarsier/store`           | Named reactive global stores                                                           | 5     | Placeholder exports |
+| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                                      | 5     | Placeholder exports |
+| `@tarsier/config`          | Typed, validated environment configuration                                             | 5     | Placeholder exports |
+| `@tarsier/ui`              | Headless, unstyled accessible UI primitives                                            | 6     | Placeholder exports |
+| `@tarsier/motion`          | CSS-driven `Presence` and transition primitives                                        | 6     | Placeholder exports |
+| `@tarsier/image`           | Responsive `Image` component and build-time optimization                               | 6     | Placeholder exports |
+| `@tarsier/pwa`             | Web app manifest, service worker generation, and registration                          | 6     | Placeholder exports |
+| `@tarsier/adapters`        | Node HTTP (`./node`) and Fetch (`./fetch`) host adapters for `@tarsier/server`         | 6     | Placeholder exports |
+| `@tarsier/language-server` | Editor-tooling foundation for `.trs` and Tarsier.js projects                           | 6     | Placeholder exports |
 
 Each package has its own `package.json`, `tsconfig.json` (composite project), `README.md`, `src/`,
 and `tests/`. All packages are ESM (`"type": "module"`) and publish `dist/` with declaration files
 once built. Together they cover the full stack: browser UI, compilation, routing, CMS-like Markdown
-content, REST and GraphQL data, developer tooling, server rendering, and hydration.
+content (with search), REST and GraphQL data, forms, i18n, document head management, API server
+routes, auth, stores, realtime, config, headless UI, motion, images, PWA, host adapters, language
+server, developer tooling, server rendering, and hydration.
 
 ## Dependency architecture
 
 ```text
 @tarsier/reactivity
-        â†‘
+        ↑
     @tarsier/core
-        â†‘
+        ↑
  @tarsier/runtime-dom
 
-@tarsier/compiler â”€â”€â–º typescript (compiler API)
-@tarsier/router          â”€â”€â–º @tarsier/core, @tarsier/runtime-dom
-@tarsier/content         â”€â”€â–º Markdown files (CMS-like collections; build/server I/O)
-@tarsier/data            â”€â”€â–º REST & GraphQL APIs (platform-neutral clients)
-@tarsier/server-renderer â”€â”€â–º @tarsier/core (platform-neutral; no DOM library)
-@tarsier/testing         â”€â”€â–º @tarsier/core, @tarsier/runtime-dom
-@tarsier/devtools        â”€â”€â–º @tarsier/core, @tarsier/reactivity
-@tarsier/cli             â”€â”€â–º development/build tooling only
+@tarsier/compiler ──► typescript (compiler API)
+@tarsier/router          ──► @tarsier/core, @tarsier/runtime-dom
+@tarsier/content         ──► Markdown files (CMS-like collections; build/server I/O)
+@tarsier/data            ──► REST & GraphQL APIs (platform-neutral clients)
+@tarsier/forms           ──► @tarsier/reactivity
+@tarsier/i18n            ──► @tarsier/reactivity
+@tarsier/head            ──► document head descriptors (no DOM globals)
+@tarsier/server          ──► REST & GraphQL API routes, middleware
+@tarsier/auth            ──► session/OAuth interfaces (storage injected, no DB driver)
+@tarsier/store           ──► @tarsier/reactivity
+@tarsier/realtime        ──► @tarsier/reactivity
+@tarsier/config          ──► typed env records (no process globals)
+@tarsier/ui, motion, image ──► @tarsier/core
+@tarsier/pwa             ──► build-time manifest/service worker + browser registration
+@tarsier/adapters        ──► @tarsier/server (./node and ./fetch subpaths)
+@tarsier/language-server ──► @tarsier/compiler (diagnostics)
+@tarsier/server-renderer ──► @tarsier/core (platform-neutral; no DOM library)
+@tarsier/testing         ──► @tarsier/core, @tarsier/runtime-dom
+@tarsier/devtools        ──► @tarsier/core, @tarsier/reactivity
+@tarsier/cli             ──► development/build tooling only
 ```
 
 Architecture rules:
@@ -127,6 +183,33 @@ Architecture rules:
   Markdown files from the filesystem at build/server time, and `@tarsier/data` provides REST and
   GraphQL clients that work in both the browser and server runtimes without browser-only APIs.
   Neither package has workspace dependencies yet.
+- **Application and ecosystem modules stay platform-neutral.** Forms, i18n, head, server, auth,
+  store, realtime, config, UI, motion, image, and language-server packages omit `DOM` and Node types
+  from their public APIs. Browser- or host-specific code is isolated: `@tarsier/pwa` enables `DOM`
+  for registration, and `@tarsier/adapters` splits `./node` and `./fetch` into separate subpaths so
+  neither host bundles the other.
+- **Complete, but modular.** Only the foundation (`reactivity`, `core`, `runtime-dom`) is mandatory;
+  every other capability is an optional package with no cross-dependencies beyond what it needs.
+
+### What makes Tarsier.js different
+
+- **One reactive model from DOM to server** — signals drive UI bindings, forms, i18n, stores,
+  realtime, and devtools; there is no separate state library.
+- **No virtual DOM and no template DSL** — JSX is the only markup, and bindings update only the
+  nodes they affect.
+- **Code-first `.trs` components** — TypeScript + JSX with one optional `@style` section; no
+  wrappers, macros, or directives.
+- **Content is part of the framework** — Markdown collections with frontmatter, typed queries, and
+  a build-time search index.
+- **Full-stack type continuity** — typed content, form values, REST/GraphQL clients, API routes,
+  and head descriptors.
+- **Explicit over magic** — no decorators, no macros, no implicit env loading, no `any`; unimplemented
+  APIs throw.
+
+Read [`docs/guide/design.md`](./docs/guide/design.md) and
+[`docs/guide/capabilities.md`](./docs/guide/capabilities.md) for the complete design principles and
+capability inventory.
+
 - **No cycles.** Workspace dependencies follow the graph above; examples depend on the packages they
   demonstrate.
 
@@ -186,7 +269,7 @@ npm run format:check
 
 | Script                 | What it does                                                                                       |
 | ---------------------- | -------------------------------------------------------------------------------------------------- |
-| `npm run build`        | Builds all eleven packages with `tsc -b` (project references, declarations, source maps).          |
+| `npm run build`        | Builds all twenty-five packages with `tsc -b` (project references, declarations, source maps).     |
 | `npm test`             | Runs `npm run build`, then Vitest (unit, integration, and type tests) with Happy DOM.              |
 | `npm run test:watch`   | Runs Vitest in watch mode. Build first; integration tests import `dist/` outputs.                  |
 | `npm run typecheck`    | Builds packages, then type-checks root tests, `scripts/`, tooling configs, and every workspace.    |
@@ -211,7 +294,10 @@ same function in core and reactivity, and the built JSX runtime is wired through
 import source. Planned behaviour is recorded as `it.todo(...)` entries. Type tests check the public
 types (`Component`, `ComponentProps`, `JSX.IntrinsicElements`, reactivity types).
 
-No test claims that a framework feature works.
+No test claims that a framework feature works. Platform-neutral package tests start with
+`// @vitest-environment node`; Happy DOM is reserved for DOM, testing-utility, and integration
+tests. See [`docs/guide/testing.md`](./docs/guide/testing.md) for the full strategy (unit, type,
+fixture, integration, E2E, benchmarks, and quality gates).
 
 ## JSX configuration
 
@@ -228,8 +314,8 @@ Tarsier.js uses the **automatic JSX runtime**:
 
 Runtime entry points:
 
-- `@tarsier/core/jsx-runtime` â€” `jsx`, `jsxs`, `Fragment`, and the `JSX` namespace
-- `@tarsier/core/jsx-dev-runtime` â€” `jsxDEV`, `Fragment`, and the `JSX` namespace
+- `@tarsier/core/jsx-runtime` — `jsx`, `jsxs`, `Fragment`, and the `JSX` namespace
+- `@tarsier/core/jsx-dev-runtime` — `jsxDEV`, `Fragment`, and the `JSX` namespace
 
 The `JSX` namespace is exported from the runtime modules (module-scoped, not global). It types
 standard HTML and SVG tags through TypeScript's `HTMLElementTagNameMap` and
@@ -288,15 +374,18 @@ for the rules, planned compilation pipeline, and open questions.
 
 ## Development priorities
 
-| Phase | Packages                                                                   |
-| ----- | -------------------------------------------------------------------------- |
-| 1     | `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`             |
-| 2     | `@tarsier/compiler`                                                        |
-| 3     | `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`, `@tarsier/devtools` |
-| 4     | `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`            |
+| Phase | Packages                                                                                                                                         |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1     | `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`                                                                                   |
+| 2     | `@tarsier/compiler`                                                                                                                              |
+| 3     | `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`, `@tarsier/devtools`                                                                       |
+| 4     | `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`                                                                                  |
+| 5     | `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config` |
+| 6     | `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`                              |
 
 Later-phase folders exist so the architecture is visible, but they are not implemented ahead of
-the foundation.
+the foundation. The [capability map](docs/guide/capabilities.md) lists every package, export, and
+phase.
 
 ## Tooling notes
 
@@ -317,19 +406,19 @@ the foundation.
 
 ## Known intentionally incomplete configuration
 
-| Area                     | Current state                                                                                                                           |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Package source           | Exports are placeholders that throw; no reactive engine, renderer, compiler, router, content, data, SSR, devtools, or CLI logic exists. |
-| JSX runtime              | `jsx`/`jsxs`/`jsxDEV` throw; JSX has types but no runtime.                                                                              |
-| `.trs` SFCs              | Types and `parseSfc`/`compileSfc` placeholders exist; no SFC compiler, Vite transform, or editor extension yet.                         |
-| Examples                 | `vite dev`/`vite build` fail in the placeholder compiler plugin; `main.tsx` bootstrap throws.                                           |
-| Compiler Vite plugin     | `tarsierCompilerPlugin()` throws at config load time.                                                                                   |
-| `scripts/*.ts`           | All six scripts throw "not implemented"; root scripts use `tsc -b` instead.                                                             |
-| Release workflow         | Disabled with `if: ${{ false }}`; no npm publishing or provenance setup is active.                                                      |
-| E2E and benchmark suites | README placeholders only; Playwright and a benchmark runner are not installed.                                                          |
-| Unit test coverage       | Mostly `it.todo` plans plus assertions that placeholders throw.                                                                         |
-| CLI `tarsier` binary     | Runs and exits 1 with "not implemented".                                                                                                |
-| Coverage reporting       | No coverage provider configured yet.                                                                                                    |
+| Area                     | Current state                                                                                                                                                                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Package source           | Exports are placeholders that throw; no reactive engine, renderer, compiler, router, content, data, forms, i18n, head, server, auth, store, realtime, config, ui, motion, image, pwa, adapters, language-server, SSR, devtools, or CLI logic exists. |
+| JSX runtime              | `jsx`/`jsxs`/`jsxDEV` throw; JSX has types but no runtime.                                                                                                                                                                                           |
+| `.trs` SFCs              | Types and `parseSfc`/`compileSfc` placeholders exist; no SFC compiler, Vite transform, or editor extension yet.                                                                                                                                      |
+| Examples                 | `vite dev`/`vite build` fail in the placeholder compiler plugin; `main.tsx` bootstrap throws.                                                                                                                                                        |
+| Compiler Vite plugin     | `tarsierCompilerPlugin()` throws at config load time.                                                                                                                                                                                                |
+| `scripts/*.ts`           | All six scripts throw "not implemented"; root scripts use `tsc -b` instead.                                                                                                                                                                          |
+| Release workflow         | Disabled with `if: ${{ false }}`; no npm publishing or provenance setup is active.                                                                                                                                                                   |
+| E2E and benchmark suites | README placeholders only; Playwright and a benchmark runner are not installed.                                                                                                                                                                       |
+| Unit test coverage       | Mostly `it.todo` plans plus assertions that placeholders throw.                                                                                                                                                                                      |
+| CLI `tarsier` binary     | Runs and exits 1 with "not implemented".                                                                                                                                                                                                             |
+| Coverage reporting       | No coverage provider configured yet.                                                                                                                                                                                                                 |
 
 ## Contributing
 
@@ -338,4 +427,4 @@ Release notes live in [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](./LICENSE) Â© Jobet P. Casquejo
+[MIT](./LICENSE) © Jobet P. Casquejo

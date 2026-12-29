@@ -13,6 +13,7 @@ throws a "not implemented" error.
 - `markdown/` — compile Markdown into renderable output with heading metadata
 - `loader/` — load configured collections from a content root of Markdown files
 - `query/` — typed access to loaded collections (`getCollection`)
+- `search/` — build-time full-text search index over loaded content (`buildSearchIndex`)
 
 ## Planned content structure
 
@@ -62,9 +63,10 @@ const entries = getCollection(content, 'posts');
 | `compileMarkdown`  | function | Placeholder (throws) |
 | `loadContent`      | function | Placeholder (throws) |
 | `getCollection`    | function | Placeholder (throws) |
+| `buildSearchIndex` | function | Placeholder (throws) |
 
-Collection, entry, schema, frontmatter, Markdown, and loader types are exported from the package
-root.
+Collection, entry, schema, frontmatter, Markdown, loader, and search types (`SearchIndex`,
+`SearchDocument`, `SearchResult`, `SearchOptions`) are exported from the package root.
 
 ## Integration notes
 

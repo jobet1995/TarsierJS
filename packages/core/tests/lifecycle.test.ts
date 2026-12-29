@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { describe, expect, it } from 'vitest';
 import { onCleanup as reactivityOnCleanup } from '@tarsier/reactivity';
 import { onCleanup, onMount } from '../src/index.js';

@@ -11,11 +11,14 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 ### Added
 
 - Initial npm workspaces monorepo: `packages/*` and `examples/*`, ESM packages, strict shared
-  TypeScript configuration, and project references across all eleven packages.
-- Eleven `@tarsier/*` packages with placeholder source modules, typed stub exports, tests, and
+  TypeScript configuration, and project references across all twenty-five packages.
+- Twenty-five `@tarsier/*` packages with placeholder source modules, typed stub exports, tests, and
   package READMEs: `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`,
-  `@tarsier/compiler`, `@tarsier/router`, `@tarsier/content`, `@tarsier/data`,
-  `@tarsier/server-renderer`, `@tarsier/cli`, `@tarsier/devtools`, and `@tarsier/testing`.
+  `@tarsier/compiler`, `@tarsier/router`, `@tarsier/content`, `@tarsier/data`, `@tarsier/forms`,
+  `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`,
+  `@tarsier/realtime`, `@tarsier/config`, `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`,
+  `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`, `@tarsier/server-renderer`,
+  `@tarsier/cli`, `@tarsier/devtools`, and `@tarsier/testing`.
 - Automatic JSX runtime type surface for `@tarsier/core/jsx-runtime` and
   `@tarsier/core/jsx-dev-runtime`, with a module-scoped `JSX` namespace and typed HTML/SVG intrinsic
   elements.
@@ -37,6 +40,23 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
   compiler macros, or directives. Includes `parseSfc`/`compileSfc` placeholders and SFC types in
   `@tarsier/compiler`, sample `.trs` files in the counter, todo, and cms examples, and the
   Single-file components documentation page.
+- Phase 5 application features as placeholder packages: `@tarsier/forms` (typed form state and
+  validators), `@tarsier/i18n` (reactive locales, message catalogs, interpolation), `@tarsier/head`
+  (SSR-ready document head descriptors and rendering), `@tarsier/server` (platform-neutral REST
+  routes, GraphQL endpoint handler, middleware, and server runtime), `@tarsier/auth` (sessions,
+  password hashing, OAuth providers), `@tarsier/store` (named reactive stores), `@tarsier/realtime`
+  (WebSocket and Server-Sent Events clients), and `@tarsier/config` (typed environment
+  configuration). Added the Forms & validation, Internationalization, Head & SEO, and Server & API
+  routes documentation and API pages.
+- Phase 6 ecosystem and platform modules as placeholder packages: `@tarsier/ui` (headless
+  accessible primitives), `@tarsier/motion` (`Presence` transitions), `@tarsier/image` (responsive
+  images and build-time optimization), `@tarsier/pwa` (manifest, service worker, registration),
+  `@tarsier/adapters` (Node and Fetch host adapters as subpaths), and `@tarsier/language-server`
+  (editor tooling foundation). Added the Ecosystem modules page.
+- Content search API in `@tarsier/content`: `buildSearchIndex` with `SearchIndex`,
+  `SearchDocument`, `SearchResult`, and `SearchOptions` types.
+- Design principles (differentiation manifesto) and the complete capability map documentation pages,
+  linked from the README and sidebar.
 - Full-stack content and data layers: `@tarsier/content` (CMS-like Markdown collections,
   frontmatter, typed queries), `@tarsier/data` (REST and GraphQL clients with a shared request
   cache), the `examples/cms` Markdown content tree (`posts`, `pages`, `authors`), and the
@@ -44,6 +64,10 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 
 ### Changed
 
+- Testing layout: platform-neutral package test suites (reactivity, core, compiler, content, data,
+  router, server-renderer, CLI, devtools) now start with `// @vitest-environment node`; Happy DOM is
+  reserved for runtime-dom, testing-utility, and integration tests. Added the `docs/guide/testing.md`
+  strategy guide covering unit, type, fixture, integration, E2E, benchmark, and CI layers.
 - Upgraded documentation tooling from VitePress `1.6.4` to `2.0.0-alpha.21`, which uses the root
   Vite 8.4.6 workspace dependency. This removes the vulnerable Vite 5 / `esbuild` chain
   (`GHSA-67mh-4wv8-2f99`, `GHSA-p4f5-76q4-ffq7`, and related advisories) from the dependency tree;

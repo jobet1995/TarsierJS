@@ -2,7 +2,9 @@
 
 Thanks for your interest in Tarsier.js! Tarsier.js is a TypeScript-first full-stack framework
 covering browser UI, JSX compilation, routing, CMS-like Markdown content, REST and GraphQL data,
-CLI, devtools, testing, and server-side rendering with hydration.
+forms, i18n, document head management, server API routes, auth, stores, realtime, config, headless
+UI, motion, images, PWA, host adapters, editor tooling, CLI, devtools, testing, and server-side
+rendering with hydration.
 
 The project is in its initial scaffolding phase: the monorepo structure, configuration, and
 placeholder modules are in place, and the next step is implementing the Phase 1 foundation
@@ -41,6 +43,10 @@ Do not start later-phase features before the foundation exists:
    `@tarsier/devtools`
 4. **Phase 4 — Server rendering, content, and data:** `@tarsier/server-renderer`, `@tarsier/content`,
    `@tarsier/data`
+5. **Phase 5 — Application features:** `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`,
+   `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`
+6. **Phase 6 — Ecosystem & platform:** `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`,
+   `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`
 
 ## Repository conventions
 
@@ -85,6 +91,15 @@ Do not start later-phase features before the foundation exists:
 - **Data clients are platform-neutral.** `@tarsier/data` implements REST and GraphQL clients that
   must work in both the browser and server runtimes. Its TypeScript project omits `DOM` and Node
   types, so do not rely on browser-only or Node-only globals in public APIs.
+- **Application and ecosystem modules are platform-neutral.** `@tarsier/forms`, `@tarsier/i18n`,
+  `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`,
+  `@tarsier/config`, `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, and
+  `@tarsier/language-server` must not depend on DOM or Node globals in their public APIs.
+- **Host-specific code is isolated.** `@tarsier/adapters` holds Node (`./node`) and Fetch (`./fetch`)
+  adapters for `@tarsier/server` in separate subpaths; `@tarsier/pwa` is the only optional module
+  that enables `DOM` types for browser registration. No other package should add browser-specific
+  dependencies. `@tarsier/auth` injects storage through `SessionStore` and never bundles a database
+  driver.
 - **Compiler uses TypeScript.** Use the TypeScript compiler API for parsing and transforms instead
   of reimplementing a parser or type checker.
 - **Keep packages focused.** Do not add dependencies that belong to another package.
@@ -115,11 +130,16 @@ Do not start later-phase features before the foundation exists:
 
 ### Tests and type tests
 
-- Vitest + Happy DOM: `packages/*/tests/*.test.ts` and `tests/integration/*.test.tsx`.
+- Vitest: package tests live in `packages/*/tests/*.test.ts`; integration tests live in
+  `tests/integration/*.test.tsx`. The full strategy is in `docs/guide/testing.md`.
+- Test files that do not touch the DOM must start with `// @vitest-environment node`; this includes
+  reactivity, core, compiler (`.trs`), content, data, router, server-renderer, CLI, and devtools
+  tests. Happy DOM is reserved for runtime-dom, testing utilities, and integration tests.
 - Type tests: `tests/type-tests/*.test-d.ts`, type-checked with `tsc -p tests/tsconfig.json` and
   executed by Vitest typecheck mode.
 - `npm test` builds packages first because integration and type tests import the built `dist/`
-  entry points.
+  entry points. No real network calls or repository writes in tests: stub `fetch` and use temporary
+  directories for filesystem tests.
 - Add tests with every behaviour change. Replace `it.todo` entries with real assertions as features
   land, and keep the negative placeholder tests only while a placeholder still exists.
 

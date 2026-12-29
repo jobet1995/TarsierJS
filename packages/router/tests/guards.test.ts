@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { describe, expect, it } from 'vitest';
 import { runGuards } from '../src/index.js';
 import type { RouteMatch, RouteRecord } from '../src/index.js';

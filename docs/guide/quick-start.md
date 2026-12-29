@@ -7,17 +7,20 @@ title: Quick start
 ::: warning No runnable quick start yet
 Tarsier.js is a full-stack framework, but no layer can run yet. `createApp()` in `@tarsier/core`,
 `createRenderer()` in `@tarsier/runtime-dom`, and the JSX factories in `@tarsier/core/jsx-runtime`
-all throw "not implemented" errors, and the router, content, data, server renderer, and CLI
-packages do the same. The examples in `examples/` are placeholders and fail at startup by design.
+all throw "not implemented" errors, and every other package (router, content, data, forms, i18n,
+head, server, auth, store, realtime, config, UI, motion, image, PWA, adapters, language server, and
+CLI) does the same. The examples in `examples/` are placeholders and fail at startup by design.
 :::
 
 ## What exists today
 
-- A strict TypeScript monorepo with eleven ESM packages and project references.
+- A strict TypeScript monorepo with twenty-five ESM packages and project references.
 - An automatic JSX runtime surface (`jsxImportSource: "@tarsier/core"`) with typed intrinsic
   elements. The factories are placeholders.
-- Placeholder APIs for reactivity, routing, CMS-like Markdown content, REST and GraphQL data, SSR,
-  testing, devtools, and the CLI.
+- Placeholder APIs across the complete stack: reactivity, routing, CMS-like Markdown content and
+  search, REST and GraphQL data, API routes, forms, i18n, document head management, auth, stores,
+  realtime, config, UI primitives, motion, images, PWA, host adapters, language server, SSR,
+  testing, devtools, and the CLI. See the [Capability map](/guide/capabilities).
 
 ## Planned workflow
 

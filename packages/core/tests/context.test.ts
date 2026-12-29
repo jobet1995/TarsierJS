@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { describe, expect, it } from 'vitest';
 import { createContext, useContext } from '../src/index.js';
 import type { Context } from '../src/index.js';
