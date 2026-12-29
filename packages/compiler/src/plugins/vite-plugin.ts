@@ -1,6 +1,7 @@
-// Vite plugin placeholder for Tarsier.js JSX compilation.
-// TODO(Phase 2): implement the transform hook using the compiler pipeline in
-// this package and expose it to Vite examples.
+// Vite plugin placeholder for Tarsier.js compilation.
+// TODO(Phase 2): implement the transform hooks using the compiler pipeline in
+// this package: compile `.trs` single-file component imports with
+// `compileSfc` and JSX in `.tsx` files using the JSX transform.
 import type { Plugin } from 'vite';
 
 /** Options for the Tarsier.js Vite plugin. */

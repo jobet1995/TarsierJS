@@ -1,0 +1,36 @@
+export interface Todo {
+  readonly id: string;
+  readonly title: string;
+  readonly done: boolean;
+}
+
+export interface TodoItemProps {
+  readonly todo: Todo;
+  readonly onToggle: (id: string) => void;
+}
+
+// Placeholder single-file component — not compiled yet (Phase 2).
+export default function TodoItem(props: TodoItemProps) {
+  return (
+    <li class={props.todo.done ? 'todo-item done' : 'todo-item'}>
+      <label>
+        <input
+          type="checkbox"
+          checked={props.todo.done}
+          onChange={() => props.onToggle(props.todo.id)}
+        />
+        <span>{props.todo.title}</span>
+      </label>
+    </li>
+  );
+}
+
+@style
+.todo-item {
+  list-style: none;
+}
+
+.todo-item.done span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}

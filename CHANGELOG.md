@@ -31,6 +31,12 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
   `dashboard`, and `cms`.
 - Tarsier.js logo: a hand-authored SVG tarsier emblem (`docs/public/logo.svg`) wired into the
   VitePress nav bar and favicon and shown in the root README.
+- `.trs` single-file component format: code-first and deliberately simpler than Vue SFCs — a
+  TypeScript + JSX module whose default export is the component, with one optional trailing `@style`
+  section (scoped by default; `@style global` opts out), and no `<template>`/`<script>` blocks,
+  compiler macros, or directives. Includes `parseSfc`/`compileSfc` placeholders and SFC types in
+  `@tarsier/compiler`, sample `.trs` files in the counter, todo, and cms examples, and the
+  Single-file components documentation page.
 - Full-stack content and data layers: `@tarsier/content` (CMS-like Markdown collections,
   frontmatter, typed queries), `@tarsier/data` (REST and GraphQL clients with a shared request
   cache), the `examples/cms` Markdown content tree (`posts`, `pages`, `authors`), and the

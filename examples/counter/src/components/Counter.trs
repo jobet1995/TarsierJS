@@ -1,0 +1,28 @@
+import { createSignal } from '@tarsier/reactivity';
+
+// Placeholder single-file component — not compiled yet (Phase 2).
+export default function Counter() {
+  const [count, setCount] = createSignal(0);
+
+  return (
+    <button class="counter" type="button" onClick={() => setCount((value) => value + 1)}>
+      Count: {count()}
+    </button>
+  );
+}
+
+@style
+.counter {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #0b1220;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.counter:hover {
+  border-color: #f59e0b;
+}

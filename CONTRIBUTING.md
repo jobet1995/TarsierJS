@@ -99,6 +99,20 @@ Do not start later-phase features before the foundation exists:
 - Do not claim JSX expressions are reactive until the compiler and runtime implement and test that
   behaviour.
 
+### Single-file components
+
+- `.trs` is the framework's own single-file component extension. It is deliberately code-first
+  and minimal: a TypeScript + JSX module whose default export is the component, optionally followed
+  by one trailing `@style` section (scoped by default; `@style global` opts out).
+- Do not add Vue-style `<template>`/`<script setup>` blocks, compiler macros such as `defineProps`,
+  or directive prefixes. Props are ordinary typed function parameters.
+- `@style` must be the last section, appear at most once, and start at column 0 on its own line;
+  everything after it is CSS.
+- Use `.trs` when a component benefits from co-located scoped styles (PascalCase filenames, for
+  example `Counter.trs`) and `.tsx` for plain JSX components.
+- Do not claim `.trs` support until `parseSfc`/`compileSfc` and the Vite plugin are implemented
+  and tested.
+
 ### Tests and type tests
 
 - Vitest + Happy DOM: `packages/*/tests/*.test.ts` and `tests/integration/*.test.tsx`.

@@ -34,9 +34,10 @@ features:
       Typed clients for REST endpoints and GraphQL APIs, with a shared request cache for server
       rendering and hydration. Planned for Phase 4.
   - title: TypeScript-first
-    details:
-      Strict TypeScript, ESM packages, and a scoped automatic JSX runtime with typed HTML and SVG
-      intrinsic elements.
+    details: >-
+      Strict TypeScript, ESM packages, a scoped automatic JSX runtime with typed HTML and SVG
+      intrinsic elements, and code-first `.trs` single-file components with one optional
+      `@style` section.
 ---
 
 ::: warning Project status: scaffolding

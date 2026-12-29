@@ -1,7 +1,7 @@
 {
   "name": "@tarsier/compiler",
   "version": "0.0.0",
-  "description": "JSX compilation, AST transforms, static analysis, and code generation for Tarsier.js, built on the TypeScript compiler API.",
+  "description": "JSX and .trs single-file component compilation, AST transforms, static analysis, and code generation for Tarsier.js, built on the TypeScript compiler API.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",
   "homepage": "https://github.com/jobet1995/tarsierjs#readme",
@@ -57,6 +57,8 @@
     "tarsierjs",
     "compiler",
     "jsx",
+    "single-file-components",
+    "sfc",
     "vite-plugin",
     "typescript"
   ]

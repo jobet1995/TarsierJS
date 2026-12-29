@@ -20,19 +20,19 @@ tarsierjs/
 
 ## Packages and phases
 
-| Package                    | Responsibility                                        | Phase |
-| -------------------------- | ----------------------------------------------------- | ----- |
-| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching | 1     |
-| `@tarsier/core`            | Public APIs, components, JSX runtime, context, app    | 1     |
-| `@tarsier/runtime-dom`     | Direct browser DOM renderer                           | 1     |
-| `@tarsier/compiler`        | TypeScript compiler API based JSX compilation         | 2     |
-| `@tarsier/testing`         | Render helpers and matchers for tests                 | 3     |
-| `@tarsier/router`          | Client-side routing                                   | 3     |
-| `@tarsier/cli`             | Project scaffolding and dev commands                  | 3     |
-| `@tarsier/devtools`        | Inspection, timeline, and performance tooling         | 3     |
-| `@tarsier/server-renderer` | Platform-neutral SSR and hydration                    | 4     |
-| `@tarsier/content`         | CMS-like collections of Markdown files                | 4     |
-| `@tarsier/data`            | REST and GraphQL clients with request caching         | 4     |
+| Package                    | Responsibility                                                          | Phase |
+| -------------------------- | ----------------------------------------------------------------------- | ----- |
+| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                   | 1     |
+| `@tarsier/core`            | Public APIs, components, JSX runtime, context, app                      | 1     |
+| `@tarsier/runtime-dom`     | Direct browser DOM renderer                                             | 1     |
+| `@tarsier/compiler`        | TypeScript compiler API based JSX and code-first `.trs` SFC compilation | 2     |
+| `@tarsier/testing`         | Render helpers and matchers for tests                                   | 3     |
+| `@tarsier/router`          | Client-side routing                                                     | 3     |
+| `@tarsier/cli`             | Project scaffolding and dev commands                                    | 3     |
+| `@tarsier/devtools`        | Inspection, timeline, and performance tooling                           | 3     |
+| `@tarsier/server-renderer` | Platform-neutral SSR and hydration                                      | 4     |
+| `@tarsier/content`         | CMS-like collections of Markdown files                                  | 4     |
+| `@tarsier/data`            | REST and GraphQL clients with request caching                           | 4     |
 
 The browser UI layer (`@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`) comes first,
 followed by compilation, developer tooling, and the Phase 4 layers: server rendering

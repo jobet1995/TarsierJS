@@ -1,0 +1,39 @@
+import type { ContentEntry } from '@tarsier/content';
+
+export interface PostData {
+  readonly title: string;
+  readonly description: string;
+  readonly date: string;
+}
+
+export interface PostCardProps {
+  readonly post: ContentEntry<PostData>;
+}
+
+// Placeholder single-file component — not compiled yet (Phase 2).
+export default function PostCard(props: PostCardProps) {
+  return (
+    <article class="post-card">
+      <p class="post-card__meta">{props.post.data.date}</p>
+      <h2>{props.post.data.title}</h2>
+      <p>{props.post.data.description}</p>
+      <a href={`/posts/${props.post.slug}`}>Read post</a>
+    </article>
+  );
+}
+
+@style
+.post-card {
+  padding: 1.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.post-card__meta {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}

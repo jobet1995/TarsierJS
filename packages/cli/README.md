@@ -12,7 +12,7 @@ is scaffolded and no dev server is started.
 - `generators/` — project and component generators
 - `templates/` — `basic`, `minimal`, and `router` project templates (empty placeholders)
 - `utilities/` — logger and file-system helpers
-- `cli.ts` — executable entry point (`bin.tarsier` → `dist/cli.js`)
+- `cli.ts` — executable entry point (`bin.trs` → `dist/cli.js`)
 
 ## Current behaviour
 

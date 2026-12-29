@@ -19,6 +19,7 @@ const fundamentalsSidebar = [
     items: [
       { text: 'Components', link: '/fundamentals/components' },
       { text: 'JSX', link: '/fundamentals/jsx' },
+      { text: 'Single-file components', link: '/fundamentals/single-file-components' },
       { text: 'Props', link: '/fundamentals/props' },
       { text: 'Lifecycle', link: '/fundamentals/lifecycle' },
     ],
@@ -67,7 +68,7 @@ const apiSidebar = [
 export default defineConfig({
   title: 'Tarsier.js',
   description:
-    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, with CMS-like Markdown content, REST and GraphQL data, and server-side rendering.',
+    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, with code-first .trs single-file components, CMS-like Markdown content, REST and GraphQL data, and server-side rendering.',
   lang: 'en-US',
   cleanUrls: true,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],

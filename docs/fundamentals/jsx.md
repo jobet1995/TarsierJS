@@ -30,6 +30,14 @@ That resolves to two package subpaths:
 | `@tarsier/core/jsx-runtime`     | `jsx`, `jsxs`, `Fragment`, `JSX` namespace |
 | `@tarsier/core/jsx-dev-runtime` | `jsxDEV`, `Fragment`, `JSX` namespace      |
 
+## JSX inside `.trs` files
+
+JSX is the only markup syntax in Tarsier.js. It is used in `.tsx` components and at the top of
+`.trs` single-file components — TypeScript + JSX modules whose default export is the component,
+optionally followed by one `@style` section. There is no separate template language. See
+[Single-file components](/fundamentals/single-file-components) for the format and the (currently
+placeholder) compiler API.
+
 ## Scoped JSX namespace
 
 The `JSX` namespace is exported from `@tarsier/core/jsx-runtime` rather than declared globally. This
