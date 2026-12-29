@@ -2,7 +2,7 @@
 
 > Platform-neutral document head and SEO metadata management for Tarsier.js.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Exports
 

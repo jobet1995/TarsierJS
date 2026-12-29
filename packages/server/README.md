@@ -3,7 +3,7 @@
 > Platform-neutral server runtime with REST API routes, GraphQL endpoint handling, and middleware
 > for Tarsier.js.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Exports
 

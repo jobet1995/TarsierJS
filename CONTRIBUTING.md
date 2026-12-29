@@ -6,9 +6,9 @@ forms, i18n, document head management, server API routes, auth, stores, realtime
 UI, motion, images, PWA, host adapters, editor tooling, CLI, devtools, testing, and server-side
 rendering with hydration.
 
-All six development phases are implemented in this workspace and covered by unit, integration, and
-type tests. Packages remain at version `0.0.0` and are not published yet. Contributions that follow
-the rules below are welcome.
+All packages are implemented in this workspace and covered by unit, integration, and type tests.
+Packages remain at version `0.1.0` and are not published yet. Contributions that follow the rules
+below are welcome.
 
 By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
@@ -39,16 +39,16 @@ local workspace package.
 
 The packages are organised into six implemented layers:
 
-1. **Phase 1 — Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
-2. **Phase 2 — Compilation:** `@tarsier/compiler`
-3. **Phase 3 — Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
-   `@tarsier/devtools`
-4. **Phase 4 — Server rendering, content, and data:** `@tarsier/server-renderer`, `@tarsier/content`,
-   `@tarsier/data`
-5. **Phase 5 — Application features:** `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`,
-   `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`
-6. **Phase 6 — Ecosystem & platform:** `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`,
-   `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`
+- **Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
+- **Compilation:** `@tarsier/compiler`
+- **Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
+  `@tarsier/devtools`
+- **Server rendering, content, and data:** `@tarsier/server-renderer`, `@tarsier/content`,
+  `@tarsier/data`
+- **Application features:** `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`,
+  `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`
+- **Ecosystem & platform:** `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`,
+  `@tarsier/adapters`, `@tarsier/language-server`
 
 Keep the dependency direction from the [README](./README.md) architecture graph: lower layers must
 never import higher-level packages.
@@ -76,7 +76,7 @@ never import higher-level packages.
 - Errors from public APIs should include the package and operation, for example
   `@tarsier/forms: unknown field "email".`
 - Scripts in `scripts/` throw until they do real work. Release automation stays disabled until the
-  packages are publishable, and packages remain at `0.0.0` until the first release.
+  packages are publishable, and packages remain at `0.1.0` until the first release.
 
 ### Architecture rules
 
@@ -168,7 +168,7 @@ change a package in a way that should affect its released version, add a changes
 npm run changeset
 ```
 
-Packages are currently `0.0.0` and unpublished, and the release workflow is disabled; changesets are
+Packages are currently `0.1.0` and unpublished, and the release workflow is disabled; changesets are
 still recorded so the first release has accurate notes. Private examples are not published.
 
 ## Pull request checklist

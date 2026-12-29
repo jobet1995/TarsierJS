@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Project scaffolding and development commands for Tarsier.js.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",

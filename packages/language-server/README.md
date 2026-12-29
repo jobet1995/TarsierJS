@@ -3,7 +3,7 @@
 > Editor-tooling facade for `.trs`, `.trx`, `.trc`, `.tsx`, `.ts`, and Markdown documents in
 > Tarsier.js projects.
 
-**Status:** implemented (`0.0.0`, not yet published to npm). The facade is done; an LSP
+**Status:** implemented (`0.1.0`, not yet published to npm). The facade is done; an LSP
 stdio/JSON-RPC transport and VS Code client are still planned.
 
 ## Exports

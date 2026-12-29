@@ -2,7 +2,7 @@
 
 > Reactive WebSocket and Server-Sent Events clients built on Tarsier.js signals.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Exports
 

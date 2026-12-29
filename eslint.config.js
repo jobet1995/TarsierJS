@@ -17,6 +17,7 @@ export default tseslint.config(
       'docs/.vitepress/cache/**',
       'docs/.vitepress/dist/**',
       'packages/cli/src/templates/**',
+      'default-app/**',
     ],
   },
   {

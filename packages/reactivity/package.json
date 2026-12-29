@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/reactivity",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Fine-grained reactive primitives, dependency tracking, ownership, and cleanup for Tarsier.js.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",

@@ -9,7 +9,7 @@ tests, integration tests that compose the real built packages, compiler tests fo
 `.trc` modules, and browser end-to-end tests for the examples once Playwright is wired in.
 
 ::: tip Current state
-All six phases are implemented and covered by unit, type, integration, and compiler tests. Browser
+All packages are implemented and covered by unit, type, integration, and compiler tests. Browser
 end-to-end and benchmark suites are still planned placeholders under `tests/e2e/` and
 `tests/benchmarks/`.
 :::
@@ -65,9 +65,10 @@ Other conventions:
   code generation with inline source maps, `.trs` parsing errors, scoped CSS rewriting, default
   export validation, and dev-runtime output.
 - **Developer experience:** router path/query utilities, route matching (static, params, nested,
-  redirects), guards, history adapters, `Link`/`RouterView`, testing render/queries/events/cleanup,
-  devtools inspector/signal/timeline/performance/bridge, CLI argument parsing, generators, scaffolds,
-  and `check` diagnostics.
+  redirects), guards, history adapters, `Link`/`RouterView`, testing render/queries/events/cleanup
+  ([Testing API](/api/testing)), devtools inspector/signal/timeline/performance/bridge
+  ([Devtools API](/api/devtools)), CLI argument parsing, generators, scaffolds (`create`/`start`),
+  templates, and `check` diagnostics ([CLI & commands](/guide/cli)).
 - **Server, content & data:** string and streaming SSR, HTML escaping, state serialization, hydration
   mismatch handling and interactive updates after hydration; frontmatter parsing, Markdown
   compilation with headings, `.trm`/`.md` content loading, schema validation, queries and search
@@ -116,7 +117,7 @@ npx tsc -p tests/tsconfig.json --noEmit  # type tests only
   Extend to a Node 22.22 / 24 / 26 matrix when publishing.
 - `test.yml` runs the test suite and typecheck; add the Playwright job there once E2E tests exist.
 - Add real tests for new behavior and type tests for public API changes. Avoid leaving new
-  `it.todo` entries without a tracking issue or phase.
+  `it.todo` entries without a tracking issue.
 - No coverage provider or thresholds are configured yet. When adding one, require strong coverage for
   `@tarsier/reactivity`, `@tarsier/core`, and `@tarsier/runtime-dom`.
 - `scripts/verify-packages.ts` (placeholder) will enforce dependency-graph rules and packed tarball

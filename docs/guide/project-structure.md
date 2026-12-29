@@ -9,18 +9,24 @@ framework code is written in TypeScript and distributed as ESM packages with dec
 
 ```text
 tarsierjs/
-├── packages/          # Twenty-five @tarsier/* ESM packages (all phases implemented)
+├── packages/          # Twenty-five @tarsier/* ESM packages (all implemented)
 ├── examples/          # Seven runnable example applications
+├── default-app/       # Generated default starter from `npm start` (recreated each run; gitignored)
 ├── editors/vscode/    # Declarative VS Code extension (icons + grammars for Tarsier file types)
 ├── docs/              # VitePress documentation (this site)
 ├── tests/             # Integration, type tests, fixtures, and e2e/benchmark directories
-├── scripts/           # Build/release orchestration placeholders (not yet wired)
+├── scripts/           # start.mjs (used by `npm start`) plus release orchestration placeholders
 ├── .changeset/        # Changesets configuration
 └── .github/workflows/ # CI, test, build, and release (disabled) workflows
 ```
 
-All six phases are implemented. The examples are runnable with `npm run dev`/`npm run build`
-after building the workspace packages; packages remain `0.0.0` and are not yet published to npm.
+All packages are implemented. Root `npm start` builds the packages, generates the default project
+structure in `default-app/`, and starts it with Vite. The bundled examples are runnable with
+`npm start`/`npm run dev` and `npm run build` after building the workspace packages; packages remain
+`0.1.0` and are not yet published to npm. Applications created with `tarsier create` or
+`tarsier start` also receive the standard folder structure (`src/components/`, `src/routes/`,
+`public/`) and default starter files. See [CLI & project commands](/guide/cli) for the generated
+folder tree and template details.
 
 ## Tarsier file types
 
@@ -38,44 +44,44 @@ See [File types](/guide/file-types) for syntax examples, standard-file compatibi
 status. The `editors/vscode` extension provides icons, language ids, and grammars for all four
 extensions.
 
-## Packages and phases
+## Packages and layers
 
-| Package                    | Responsibility                                                             | Phase |
-| -------------------------- | -------------------------------------------------------------------------- | ----- |
-| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                      | 1     |
-| `@tarsier/core`            | Public APIs, components, JSX runtime, context, app                         | 1     |
-| `@tarsier/runtime-dom`     | Direct browser DOM renderer                                                | 1     |
-| `@tarsier/compiler`        | TypeScript compiler API based JSX and `.trs` / `.trx` / `.trc` compilation | 2     |
-| `@tarsier/testing`         | Render helpers and matchers for tests                                      | 3     |
-| `@tarsier/router`          | Client-side routing                                                        | 3     |
-| `@tarsier/cli`             | Project scaffolding and dev commands                                       | 3     |
-| `@tarsier/devtools`        | Inspection, timeline, and performance tooling                              | 3     |
-| `@tarsier/server-renderer` | Platform-neutral SSR and hydration                                         | 4     |
-| `@tarsier/content`         | CMS-like collections of `.trm` Markdown files                              | 4     |
-| `@tarsier/data`            | REST and GraphQL clients with request caching                              | 4     |
-| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                   | 5     |
-| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                          | 5     |
-| `@tarsier/head`            | SSR-ready document head and SEO metadata management                        | 5     |
-| `@tarsier/server`          | Platform-neutral server, REST routes, GraphQL handler, middleware          | 5     |
-| `@tarsier/auth`            | Sessions, password hashing, OAuth providers                                | 5     |
-| `@tarsier/store`           | Named reactive global stores                                               | 5     |
-| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                          | 5     |
-| `@tarsier/config`          | Typed validated environment configuration                                  | 5     |
-| `@tarsier/ui`              | Headless, accessible UI primitives                                         | 6     |
-| `@tarsier/motion`          | CSS-driven presence and transition primitives                              | 6     |
-| `@tarsier/image`           | Responsive image component and build-time optimization                     | 6     |
-| `@tarsier/pwa`             | Manifest, service worker generation, and registration                      | 6     |
-| `@tarsier/adapters`        | Node HTTP and Fetch API host adapters for `@tarsier/server`                | 6     |
-| `@tarsier/language-server` | Editor tooling for `.trs`, `.trx`, `.trm`, `.trc`, and Tarsier projects    | 6     |
+| Package                    | Responsibility                                                             |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                      |
+| `@tarsier/core`            | Public APIs, components, JSX runtime, context, app                         |
+| `@tarsier/runtime-dom`     | Direct browser DOM renderer                                                |
+| `@tarsier/compiler`        | TypeScript compiler API based JSX and `.trs` / `.trx` / `.trc` compilation |
+| `@tarsier/testing`         | Render helpers and matchers for tests                                      |
+| `@tarsier/router`          | Client-side routing                                                        |
+| `@tarsier/cli`             | Project start, scaffolding, and dev commands                               |
+| `@tarsier/devtools`        | Inspection, timeline, and performance tooling                              |
+| `@tarsier/server-renderer` | Platform-neutral SSR and hydration                                         |
+| `@tarsier/content`         | CMS-like collections of `.trm` Markdown files                              |
+| `@tarsier/data`            | REST and GraphQL clients with request caching                              |
+| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                   |
+| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                          |
+| `@tarsier/head`            | SSR-ready document head and SEO metadata management                        |
+| `@tarsier/server`          | Platform-neutral server, REST routes, GraphQL handler, middleware          |
+| `@tarsier/auth`            | Sessions, password hashing, OAuth providers                                |
+| `@tarsier/store`           | Named reactive global stores                                               |
+| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                          |
+| `@tarsier/config`          | Typed validated environment configuration                                  |
+| `@tarsier/ui`              | Headless, accessible UI primitives                                         |
+| `@tarsier/motion`          | CSS-driven presence and transition primitives                              |
+| `@tarsier/image`           | Responsive image component and build-time optimization                     |
+| `@tarsier/pwa`             | Manifest, service worker generation, and registration                      |
+| `@tarsier/adapters`        | Node HTTP and Fetch API host adapters for `@tarsier/server`                |
+| `@tarsier/language-server` | Editor tooling for `.trs`, `.trx`, `.trm`, `.trc`, and Tarsier projects    |
 
-The browser UI layer (`@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`) comes first,
-followed by compilation, developer tooling, and the Phase 4 layers: server rendering
-(`@tarsier/server-renderer`), CMS-like Markdown content (`@tarsier/content`), and REST/GraphQL data
-(`@tarsier/data`). Phase 5 adds application features — forms, i18n, head, server, auth, store,
-realtime, and config. Phase 6 completes the ecosystem with headless UI primitives, motion, images,
-PWA, host adapters, and a language-server foundation. Together they cover the full stack, from
-direct DOM rendering in the browser to server-side rendering, hydration, and content-driven
-applications. See the [Capability map](/guide/capabilities) for every package and export.
+The browser UI layer (`@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`) sits at the
+base, followed by compilation, developer tooling, server rendering (`@tarsier/server-renderer`),
+CMS-like Markdown content (`@tarsier/content`), and REST/GraphQL data (`@tarsier/data`). Application
+features cover forms, i18n, head, server, auth, store, realtime, and config, while the ecosystem
+layer adds headless UI primitives, motion, images, PWA, host adapters, and the language-server
+foundation. Together they cover the full stack, from direct DOM rendering in the browser to
+server-side rendering, hydration, and content-driven applications. See the
+[Capability map](/guide/capabilities) for every package and export.
 
 ## Dependency direction
 
@@ -124,10 +130,3 @@ Architecture rules (planned to be automated by `scripts/verify-packages.ts`):
 - Host- or browser-specific code is isolated to dedicated packages: `@tarsier/pwa` enables the
   `DOM` library for registration, and `@tarsier/adapters` is split into `./node` and `./fetch`
   subpaths so neither host bundles the other.
-
-## TODO
-
-- [ ] Implement `scripts/verify-packages.ts` to check exports, manifests, and the dependency graph
-      automatically.
-- [ ] Generate this package table from package manifests if it starts drifting.
-- [ ] Wire `tarsier.config.trc` loading into `@tarsier/cli` (the file is scaffolded today).

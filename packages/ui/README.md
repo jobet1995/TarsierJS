@@ -2,7 +2,7 @@
 
 > Headless, unstyled, accessible UI primitives built for Tarsier.js direct DOM rendering.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Primitives
 

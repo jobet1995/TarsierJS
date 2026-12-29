@@ -39,3 +39,6 @@ Thumbs.db
 # Temporary folders
 .tmp/
 .temp/
+
+# Generated default starter (recreated by `npm start`)
+default-app/

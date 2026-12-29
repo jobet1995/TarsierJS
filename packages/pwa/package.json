@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/pwa",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Web app manifest, service worker generation, and offline support for Tarsier.js applications.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",

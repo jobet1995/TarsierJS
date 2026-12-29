@@ -51,7 +51,7 @@ complete application stack without copying the programming model of any other fr
 
 ## Current reality
 
-All six phases are implemented and covered by automated tests. Packages remain version `0.0.0` and
-are not yet published to npm; planned follow-ups include the LSP client, end-to-end/browser
-benchmarks, and direct `tarsier.config.trc` loading in the CLI. See the
-[Capability map](/guide/capabilities) for the complete feature inventory.
+All packages are implemented and covered by automated tests. Packages remain version `0.1.0` and are
+not yet published to npm; planned follow-ups include the LSP client, end-to-end/browser benchmarks,
+and direct `tarsier.config.trc` loading in the CLI. See the [Capability map](/guide/capabilities)
+for the complete feature inventory.

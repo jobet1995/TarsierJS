@@ -2,7 +2,7 @@
 
 > Component and application testing helpers for Happy DOM (and other DOM) environments.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Exports
 

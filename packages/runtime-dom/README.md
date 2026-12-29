@@ -2,7 +2,7 @@
 
 > Direct DOM renderer, reactive bindings, attributes, events, and directives for Tarsier.js.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Exports
 

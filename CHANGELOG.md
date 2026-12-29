@@ -10,26 +10,26 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 
 ### Added
 
-- **Phase 1 — Foundation:** `@tarsier/reactivity` (signals, effects, eager memos, ownership,
+- **Foundation:** `@tarsier/reactivity` (signals, effects, eager memos, ownership,
   batching, cleanup, `untrack`), `@tarsier/core` (JSX runtime and descriptors, components, context,
   `onMount`/`onCleanup`, app boundary), and `@tarsier/runtime-dom` (anchor-based direct DOM renderer,
   attributes, events, directives, refs, fine-grained dynamic bindings, hydration hook).
-- **Phase 2 — Compilation:** `@tarsier/compiler` with TypeScript compiler API parsing, JSX/TS
+- **Compilation:** `@tarsier/compiler` with TypeScript compiler API parsing, JSX/TS
   transforms, `.trs` SFC parsing and compilation, scoped CSS via `data-tarsier-scope`, reactive
   thunk transform, static/dynamic JSX analysis, code generation with inline source maps,
   diagnostics, and the `@tarsier/compiler/vite` plugin for `.trs`, `.trx`, `.tsx`, and `.trc`.
-- **Phase 3 — Developer experience:** `@tarsier/router` (routes, nested matching, params, redirects,
+- **Developer experience:** `@tarsier/router` (routes, nested matching, params, redirects,
   guards, history adapter, `Link`, `RouterView`), `@tarsier/testing` (`render`, `cleanup`, `screen`,
-  events, matcher types), `@tarsier/cli` (`create`, `dev`, `build`, `preview`, `check`, `generate`,
-  project templates and generators), and `@tarsier/devtools` (inspector, component tree, signal
+  events, matcher types), `@tarsier/cli` (`start`, `create`, `dev`, `build`, `preview`, `check`,
+  `generate`, project templates and generators), and `@tarsier/devtools` (inspector, component tree, signal
   inspector, timeline, performance monitor, bridge).
-- **Phase 4 — Server rendering, content, and data:** `@tarsier/server-renderer` (`renderToString`,
+- **Server rendering, content, and data:** `@tarsier/server-renderer` (`renderToString`,
   `renderToStream`, `escapeHtml`, `serializeState`, `hydrate` with mismatch reporting and recovery),
   `@tarsier/content` (collections of `.trm`/`.md` files, YAML frontmatter parser, GFM Markdown
   compiler, filesystem loader, typed queries, deterministic search index with serialization), and
   `@tarsier/data` (REST and GraphQL clients, shared TTL request cache with in-flight deduplication,
   platform-neutral fetch contract, structured client errors).
-- **Phase 5 — Application features:** `@tarsier/forms` (reactive form controller, dirty/touched
+- **Application features:** `@tarsier/forms` (reactive form controller, dirty/touched
   tracking, sync/async validators, built-in validators), `@tarsier/i18n` (reactive locale signal,
   fallback lookup, interpolation, plural/select formatting), `@tarsier/head` (keyed head entries,
   title templates, escaped SSR rendering), `@tarsier/server` (REST router, GraphQL handler,
@@ -37,7 +37,7 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
   OAuth with state and PKCE S256), `@tarsier/store` (named reactive stores with subscriptions),
   `@tarsier/realtime` (reactive WebSocket and SSE clients with reconnects), and `@tarsier/config`
   (typed env parsing with public-prefix filtering and no ambient `process.env` access).
-- **Phase 6 — Ecosystem and platform:** `@tarsier/ui` (accessible headless `Dialog`, `Menu`, `Tabs`,
+- **Ecosystem and platform:** `@tarsier/ui` (accessible headless `Dialog`, `Menu`, `Tabs`,
   `Tooltip`, `Switch`), `@tarsier/motion` (CSS-driven `Presence` with reduced-motion support),
   `@tarsier/image` (`Image` plus deterministic build-time optimization planning), `@tarsier/pwa`
   (manifest validation, service worker generation, browser registration), `@tarsier/adapters`
@@ -53,10 +53,19 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 - **Workspace examples:** runnable Vite applications `counter`, `todo`, `forms` (typed reactive
   validation), `context`, `routing`, `dashboard`, and `cms` (raw `.trm` imports, parsing, Markdown
   compilation, author lookup, and live search).
-- **One-command startup:** root `npm start` builds the workspace packages (via `prestart`) and
-  starts the `counter` example with Vite; other examples start from the root with
+- **One-command startup and default scaffolding:** root `npm start` builds the workspace packages
+  (via `prestart`), generates a fresh default project folder structure and starter files in
+  `default-app/` from the `basic` template, and starts it with Vite. The CLI adds
+  `tarsier start <project>`, which scaffolds a missing/empty project directory with the default
+  folder structure and template, starts existing projects without overwriting, and forwards Vite
+  options (`--host`, `--port`, `--open`, `--mode`, `--base`). Other examples start from the root with
   `npm start --workspace @tarsier-examples/<name>`. Every example exposes `start` as an alias for
-  `dev`, and projects scaffolded by `tarsier create` include a `start` script.
+  `dev`, and projects scaffolded by `tarsier create` or `tarsier start` include a `start` script
+  (`tarsier start .`).
+- **Complete CLI project templates:** `tarsier create` now generates `src/components/`,
+  `src/routes/`, and `public/` for every template, with a working `Counter.trs` (basic) or a wired
+  router (`NavBar`, `HomePage`, `AboutPage`) for the router template, plus base styles and a
+  favicon.
 - **Documentation:** VitePress site covering guide, fundamentals, reactivity, advanced guides, API
   references for the core stack and major modules, and package READMEs for all 25 packages, with
   remaining planned work labelled explicitly.
@@ -73,7 +82,7 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 
 ### Notes
 
-- Packages remain at version `0.0.0` and are not yet published to npm; the release workflow is
+- Packages remain at version `0.1.0` and are not yet published to npm; the release workflow is
   disabled with `if: ${{ false }}`.
 - Orchestration scripts in `scripts/` remain placeholders and throw; root scripts call `tsc -b`,
   Vitest, ESLint, and Prettier directly.

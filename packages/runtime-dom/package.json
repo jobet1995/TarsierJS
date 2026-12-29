@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/runtime-dom",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Browser DOM renderer for Tarsier.js that mounts component trees and updates individual nodes through reactive bindings.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",
@@ -35,8 +35,8 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/core": "*",
-    "@tarsier/reactivity": "*"
+    "@tarsier/core": "^0.1.0",
+    "@tarsier/reactivity": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

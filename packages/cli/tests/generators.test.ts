@@ -51,8 +51,12 @@ describe('generators', () => {
       '.gitignore',
       'index.html',
       'package.json',
+      'public/favicon.svg',
       'src/app.trx',
+      'src/components/Counter.trs',
       'src/main.trx',
+      'src/routes/.gitkeep',
+      'src/styles.css',
       'tarsier.config.trc',
       'tsconfig.json',
       'vite.config.ts',
@@ -65,18 +69,26 @@ describe('generators', () => {
     };
     expect(packageJson.name).toBe('my-app');
     expect(packageJson.scripts.dev).toBe('tarsier dev');
-    expect(packageJson.scripts.start).toBe('tarsier dev');
-    expect(packageJson.dependencies['@tarsier/core']).toBe('*');
-    expect(packageJson.dependencies['@tarsier/reactivity']).toBe('*');
+    expect(packageJson.scripts.start).toBe('tarsier start .');
+    expect(packageJson.dependencies['@tarsier/core']).toBe('^0.1.0');
+    expect(packageJson.dependencies['@tarsier/reactivity']).toBe('^0.1.0');
 
     const main = await readFile(path.join(target, 'src', 'main.trx'), 'utf8');
     expect(main).toContain("from '@tarsier/core'");
     expect(main).toContain("from '@tarsier/runtime-dom'");
     expect(main).toContain("from './app.trx'");
+    expect(main).toContain("import './styles.css'");
 
     const app = await readFile(path.join(target, 'src', 'app.trx'), 'utf8');
-    expect(app).toContain("from '@tarsier/reactivity'");
+    expect(app).toContain("from './components/Counter.trs'");
     expect(app).toContain('export function App()');
+
+    const counter = await readFile(path.join(target, 'src', 'components', 'Counter.trs'), 'utf8');
+    expect(counter).toContain("from '@tarsier/reactivity'");
+    expect(counter).toContain('export default function Counter()');
+
+    const styles = await readFile(path.join(target, 'src', 'styles.css'), 'utf8');
+    expect(styles).toContain('font-family');
 
     const viteConfig = await readFile(path.join(target, 'vite.config.ts'), 'utf8');
     expect(viteConfig).toContain("from '@tarsier/compiler/vite'");
@@ -110,10 +122,37 @@ describe('generators', () => {
     const routerPackage = JSON.parse(
       await readFile(path.join(routerTarget, 'package.json'), 'utf8'),
     ) as { dependencies: Record<string, string> };
-    expect(routerPackage.dependencies['@tarsier/router']).toBe('*');
-    expect(await readFile(path.join(routerTarget, 'src', 'app.trx'), 'utf8')).toContain(
-      '<RouterView />',
-    );
+    expect(routerPackage.dependencies['@tarsier/router']).toBe('^0.1.0');
+    expect(await listTree(routerTarget)).toEqual([
+      '.gitignore',
+      'index.html',
+      'package.json',
+      'public/favicon.svg',
+      'src/app.trx',
+      'src/components/NavBar.trs',
+      'src/main.trx',
+      'src/routes/AboutPage.trs',
+      'src/routes/HomePage.trs',
+      'src/styles.css',
+      'tarsier.config.trc',
+      'tsconfig.json',
+      'vite.config.ts',
+    ]);
+    const routerApp = await readFile(path.join(routerTarget, 'src', 'app.trx'), 'utf8');
+    expect(routerApp).toContain('createRouter');
+    expect(routerApp).toContain("from './components/NavBar.trs'");
+    expect(routerApp).toContain("from './routes/HomePage.trs'");
+    expect(routerApp).toContain("from './routes/AboutPage.trs'");
+    expect(routerApp).toContain('<RouterView />');
+    expect(
+      await readFile(path.join(routerTarget, 'src', 'components', 'NavBar.trs'), 'utf8'),
+    ).toContain('Link');
+    expect(
+      await readFile(path.join(routerTarget, 'src', 'routes', 'HomePage.trs'), 'utf8'),
+    ).toContain('export default function HomePage()');
+    expect(
+      await readFile(path.join(routerTarget, 'src', 'routes', 'AboutPage.trs'), 'utf8'),
+    ).toContain('export default function AboutPage()');
   });
 
   it('creates a typed .trs single-file component from a PascalCase name', async () => {

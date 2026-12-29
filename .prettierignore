@@ -3,6 +3,7 @@ node_modules
 dist
 coverage
 *.tsbuildinfo
+default-app
 
 # Generated lockfile and caches
 package-lock.json

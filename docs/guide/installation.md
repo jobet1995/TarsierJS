@@ -5,9 +5,9 @@ title: Installation
 # Installation
 
 ::: warning Not published yet
-All six phases are implemented in this workspace, but the `@tarsier/*` packages are still
-`0.0.0` and are **not published to npm** yet. The registry install commands below become available
-once packages are released; until then, use the workspace examples or link local packages.
+All packages are implemented in this workspace, but the `@tarsier/*` packages are still `0.1.0` and
+are **not published to npm** yet. The registry install commands below become available once
+packages are released; until then, use the workspace examples or link local packages.
 :::
 
 ## Supported package managers and runtimes
@@ -33,28 +33,31 @@ Notes:
   import { createApp } from 'npm:@tarsier/core';
   ```
 
-  Dedicated Deno JSX configuration is still a documentation TODO.
-
 - **Yarn:** Yarn Classic and Yarn Berry both install the same registry packages; module resolution
   uses each package's `exports` map and `types`.
-- **CLI:** `@tarsier/cli` implements `create`, `dev`, `build`, `preview`, `check`, and `generate`;
-  once published its `tarsier` binary runs through the usual manager runners (`npx tarsier`,
-  `pnpm exec tarsier`, `yarn tarsier`, `bun run tarsier`). In this repository you can run it from
+- **CLI:** `@tarsier/cli` implements `start`, `create`, `dev`, `build`, `preview`, `check`, and
+  `generate`; once published its `tarsier` binary runs through the usual manager runners
+  (`npx tarsier`, `pnpm exec tarsier`, `yarn tarsier`, `bun run tarsier`). `tarsier start <project>`
+  scaffolds a new project if needed and starts it with Vite. In this repository you can run it from
   `packages/cli/dist/cli.js` after `npm run build`. Deno CLI execution will be covered by release
   smoke tests.
 - **`@tarsier/adapters`** has no root entry point; import `@tarsier/adapters/node` or
-  `@tarsier/adapters/fetch` (through `npm:` specifiers in Deno when importing directly).
+  `@tarsier/adapters/fetch` (through `npm:` specifiers in Deno when importing directly). See the
+  [Adapters API](/api/adapters).
 
-## Packages by phase
+See [CLI & project commands](/guide/cli) for the full command reference and generated folder
+structure.
 
-| Phase                     | Packages                                                                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1 — Foundation            | `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`                                                                                   |
-| 2 — Compilation           | `@tarsier/compiler`                                                                                                                              |
-| 3 — Developer experience  | `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`, `@tarsier/devtools`                                                                       |
-| 4 — Server, content, data | `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`                                                                                  |
-| 5 — Application features  | `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config` |
-| 6 — Ecosystem             | `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`                              |
+## Packages by layer
+
+| Layer                  | Packages                                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Foundation             | `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`                                                                                   |
+| Compilation            | `@tarsier/compiler`                                                                                                                              |
+| Developer experience   | `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`, `@tarsier/devtools`                                                                       |
+| Server, content & data | `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`                                                                                  |
+| Application features   | `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config` |
+| Ecosystem & platform   | `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`                              |
 
 Install any subset with the same command pattern for your package manager. See the
 [Capability map](/guide/capabilities) for every package and export.
@@ -63,11 +66,11 @@ Install any subset with the same command pattern for your package manager. See t
 
 The monorepo itself is developed with **npm only** (one `package-lock.json`). That development
 choice does not affect how published packages are installed by applications. Projects generated by
-`tarsier create` also include `start` and `dev` scripts that run `tarsier dev`.
+`tarsier create` also include `start` (`tarsier start .`) and `dev` (`tarsier dev`) scripts.
 
 ```sh
 npm install
-npm start          # builds the packages and starts the counter example
+npm start          # builds packages, generates default-app/, and starts it
 npm run build
 npm run typecheck
 npm test
@@ -80,10 +83,3 @@ Requirements (enforced through `package.json` and `.npmrc`):
 
 - Node.js `^22.22.0 || ^24.0.0 || >=26.0.0`
 - npm `>=10.9.3`
-
-## TODO
-
-- [ ] Publish the packages (all six phases are implemented at `0.0.0`).
-- [ ] Document Deno JSX configuration and supported bundlers and TypeScript versions.
-- [ ] Add published-package smoke tests for npm, pnpm, Yarn, Bun, and Deno (including CLI execution)
-      to the release workflow.

@@ -46,6 +46,11 @@ features:
     details: >-
       Optional modules for authentication, stores, realtime, config, headless UI, motion, images,
       PWA, host adapters, and editor tooling.
+  - title: One-command start
+    details: >-
+      Run `tarsier start <project>` to generate the complete folder structure and default template
+      when needed, then launch Vite. `npm start` does the same for a fresh default app in the
+      repository.
   - title: TypeScript-first
     details: >-
       Strict TypeScript, ESM packages, a scoped automatic JSX runtime with typed HTML and SVG
@@ -59,9 +64,10 @@ features:
 ---
 
 ::: tip Project status
-All six phases of Tarsier.js are implemented: reactivity, core, runtime-dom, compiler, routing,
+All 25 Tarsier.js packages are implemented: reactivity, core, runtime-dom, compiler, routing,
 testing, devtools, CLI, SSR and hydration, content, data, forms, i18n, head, server, auth, store,
-realtime, config, UI primitives, motion, images, PWA, adapters, and the language server. Packages
-remain version `0.0.0` and are not yet published to npm; the examples and workspace packages can be
-built and run locally.
+realtime, config, UI primitives, motion, images, PWA, adapters, and the language server. Run
+`npm start` in the repository root or use `tarsier start <project>` to generate a project structure
+and start it. Packages remain version `0.1.0` and are not yet published to npm; the examples and
+workspace packages can be built and run locally.
 :::

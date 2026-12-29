@@ -2,7 +2,7 @@
 
 > Framework inspection for component trees, signals, timelines, performance, and devtools bridges.
 
-**Status:** implemented (`0.0.0`, not yet published to npm). The package is optional so inspection
+**Status:** implemented (`0.1.0`, not yet published to npm). The package is optional so inspection
 code can be left out of production builds.
 
 ## Exports

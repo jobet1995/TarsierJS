@@ -23,6 +23,9 @@ export interface ProjectGeneratorOptions {
   readonly force?: boolean;
 }
 
+const KEEP_FILE = '# Keeps this directory in version control.\n';
+const TARSIER_DEPENDENCY_RANGE = '^0.1.0';
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -33,20 +36,20 @@ function escapeHtml(value: string): string {
 
 function packageJson(name: string, template: ProjectTemplate): string {
   const dependencies: Record<string, string> = {
-    '@tarsier/core': '*',
-    '@tarsier/runtime-dom': '*',
+    '@tarsier/core': TARSIER_DEPENDENCY_RANGE,
+    '@tarsier/runtime-dom': TARSIER_DEPENDENCY_RANGE,
   };
-  if (template === 'basic') dependencies['@tarsier/reactivity'] = '*';
-  if (template === 'router') dependencies['@tarsier/router'] = '*';
+  if (template === 'basic') dependencies['@tarsier/reactivity'] = TARSIER_DEPENDENCY_RANGE;
+  if (template === 'router') dependencies['@tarsier/router'] = TARSIER_DEPENDENCY_RANGE;
 
   return `${JSON.stringify(
     {
       name,
-      version: '0.0.0',
+      version: '0.1.0',
       private: true,
       type: 'module',
       scripts: {
-        start: 'tarsier dev',
+        start: 'tarsier start .',
         dev: 'tarsier dev',
         build: 'tarsier build',
         preview: 'tarsier preview',
@@ -55,7 +58,7 @@ function packageJson(name: string, template: ProjectTemplate): string {
       },
       dependencies,
       devDependencies: {
-        '@tarsier/compiler': '*',
+        '@tarsier/compiler': TARSIER_DEPENDENCY_RANGE,
         typescript: '~6.0.3',
         vite: '^8.4.6',
       },
@@ -93,6 +96,7 @@ function indexHtml(name: string): string {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>${escapeHtml(name)} | Tarsier.js</title>
   </head>
   <body>
@@ -103,15 +107,92 @@ function indexHtml(name: string): string {
 `;
 }
 
+function faviconSvg(): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tarsier.js">
+  <rect width="64" height="64" rx="16" fill="#0c1528"/>
+  <circle cx="32" cy="32" r="18" fill="#f59e0b"/>
+  <circle cx="25" cy="28" r="5" fill="#0c1528"/>
+  <circle cx="39" cy="28" r="5" fill="#0c1528"/>
+  <path d="M24 40c4 5 12 5 16 0" fill="none" stroke="#0c1528" stroke-width="3" stroke-linecap="round"/>
+</svg>
+`;
+}
+
+function stylesCss(): string {
+  return `:root {
+  color: #0b1220;
+  background: #f8fafc;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #0b1220;
+  border-radius: 0.45rem;
+  color: #ffffff;
+  background: #0b1220;
+  cursor: pointer;
+}
+`;
+}
+
 function mainModule(): string {
   return `import { createApp } from '@tarsier/core';
 import { createRenderer } from '@tarsier/runtime-dom';
 import { App } from './app.trx';
+import './styles.css';
 
 const container = document.getElementById('root');
 
 if (container !== null) {
   createApp(App, { renderer: createRenderer(), container }).mount();
+}
+`;
+}
+
+function counterComponent(): string {
+  return `import { createSignal } from '@tarsier/reactivity';
+
+export default function Counter() {
+  const [count, setCount] = createSignal(0);
+
+  return (
+    <button class="counter" type="button" onClick={() => setCount((value) => value + 1)}>
+      Count: {count()}
+    </button>
+  );
+}
+
+@style
+.counter {
+  border-color: #f59e0b;
+  color: #0b1220;
+  background: #fffbeb;
 }
 `;
 }
@@ -132,13 +213,26 @@ export function App(): JSX.Element {
   }
 
   if (template === 'router') {
-    return `import type { JSX } from '@tarsier/core/jsx-runtime';
-import { RouterView } from '@tarsier/router';
+    return `import { onCleanup } from '@tarsier/core';
+import type { JSX } from '@tarsier/core/jsx-runtime';
+import { RouterView, createRouter, defineRoutes } from '@tarsier/router';
+import NavBar from './components/NavBar.trs';
+import AboutPage from './routes/AboutPage.trs';
+import HomePage from './routes/HomePage.trs';
+
+const routes = defineRoutes([
+  { path: '/', name: 'home', component: HomePage },
+  { path: '/about', name: 'about', component: AboutPage },
+]);
 
 export function App(): JSX.Element {
+  const router = createRouter({ routes });
+  onCleanup(() => router.dispose());
+
   return (
     <main>
       <h1>${escapeHtml(name)}</h1>
+      <NavBar />
       <RouterView />
     </main>
   );
@@ -146,21 +240,60 @@ export function App(): JSX.Element {
 `;
   }
 
-  return `import { createSignal } from '@tarsier/reactivity';
-import type { JSX } from '@tarsier/core/jsx-runtime';
+  return `import type { JSX } from '@tarsier/core/jsx-runtime';
+import Counter from './components/Counter.trs';
 
 export function App(): JSX.Element {
-  const [count, setCount] = createSignal(0);
-
   return (
     <main>
       <h1>${escapeHtml(name)}</h1>
       <p>See changes. React instantly.</p>
-      <button type="button" onClick={() => setCount((value) => value + 1)}>
-        Count: {count()}
-      </button>
+      <Counter />
     </main>
   );
+}
+`;
+}
+
+function navBarComponent(): string {
+  return `import { Link } from '@tarsier/router';
+
+export default function NavBar() {
+  return (
+    <nav class="nav">
+      <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
+    </nav>
+  );
+}
+
+@style
+.nav {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.nav a {
+  color: #0b1220;
+  font-weight: 600;
+}
+`;
+}
+
+function routePageComponent(title: string, paragraph: string): string {
+  return `export default function ${title.replace(/[^A-Za-z0-9]/g, '')}Page() {
+  return (
+    <section class="page">
+      <h2>${escapeHtml(title)}</h2>
+      <p>${escapeHtml(paragraph)}</p>
+    </section>
+  );
+}
+
+@style
+.page h2 {
+  margin-top: 0;
 }
 `;
 }
@@ -208,6 +341,8 @@ function assertTemplate(template: string): asserts template is ProjectTemplate {
  * Generates a new Tarsier.js project in `options.directory`.
  *
  * Refuses to overwrite an existing non-empty directory unless `force` is true.
+ * Every template creates `src/components/`, `src/routes/`, and `public/` so the
+ * project structure is complete from the first run.
  */
 export async function generateProject(options: ProjectGeneratorOptions): Promise<void> {
   const name = options.name.trim();
@@ -237,16 +372,36 @@ export async function generateProject(options: ProjectGeneratorOptions): Promise
 
   await ensureDirectory(targetDirectory);
 
-  const files: readonly (readonly [string, string])[] = [
+  const files: (readonly [string, string])[] = [
     ['package.json', packageJson(name, options.template)],
     ['tsconfig.json', tsconfigJson()],
     ['index.html', indexHtml(name)],
+    ['public/favicon.svg', faviconSvg()],
     ['src/main.trx', mainModule()],
     ['src/app.trx', appModule(name, options.template)],
+    ['src/styles.css', stylesCss()],
     ['tarsier.config.trc', tarsierConfig()],
     ['vite.config.ts', viteConfig()],
     ['.gitignore', gitignore()],
   ];
+
+  if (options.template === 'basic') {
+    files.push(
+      ['src/components/Counter.trs', counterComponent()],
+      ['src/routes/.gitkeep', KEEP_FILE],
+    );
+  } else if (options.template === 'router') {
+    files.push(
+      ['src/components/NavBar.trs', navBarComponent()],
+      ['src/routes/HomePage.trs', routePageComponent('Home', 'Welcome to your Tarsier.js app.')],
+      [
+        'src/routes/AboutPage.trs',
+        routePageComponent('About', 'Built with @tarsier/router and fine-grained reactivity.'),
+      ],
+    );
+  } else {
+    files.push(['src/components/.gitkeep', KEEP_FILE], ['src/routes/.gitkeep', KEEP_FILE]);
+  }
 
   for (const [relativePath, contents] of files) {
     const filePath = path.join(targetDirectory, ...relativePath.split('/'));

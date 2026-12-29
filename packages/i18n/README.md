@@ -2,7 +2,7 @@
 
 > Reactive locales, message catalogs, and interpolation for Tarsier.js applications.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Exports
 

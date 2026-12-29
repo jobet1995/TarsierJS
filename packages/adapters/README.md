@@ -3,7 +3,7 @@
 > Host adapters connecting the platform-neutral `@tarsier/server` to Node HTTP and Fetch API
 > runtimes.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Entry points
 

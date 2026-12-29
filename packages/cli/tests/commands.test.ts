@@ -10,9 +10,13 @@ import {
   checkCommand,
   createCommand,
   devCommand,
+  ensureDirectory,
+  pathExists,
   previewCommand,
   runCli,
+  startCommand,
 } from '../src/index.js';
+import { prepareStartProject } from '../src/commands/start.js';
 
 const tempDirectories: string[] = [];
 
@@ -50,11 +54,12 @@ describe('commands', () => {
 
     expect(await runCli(['--help'])).toBe(0);
     expect(output.log.join('\n')).toContain('Usage:');
+    expect(output.log.join('\n')).toContain('start');
     expect(output.log.join('\n')).toContain('create');
     expect(output.log.join('\n')).toContain('generate');
 
     expect(await runCli(['--version'])).toBe(0);
-    expect(output.log.join('\n')).toContain('0.0.0');
+    expect(output.log.join('\n')).toContain('0.1.0');
 
     expect(await runCli(['create', 'demo-app', '--template', 'minimal'], { cwd: root })).toBe(0);
     expect(
@@ -79,7 +84,7 @@ describe('commands', () => {
     );
     expect(route).toContain('export default function UserProfilePage');
 
-    for (const command of ['dev', 'build', 'preview', 'check', 'generate', 'create']) {
+    for (const command of ['start', 'dev', 'build', 'preview', 'check', 'generate', 'create']) {
       output.log.length = 0;
       expect(await runCli([command, '--help'])).toBe(0);
       expect(output.log.join('\n')).toContain('Usage: tarsier');
@@ -201,6 +206,66 @@ describe('commands', () => {
     await expect(buildCommand([], path.join(root, 'missing'))).rejects.toThrow(/does not exist/i);
     await expect(devCommand(['--port', '0'], root)).rejects.toThrow(/Invalid port/i);
     await expect(previewCommand(['--port', '99999'], root)).rejects.toThrow(/Invalid port/i);
+  });
+
+  it('scaffolds missing projects for tarsier start and preserves existing ones', async () => {
+    const root = await createTempDirectory();
+
+    const prepared = await prepareStartProject('demo', root, { template: 'basic' });
+    expect(prepared.created).toBe(true);
+    expect(prepared.root).toBe(path.join(root, 'demo'));
+    expect(await pathExists(path.join(root, 'demo', 'package.json'))).toBe(true);
+    expect(await pathExists(path.join(root, 'demo', 'src', 'components', 'Counter.trs'))).toBe(
+      true,
+    );
+    expect(await pathExists(path.join(root, 'demo', 'src', 'routes', '.gitkeep'))).toBe(true);
+
+    await writeFile(path.join(root, 'demo', 'keep.txt'), 'keep', 'utf8');
+    const existing = await prepareStartProject('demo', root, { template: 'router' });
+    expect(existing.created).toBe(false);
+    expect(await readFile(path.join(root, 'demo', 'keep.txt'), 'utf8')).toBe('keep');
+    expect(await pathExists(path.join(root, 'demo', 'src', 'components', 'Counter.trs'))).toBe(
+      true,
+    );
+
+    await ensureDirectory(path.join(root, 'empty'));
+    const empty = await prepareStartProject('empty', root, { template: 'minimal' });
+    expect(empty.created).toBe(true);
+    expect(await pathExists(path.join(root, 'empty', 'src', 'components', '.gitkeep'))).toBe(true);
+
+    const other = path.join(root, 'other');
+    await ensureDirectory(other);
+    await writeFile(path.join(other, 'notes.txt'), 'keep', 'utf8');
+    await expect(prepareStartProject('other', root)).rejects.toThrow(
+      /does not contain a Tarsier\.js project/i,
+    );
+    const forced = await prepareStartProject('other', root, { template: 'router', force: true });
+    expect(forced.created).toBe(true);
+    expect(await pathExists(path.join(other, 'src', 'routes', 'HomePage.trs'))).toBe(true);
+
+    const fileTarget = path.join(root, 'plain-file');
+    await writeFile(fileTarget, 'x', 'utf8');
+    await expect(prepareStartProject('plain-file', root)).rejects.toThrow(/file with that name/i);
+    await expect(prepareStartProject('   ', root)).rejects.toThrow(/Missing project name/i);
+  });
+
+  it('validates tarsier start arguments and exposes start help', async () => {
+    const root = await createTempDirectory();
+    const output = captureConsole();
+
+    await expect(startCommand(['--help'])).resolves.toBeUndefined();
+    expect(output.log.join('\n')).toContain('Usage: tarsier start');
+    expect(output.log.join('\n')).toContain('start');
+
+    expect(await runCli(['start'], { cwd: root })).toBe(1);
+    expect(output.error.join('\n')).toMatch(/Missing project name/i);
+
+    expect(await runCli(['start', 'demo', '--template', 'unknown'], { cwd: root })).toBe(1);
+    expect(output.error.join('\n')).toMatch(/Unknown template/i);
+
+    expect(await runCli(['start', 'demo', '--bogus'], { cwd: root })).toBe(1);
+    expect(output.error.join('\n')).toMatch(/Unknown option/i);
+    expect(await pathExists(path.join(root, 'demo'))).toBe(false);
   });
 
   it('keeps the executable entry point shebang intact', async () => {

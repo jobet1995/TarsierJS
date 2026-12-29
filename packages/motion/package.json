@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/motion",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "CSS-driven presence and transition primitives for Tarsier.js interfaces.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/core": "*"
+    "@tarsier/core": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

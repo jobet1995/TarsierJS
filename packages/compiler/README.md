@@ -3,7 +3,7 @@
 > TypeScript compiler API transforms, `.trs` single-file components, reactive JSX bindings, and the
 > Tarsier Vite plugin.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Exports
 

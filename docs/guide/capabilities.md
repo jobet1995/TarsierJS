@@ -6,20 +6,20 @@ title: Capability map
 
 The complete Tarsier.js feature inventory, organised by layer. Every package is part of the official
 framework; most are optional, so an application only ships what it uses. All packages are
-implemented and covered by tests; they remain version `0.0.0` and are not yet published to npm.
+implemented and covered by tests; they remain version `0.1.0` and are not yet published to npm.
 
 ## Coverage at a glance
 
-| Layer                  | Packages                                                            | Phases |
-| ---------------------- | ------------------------------------------------------------------- | ------ |
-| Foundation             | reactivity, core, runtime-dom                                       | 1      |
-| Compilation            | compiler (JSX, TypeScript, `.trs`, Vite plugin)                     | 2      |
-| Developer experience   | router, testing, devtools, cli                                      | 3      |
-| Server, content & data | server-renderer, content (Markdown + search), data (REST + GraphQL) | 4      |
-| Application features   | forms, i18n, head, server, auth, store, realtime, config            | 5      |
-| Ecosystem & platform   | ui, motion, image, pwa, adapters, language-server                   | 6      |
+| Layer                  | Packages                                                            |
+| ---------------------- | ------------------------------------------------------------------- |
+| Foundation             | reactivity, core, runtime-dom                                       |
+| Compilation            | compiler (JSX, TypeScript, `.trs`, Vite plugin)                     |
+| Developer experience   | router, testing, devtools, cli                                      |
+| Server, content & data | server-renderer, content (Markdown + search), data (REST + GraphQL) |
+| Application features   | forms, i18n, head, server, auth, store, realtime, config            |
+| Ecosystem & platform   | ui, motion, image, pwa, adapters, language-server                   |
 
-## Foundation (Phase 1)
+## Foundation
 
 | Package                | Capability                                                                           | Key exports                                                                                                                                                                              |
 | ---------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -27,22 +27,22 @@ implemented and covered by tests; they remain version `0.0.0` and are not yet pu
 | `@tarsier/core`        | Public APIs, JSX runtime, components, context, lifecycle, renderer adapter boundary  | `createApp`, `createContext`, `useContext`, `onMount`, `onCleanup`, `jsx`, `jsxs`, `jsxDEV`, `Fragment`                                                                                  |
 | `@tarsier/runtime-dom` | Direct DOM renderer, elements, attributes, events, directives, fine-grained bindings | `createRenderer`, `mount`, `unmount`, `insert`, `createElement`, `setAttribute`, `setStyle`, `addEventListener`, `createDynamicChild`, `createDynamicAttribute`, `applyShow`, `applyRef` |
 
-## Compilation (Phase 2)
+## Compilation
 
 | Package             | Capability                                                                                                             | Key exports                                                                                                                                     |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@tarsier/compiler` | TypeScript compiler API parsing, JSX/TS transforms, static/dynamic analysis, codegen, `.trs` SFC pipeline, Vite plugin | `parseSourceFile`, `parseSfc`, `compileSfc`, `transformJsx`, `transformTypeScript`, `analyzeStaticJsx`, `generateCode`, `tarsierCompilerPlugin` |
 
-## Developer experience (Phase 3)
+## Developer experience
 
-| Package             | Capability                                                                 | Key exports                                                                                                  |
-| ------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `@tarsier/router`   | Client-side routing, matching, history, guards, `Link`, `RouterView`       | `createRouter`, `defineRoutes`, `matchRoute`, `navigate`, `runGuards`, `Link`, `RouterView`                  |
-| `@tarsier/testing`  | Test render helper, cleanup, queries, events, Vitest matcher types         | `render`, `cleanup`, `screen`, `fireEvent`, `click`, `TarsierMatchers`                                       |
-| `@tarsier/devtools` | Inspector, component tree, signal inspector, timeline, performance, bridge | `createInspector`, `getComponentTree`, `createSignalInspector`, `createTimeline`, `createDevtoolsBridge`     |
-| `@tarsier/cli`      | Project scaffolding and dev/build/preview/check/generate commands          | `runCli`, `createCommand`, `devCommand`, `buildCommand`, `previewCommand`, `checkCommand`, `generateCommand` |
+| Package             | Capability                                                                 | Key exports                                                                                                                  |
+| ------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `@tarsier/router`   | Client-side routing, matching, history, guards, `Link`, `RouterView`       | `createRouter`, `defineRoutes`, `matchRoute`, `navigate`, `runGuards`, `Link`, `RouterView`                                  |
+| `@tarsier/testing`  | Test render helper, cleanup, queries, events, Vitest matcher types         | `render`, `cleanup`, `screen`, `fireEvent`, `click`, `TarsierMatchers`                                                       |
+| `@tarsier/devtools` | Inspector, component tree, signal inspector, timeline, performance, bridge | `createInspector`, `getComponentTree`, `createSignalInspector`, `createTimeline`, `createDevtoolsBridge`                     |
+| `@tarsier/cli`      | Project start/scaffold and dev/build/preview/check/generate commands       | `runCli`, `startCommand`, `createCommand`, `devCommand`, `buildCommand`, `previewCommand`, `checkCommand`, `generateCommand` |
 
-## Server, content & data (Phase 4)
+## Server, content & data
 
 | Package                    | Capability                                                                                         | Key exports                                                                                                   |
 | -------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +50,7 @@ implemented and covered by tests; they remain version `0.0.0` and are not yet pu
 | `@tarsier/content`         | CMS-like Markdown collections (`.trm`), frontmatter, typed queries, Markdown compile, search index | `defineCollection`, `parseFrontmatter`, `compileMarkdown`, `loadContent`, `getCollection`, `buildSearchIndex` |
 | `@tarsier/data`            | Typed REST and GraphQL clients with shared request cache                                           | `createRestClient`, `createGraphQLClient`, `createRequestCache`                                               |
 
-## Application features (Phase 5)
+## Application features
 
 | Package             | Capability                                                                 | Key exports                                                                     |
 | ------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ implemented and covered by tests; they remain version `0.0.0` and are not yet pu
 | `@tarsier/realtime` | Reactive WebSocket and Server-Sent Events clients                          | `createRealtimeClient`, `createEventStream`                                     |
 | `@tarsier/config`   | Typed, validated environment configuration with public/private boundaries  | `defineConfig`                                                                  |
 
-## Ecosystem & platform modules (Phase 6)
+## Ecosystem & platform modules
 
 | Package                               | Capability                                                                                                                                                                                                                                                                                                                                                                                      | Key exports                                                                              |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -89,5 +89,5 @@ and unopinionated:
   in your CSS or `.trs` `@style` sections.
 - **Route generation from the file system** — routes and content collections are declared explicitly
   in code.
-- **Published packages** — every `@tarsier/*` package is still `0.0.0` and unpublished; see
+- **Published packages** — every `@tarsier/*` package is still `0.1.0` and unpublished; see
   [Installation](/guide/installation).

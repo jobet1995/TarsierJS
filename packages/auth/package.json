@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/auth",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Sessions, password hashing, and OAuth providers for Tarsier.js applications.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",

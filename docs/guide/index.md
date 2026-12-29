@@ -28,54 +28,54 @@ alert, and quick to react. It covers the whole application stack:
 
 ## Project status
 
-All six phases are implemented and covered by automated tests. Packages remain `0.0.0` and are not
+All 25 packages are implemented and covered by automated tests. Packages remain `0.1.0` and are not
 yet published to npm.
 
-| Area                  | Package                    | Phase | Status      |
-| --------------------- | -------------------------- | ----- | ----------- |
-| Reactivity            | `@tarsier/reactivity`      | 1     | Implemented |
-| Core APIs and JSX     | `@tarsier/core`            | 1     | Implemented |
-| Browser renderer      | `@tarsier/runtime-dom`     | 1     | Implemented |
-| Compiler              | `@tarsier/compiler`        | 2     | Implemented |
-| Testing utilities     | `@tarsier/testing`         | 3     | Implemented |
-| Router                | `@tarsier/router`          | 3     | Implemented |
-| CLI                   | `@tarsier/cli`             | 3     | Implemented |
-| Devtools              | `@tarsier/devtools`        | 3     | Implemented |
-| Server renderer       | `@tarsier/server-renderer` | 4     | Implemented |
-| Content (CMS)         | `@tarsier/content`         | 4     | Implemented |
-| Data (REST & GraphQL) | `@tarsier/data`            | 4     | Implemented |
-| Forms                 | `@tarsier/forms`           | 5     | Implemented |
-| i18n                  | `@tarsier/i18n`            | 5     | Implemented |
-| Head & SEO            | `@tarsier/head`            | 5     | Implemented |
-| Server API routes     | `@tarsier/server`          | 5     | Implemented |
-| Auth                  | `@tarsier/auth`            | 5     | Implemented |
-| Store                 | `@tarsier/store`           | 5     | Implemented |
-| Realtime              | `@tarsier/realtime`        | 5     | Implemented |
-| Config                | `@tarsier/config`          | 5     | Implemented |
-| UI primitives         | `@tarsier/ui`              | 6     | Implemented |
-| Motion                | `@tarsier/motion`          | 6     | Implemented |
-| Image                 | `@tarsier/image`           | 6     | Implemented |
-| PWA                   | `@tarsier/pwa`             | 6     | Implemented |
-| Host adapters         | `@tarsier/adapters`        | 6     | Implemented |
-| Language server       | `@tarsier/language-server` | 6     | Implemented |
+| Area                  | Package                    | Status      |
+| --------------------- | -------------------------- | ----------- |
+| Reactivity            | `@tarsier/reactivity`      | Implemented |
+| Core APIs and JSX     | `@tarsier/core`            | Implemented |
+| Browser renderer      | `@tarsier/runtime-dom`     | Implemented |
+| Compiler              | `@tarsier/compiler`        | Implemented |
+| Testing utilities     | `@tarsier/testing`         | Implemented |
+| Router                | `@tarsier/router`          | Implemented |
+| CLI                   | `@tarsier/cli`             | Implemented |
+| Devtools              | `@tarsier/devtools`        | Implemented |
+| Server renderer       | `@tarsier/server-renderer` | Implemented |
+| Content (CMS)         | `@tarsier/content`         | Implemented |
+| Data (REST & GraphQL) | `@tarsier/data`            | Implemented |
+| Forms                 | `@tarsier/forms`           | Implemented |
+| i18n                  | `@tarsier/i18n`            | Implemented |
+| Head & SEO            | `@tarsier/head`            | Implemented |
+| Server API routes     | `@tarsier/server`          | Implemented |
+| Auth                  | `@tarsier/auth`            | Implemented |
+| Store                 | `@tarsier/store`           | Implemented |
+| Realtime              | `@tarsier/realtime`        | Implemented |
+| Config                | `@tarsier/config`          | Implemented |
+| UI primitives         | `@tarsier/ui`              | Implemented |
+| Motion                | `@tarsier/motion`          | Implemented |
+| Image                 | `@tarsier/image`           | Implemented |
+| PWA                   | `@tarsier/pwa`             | Implemented |
+| Host adapters         | `@tarsier/adapters`        | Implemented |
+| Language server       | `@tarsier/language-server` | Implemented |
 
-## Phase overview
+## Package layers
 
-1. **Phase 1 — Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
-2. **Phase 2 — Compilation:** `@tarsier/compiler`
-3. **Phase 3 — Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
-   `@tarsier/devtools`
-4. **Phase 4 — Server rendering, content, and data:** `@tarsier/server-renderer`,
-   `@tarsier/content`, `@tarsier/data`
-5. **Phase 5 — Application features:** `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`,
-   `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`
-6. **Phase 6 — Ecosystem & platform:** `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`,
-   `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`
+- **Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
+- **Compilation:** `@tarsier/compiler`
+- **Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
+  `@tarsier/devtools`
+- **Server, content & data:** `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`
+- **Application features:** `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`,
+  `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`
+- **Ecosystem & platform:** `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`,
+  `@tarsier/adapters`, `@tarsier/language-server`
 
 ## Where to go next
 
 - [Installation](/guide/installation)
 - [Quick start](/guide/quick-start)
+- [CLI & project commands](/guide/cli)
 - [File types](/guide/file-types)
 - [Project structure](/guide/project-structure)
 - [Capability map](/guide/capabilities)

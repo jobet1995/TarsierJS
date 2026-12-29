@@ -6,8 +6,8 @@
 
 **See changes. React instantly.**
 
-Tarsier.js is a TypeScript-first **full-stack framework** inspired by the Philippine tarsier. All six
-development phases are implemented and covered by automated tests:
+Tarsier.js is a TypeScript-first **full-stack framework** inspired by the Philippine tarsier. All 25
+packages are implemented and covered by automated tests:
 
 - **Browser UI:** **fine-grained reactivity** and **direct DOM rendering**. Instead of diffing a
   virtual DOM tree, Tarsier.js tracks the reactive state each DOM binding reads and updates only the
@@ -31,23 +31,23 @@ development phases are implemented and covered by automated tests:
   (`@tarsier/config`), headless UI (`@tarsier/ui`), motion (`@tarsier/motion`), images
   (`@tarsier/image`), PWA (`@tarsier/pwa`), host adapters (`@tarsier/adapters`), and editor tooling
   (`@tarsier/language-server`).
-- **Tooling:** project scaffolding and dev commands (`@tarsier/cli`), framework inspection
-  (`@tarsier/devtools`), and testing utilities (`@tarsier/testing`).
+- **Tooling:** one-command project start, scaffolding, and dev commands (`@tarsier/cli`),
+  framework inspection (`@tarsier/devtools`), and testing utilities (`@tarsier/testing`).
 - **Server rendering:** platform-neutral server-side rendering (string and streaming) with
   hydration (`@tarsier/server-renderer`), kept free of browser-only APIs.
 
 > ## Project status
 >
-> **All six phases are implemented in this workspace**, and the example applications build and run.
+> **All 25 packages are implemented in this workspace**, and the example applications build and run.
 >
 > - Every package listed below has a working implementation backed by unit, integration, and type
 >   tests.
-> - Packages are version `0.0.0` and are **not published** to npm yet. The release workflow is
+> - Packages are version `0.1.0` and are **not published** to npm yet. The release workflow is
 >   disabled.
 > - A few follow-ups are intentionally still planned — see
 >   [Known intentionally incomplete](#known-intentionally-incomplete).
-> - The [`scripts/`](scripts) orchestration placeholders still throw; repository scripts call
->   `tsc -b` and Vitest directly.
+> - [`scripts/start.mjs`](scripts/start.mjs) powers `npm start`; the other orchestration placeholders
+>   in [`scripts/`](scripts) still throw, and repository scripts call `tsc -b` and Vitest directly.
 >
 > See the [capability map](docs/guide/capabilities.md), [installation guide](docs/guide/installation.md),
 > and [design principles](docs/guide/design.md).
@@ -57,36 +57,37 @@ development phases are implemented and covered by automated tests:
 ```text
 tarsierjs/
 ├── packages/
-│   ├── reactivity/        # @tarsier/reactivity      (Phase 1)
-│   ├── core/              # @tarsier/core            (Phase 1)
-│   ├── runtime-dom/       # @tarsier/runtime-dom     (Phase 1)
-│   ├── compiler/          # @tarsier/compiler        (Phase 2)
-│   ├── router/            # @tarsier/router          (Phase 3)
-│   ├── content/           # @tarsier/content         (Phase 4) — CMS-like Markdown content
-│   ├── data/              # @tarsier/data            (Phase 4) — REST & GraphQL clients
-│   ├── server-renderer/   # @tarsier/server-renderer (Phase 4)
-│   ├── forms/             # @tarsier/forms           (Phase 5) — typed forms & validation
-│   ├── i18n/              # @tarsier/i18n            (Phase 5) — reactive i18n
-│   ├── head/              # @tarsier/head            (Phase 5) — head & SEO metadata
-│   ├── server/            # @tarsier/server          (Phase 5) — REST & GraphQL API routes
-│   ├── auth/              # @tarsier/auth            (Phase 5) — sessions & OAuth
-│   ├── store/             # @tarsier/store           (Phase 5) — named reactive stores
-│   ├── realtime/          # @tarsier/realtime        (Phase 5) — WebSocket & SSE
-│   ├── config/            # @tarsier/config          (Phase 5) — typed env configuration
-│   ├── ui/                # @tarsier/ui              (Phase 6) — headless UI primitives
-│   ├── motion/            # @tarsier/motion          (Phase 6) — presence & transitions
-│   ├── image/             # @tarsier/image           (Phase 6) — responsive images
-│   ├── pwa/               # @tarsier/pwa             (Phase 6) — manifest, service worker
-│   ├── adapters/          # @tarsier/adapters        (Phase 6) — Node & Fetch host adapters
-│   ├── language-server/   # @tarsier/language-server (Phase 6) — editor tooling
-│   ├── cli/               # @tarsier/cli             (Phase 3)
-│   ├── devtools/          # @tarsier/devtools        (Phase 3)
-│   └── testing/           # @tarsier/testing         (Phase 3)
+│   ├── reactivity/        # @tarsier/reactivity
+│   ├── core/              # @tarsier/core
+│   ├── runtime-dom/       # @tarsier/runtime-dom
+│   ├── compiler/          # @tarsier/compiler
+│   ├── router/            # @tarsier/router
+│   ├── content/           # @tarsier/content — CMS-like Markdown content
+│   ├── data/              # @tarsier/data — REST & GraphQL clients
+│   ├── server-renderer/   # @tarsier/server-renderer
+│   ├── forms/             # @tarsier/forms — typed forms & validation
+│   ├── i18n/              # @tarsier/i18n — reactive i18n
+│   ├── head/              # @tarsier/head — head & SEO metadata
+│   ├── server/            # @tarsier/server — REST & GraphQL API routes
+│   ├── auth/              # @tarsier/auth — sessions & OAuth
+│   ├── store/             # @tarsier/store — named reactive stores
+│   ├── realtime/          # @tarsier/realtime — WebSocket & SSE
+│   ├── config/            # @tarsier/config — typed env configuration
+│   ├── ui/                # @tarsier/ui — headless UI primitives
+│   ├── motion/            # @tarsier/motion — presence & transitions
+│   ├── image/             # @tarsier/image — responsive images
+│   ├── pwa/               # @tarsier/pwa — manifest, service worker
+│   ├── adapters/          # @tarsier/adapters — Node & Fetch host adapters
+│   ├── language-server/   # @tarsier/language-server — editor tooling
+│   ├── cli/               # @tarsier/cli
+│   ├── devtools/          # @tarsier/devtools
+│   └── testing/           # @tarsier/testing
 ├── examples/              # counter, todo, forms, context, routing, dashboard, cms
+├── default-app/           # generated default starter from `npm start` (gitignored, recreated each run)
 ├── editors/vscode/        # VS Code extension: icons + grammars for .trs/.trx/.trm/.trc
 ├── docs/                  # VitePress documentation site
 ├── tests/                 # integration, type-tests, fixtures, e2e, benchmarks
-├── scripts/               # orchestration placeholders (throw until implemented)
+├── scripts/               # start.mjs + orchestration placeholders (other scripts still throw)
 ├── .changeset/            # Changesets configuration
 ├── .github/workflows/     # ci.yml, test.yml, build.yml, release.yml (release disabled)
 ├── eslint.config.js
@@ -100,35 +101,35 @@ tarsierjs/
 
 ## Packages
 
-All 25 packages are implemented. Versions remain `0.0.0` until the first release.
+All 25 packages are implemented. Versions remain `0.1.0` until the first release.
 
-| Package                    | Responsibility                                                                              | Phase | Status                |
-| -------------------------- | ------------------------------------------------------------------------------------------- | ----- | --------------------- |
-| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                                       | 1     | Implemented (`0.0.0`) |
-| `@tarsier/core`            | Public APIs, component types, automatic JSX runtime, context, app boundary                  | 1     | Implemented (`0.0.0`) |
-| `@tarsier/runtime-dom`     | Browser renderer, elements, attributes, events, directives, dynamic bindings                | 1     | Implemented (`0.0.0`) |
-| `@tarsier/compiler`        | TypeScript compiler API parsing, JSX, `.trs` SFC / `.trx` / `.trc` compilation, Vite plugin | 2     | Implemented (`0.0.0`) |
-| `@tarsier/testing`         | `render`, `cleanup`, `screen`, event helpers, matcher types                                 | 3     | Implemented (`0.0.0`) |
-| `@tarsier/router`          | Routes, matching, navigation, history, guards, `Link`, `RouterView`                         | 3     | Implemented (`0.0.0`) |
-| `@tarsier/cli`             | `create`, `dev`, `build`, `preview`, `check`, `generate` commands                           | 3     | Implemented (`0.0.0`) |
-| `@tarsier/devtools`        | Inspector, component tree, signal inspector, timeline, performance, bridge                  | 3     | Implemented (`0.0.0`) |
-| `@tarsier/server-renderer` | Platform-neutral `renderToString`, `renderToStream`, `hydrate`                              | 4     | Implemented (`0.0.0`) |
-| `@tarsier/content`         | CMS-like collections of `.trm` Markdown files, frontmatter, Markdown, search                | 4     | Implemented (`0.0.0`) |
-| `@tarsier/data`            | Typed REST and GraphQL clients with a shared request cache                                  | 4     | Implemented (`0.0.0`) |
-| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                                    | 5     | Implemented (`0.0.0`) |
-| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                                           | 5     | Implemented (`0.0.0`) |
-| `@tarsier/head`            | SSR-ready document head and SEO metadata management                                         | 5     | Implemented (`0.0.0`) |
-| `@tarsier/server`          | REST routes, GraphQL endpoint handler, middleware, platform-neutral server                  | 5     | Implemented (`0.0.0`) |
-| `@tarsier/auth`            | Sessions, password hashing, and OAuth providers                                             | 5     | Implemented (`0.0.0`) |
-| `@tarsier/store`           | Named reactive global stores                                                                | 5     | Implemented (`0.0.0`) |
-| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                                           | 5     | Implemented (`0.0.0`) |
-| `@tarsier/config`          | Typed, validated environment configuration                                                  | 5     | Implemented (`0.0.0`) |
-| `@tarsier/ui`              | Headless, unstyled accessible UI primitives                                                 | 6     | Implemented (`0.0.0`) |
-| `@tarsier/motion`          | CSS-driven `Presence` and transition primitives                                             | 6     | Implemented (`0.0.0`) |
-| `@tarsier/image`           | Responsive `Image` component and build-time optimization                                    | 6     | Implemented (`0.0.0`) |
-| `@tarsier/pwa`             | Web app manifest, service worker generation, and registration                               | 6     | Implemented (`0.0.0`) |
-| `@tarsier/adapters`        | Node HTTP (`./node`) and Fetch (`./fetch`) host adapters for `@tarsier/server`              | 6     | Implemented (`0.0.0`) |
-| `@tarsier/language-server` | Editor-tooling foundation for `.trs`, `.trx`, `.trm`, `.trc`, and Tarsier.js projects       | 6     | Implemented (`0.0.0`) |
+| Package                    | Responsibility                                                                              | Status                |
+| -------------------------- | ------------------------------------------------------------------------------------------- | --------------------- |
+| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                                       | Implemented (`0.1.0`) |
+| `@tarsier/core`            | Public APIs, component types, automatic JSX runtime, context, app boundary                  | Implemented (`0.1.0`) |
+| `@tarsier/runtime-dom`     | Browser renderer, elements, attributes, events, directives, dynamic bindings                | Implemented (`0.1.0`) |
+| `@tarsier/compiler`        | TypeScript compiler API parsing, JSX, `.trs` SFC / `.trx` / `.trc` compilation, Vite plugin | Implemented (`0.1.0`) |
+| `@tarsier/testing`         | `render`, `cleanup`, `screen`, event helpers, matcher types                                 | Implemented (`0.1.0`) |
+| `@tarsier/router`          | Routes, matching, navigation, history, guards, `Link`, `RouterView`                         | Implemented (`0.1.0`) |
+| `@tarsier/cli`             | `start`, `create`, `dev`, `build`, `preview`, `check`, `generate` commands                  | Implemented (`0.1.0`) |
+| `@tarsier/devtools`        | Inspector, component tree, signal inspector, timeline, performance, bridge                  | Implemented (`0.1.0`) |
+| `@tarsier/server-renderer` | Platform-neutral `renderToString`, `renderToStream`, `hydrate`                              | Implemented (`0.1.0`) |
+| `@tarsier/content`         | CMS-like collections of `.trm` Markdown files, frontmatter, Markdown, search                | Implemented (`0.1.0`) |
+| `@tarsier/data`            | Typed REST and GraphQL clients with a shared request cache                                  | Implemented (`0.1.0`) |
+| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                                    | Implemented (`0.1.0`) |
+| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                                           | Implemented (`0.1.0`) |
+| `@tarsier/head`            | SSR-ready document head and SEO metadata management                                         | Implemented (`0.1.0`) |
+| `@tarsier/server`          | REST routes, GraphQL endpoint handler, middleware, platform-neutral server                  | Implemented (`0.1.0`) |
+| `@tarsier/auth`            | Sessions, password hashing, and OAuth providers                                             | Implemented (`0.1.0`) |
+| `@tarsier/store`           | Named reactive global stores                                                                | Implemented (`0.1.0`) |
+| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                                           | Implemented (`0.1.0`) |
+| `@tarsier/config`          | Typed, validated environment configuration                                                  | Implemented (`0.1.0`) |
+| `@tarsier/ui`              | Headless, unstyled accessible UI primitives                                                 | Implemented (`0.1.0`) |
+| `@tarsier/motion`          | CSS-driven `Presence` and transition primitives                                             | Implemented (`0.1.0`) |
+| `@tarsier/image`           | Responsive `Image` component and build-time optimization                                    | Implemented (`0.1.0`) |
+| `@tarsier/pwa`             | Web app manifest, service worker generation, and registration                               | Implemented (`0.1.0`) |
+| `@tarsier/adapters`        | Node HTTP (`./node`) and Fetch (`./fetch`) host adapters for `@tarsier/server`              | Implemented (`0.1.0`) |
+| `@tarsier/language-server` | Editor-tooling foundation for `.trs`, `.trx`, `.trm`, `.trc`, and Tarsier.js projects       | Implemented (`0.1.0`) |
 
 Each package has its own `package.json`, `tsconfig.json` (composite project), `README.md`, `src/`,
 and `tests/`. All packages are ESM (`"type": "module"`) and publish `dist/` with declaration files
@@ -239,18 +240,42 @@ Start the project from the repository root with one command:
 npm start
 ```
 
-Root `npm start` runs `prestart` (building all packages), then serves the `counter` example
-through Vite on `http://localhost:5173` (open the exact URL Vite prints; pass Vite flags after `--`,
-for example `npm start -- --port 3000`). Build the packages once with `npm run build`, then start
-any other example from the root:
+Root `npm start`:
+
+1. Runs `prestart` (`npm run build`) so the workspace packages and CLI are built.
+2. Generates a fresh **default project folder structure** in `default-app/` from the `basic`
+   template — `public/favicon.svg`, `index.html`, `package.json`, `tsconfig.json`,
+   `vite.config.ts`, `tarsier.config.trc`, `src/app.trx`, `src/main.trx`, `src/styles.css`,
+   `src/components/Counter.trs`, and `src/routes/`.
+3. Starts that generated project with Vite. Open the URL Vite prints; pass Vite flags after `--`,
+   for example `npm start -- --port 3000`.
+
+`default-app/` is gitignored and regenerated on every run, so it always contains the complete
+default structure. Set the `TARSIER_TEMPLATE` environment variable to `minimal` or `router` to
+generate another built-in template.
+
+The standalone CLI provides the same one-command workflow for any project name:
 
 ```sh
-npm start --workspace @tarsier-examples/cms
+# From a built repository checkout
+node packages/cli/dist/cli.js start my-app
 ```
 
-Or start an example from its own directory:
+`tarsier start <project>` creates the project folder structure and default `basic` template when
+the directory is missing or empty, then starts the Vite dev server. If the directory already
+contains a project, it is started without overwriting files. Options include
+`--template minimal|router`, `--force`, `--port`, `--host`, `--open`, `--mode`, and `--base`. Use
+`tarsier create <dir>` when you only want to scaffold without starting a server. See
+[`docs/guide/cli.md`](./docs/guide/cli.md) and [`docs/api/cli.md`](./docs/api/cli.md) for the full
+command and API reference.
+
+To start one of the bundled examples instead, build the packages once with `npm run build`, then:
 
 ```sh
+# From the repository root
+npm start --workspace @tarsier-examples/cms
+
+# Or from an example directory
 cd examples/counter
 npm start        # alias for `npm run dev` (Vite dev server with @tarsier/compiler/vite)
 npm run build    # production build
@@ -280,7 +305,10 @@ npm run build:docs    # production build into docs/.vitepress/dist
 npm run preview:docs  # preview the production build
 ```
 
-Start at [`docs/index.md`](./docs/index.md) or [`docs/guide/index.md`](./docs/guide/index.md).
+Every `@tarsier/*` package has an API reference page under [`docs/api/`](./docs/api/), and
+[`docs/guide/cli.md`](./docs/guide/cli.md) covers `tarsier start`, all CLI commands, templates, and
+the generated project structure. Start at [`docs/index.md`](./docs/index.md) or
+[`docs/guide/index.md`](./docs/guide/index.md).
 
 ## Requirements
 
@@ -294,7 +322,7 @@ lockfiles). Docker is not used in this repository.
 
 `@tarsier/*` packages are standard ESM packages with conditional `exports` (`types`, `import`,
 `default`), so applications can install them with npm, pnpm, Yarn, Bun, or Deno (`npm:` specifiers).
-The packages are `0.0.0` and not yet published; the install commands below become available with the
+The packages are `0.1.0` and not yet published; the install commands below become available with the
 first release. Until then, use the workspace examples or link local packages.
 
 | Tool | Install command                                       |
@@ -306,7 +334,7 @@ first release. Until then, use the workspace examples or link local packages.
 | Deno | `deno add npm:@tarsier/core npm:@tarsier/runtime-dom` |
 
 See [`docs/guide/installation.md`](./docs/guide/installation.md) for CLI commands, Deno notes, and
-the phase-by-phase package list.
+the package layer list.
 
 ## Getting started
 
@@ -323,21 +351,21 @@ npm run format:check
 
 ### Root scripts
 
-| Script                 | What it does                                                                                                               |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build`        | Builds all twenty-five packages with `tsc -b` (project references, declarations, source maps).                             |
-| `npm test`             | Runs `npm run build`, then Vitest (unit, integration, and type tests) with Happy DOM.                                      |
-| `npm run test:watch`   | Runs Vitest in watch mode. Build first; integration tests import `dist/` outputs.                                          |
-| `npm run typecheck`    | Builds packages, then type-checks root tests, `scripts/`, tooling configs, and every workspace.                            |
-| `npm run lint`         | Runs ESLint (flat config, TypeScript + Prettier compatibility).                                                            |
-| `npm run format`       | Formats the repository with Prettier.                                                                                      |
-| `npm run format:check` | Checks formatting without writing.                                                                                         |
-| `npm run clean`        | Removes TypeScript build outputs with `tsc -b --clean` (does not remove `node_modules` or caches).                         |
-| `npm start`            | Runs `prestart` (`npm run build`), then starts the `counter` example Vite dev server; extra flags pass through after `--`. |
-| `npm run changeset`    | Starts the Changesets CLI to record a version bump.                                                                        |
-| `npm run dev:docs`     | Starts the VitePress dev server.                                                                                           |
-| `npm run build:docs`   | Builds the VitePress site.                                                                                                 |
-| `npm run preview:docs` | Previews the built VitePress site.                                                                                         |
+| Script                 | What it does                                                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run build`        | Builds all twenty-five packages with `tsc -b` (project references, declarations, source maps).                                                                      |
+| `npm test`             | Runs `npm run build`, then Vitest (unit, integration, and type tests) with Happy DOM.                                                                               |
+| `npm run test:watch`   | Runs Vitest in watch mode. Build first; integration tests import `dist/` outputs.                                                                                   |
+| `npm run typecheck`    | Builds packages, then type-checks root tests, `scripts/`, tooling configs, and every workspace.                                                                     |
+| `npm run lint`         | Runs ESLint (flat config, TypeScript + Prettier compatibility).                                                                                                     |
+| `npm run format`       | Formats the repository with Prettier.                                                                                                                               |
+| `npm run format:check` | Checks formatting without writing.                                                                                                                                  |
+| `npm run clean`        | Removes TypeScript build outputs with `tsc -b --clean` (does not remove `node_modules` or caches).                                                                  |
+| `npm start`            | Runs `prestart` (`npm run build`), generates the default project structure in `default-app/`, then starts its Vite dev server; extra flags pass through after `--`. |
+| `npm run changeset`    | Starts the Changesets CLI to record a version bump.                                                                                                                 |
+| `npm run dev:docs`     | Starts the VitePress dev server.                                                                                                                                    |
+| `npm run build:docs`   | Builds the VitePress site.                                                                                                                                          |
+| `npm run preview:docs` | Previews the built VitePress site.                                                                                                                                  |
 
 Every package also exposes `build`, `typecheck`, and `clean` scripts that operate on its own
 `tsconfig.json`; every example exposes `start` (alias for `dev`), `dev`, `build`, `preview`, and
@@ -482,18 +510,18 @@ The extension has no runtime code and is not published to the Marketplace. Windo
 association needs an OS-level installer; per-extension `.ico` assets (`icons/trs.ico`,
 `trx.ico`, `trm.ico`, `trc.ico`) and the primary `icons/tarsier.ico` are included for that.
 
-## Development phases
+## Package layers
 
-| Phase | Packages                                                                                                                                         | State       |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| 1     | `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`                                                                                   | Implemented |
-| 2     | `@tarsier/compiler`                                                                                                                              | Implemented |
-| 3     | `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`, `@tarsier/devtools`                                                                       | Implemented |
-| 4     | `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`                                                                                  | Implemented |
-| 5     | `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config` | Implemented |
-| 6     | `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`                              | Implemented |
+| Layer                  | Packages                                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Foundation             | `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`                                                                                   |
+| Compilation            | `@tarsier/compiler`                                                                                                                              |
+| Developer experience   | `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`, `@tarsier/devtools`                                                                       |
+| Server, content & data | `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`                                                                                  |
+| Application features   | `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config` |
+| Ecosystem & platform   | `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`                              |
 
-The [capability map](docs/guide/capabilities.md) lists every package, export, and phase.
+The [capability map](docs/guide/capabilities.md) lists every package and export.
 
 ## Tooling notes
 
@@ -519,10 +547,9 @@ These items are genuinely not implemented yet and are documented as planned:
 
 | Area                      | Current state                                                                                                                                                                                                           |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Publishing                | Packages are `0.0.0` and unpublished; the release workflow is disabled with `if: ${{ false }}`. `scripts/release.ts` and `scripts/verify-packages.ts` throw.                                                            |
-| `scripts/*.ts`            | Build/changelog/clean/generate-types/release/verify orchestration scripts are placeholders; root scripts call `tsc -b` and other tools directly.                                                                        |
+| Publishing                | Packages are `0.1.0` and unpublished; the release workflow is disabled with `if: ${{ false }}`. `scripts/release.ts` and `scripts/verify-packages.ts` throw.                                                            |
+| `scripts/*.ts`            | The `scripts/start.mjs` starter is implemented; the other build/changelog/clean/generate-types/release/verify orchestration scripts remain placeholders, and root scripts call `tsc -b` and other tools directly.       |
 | CLI config loading        | `tarsier create` scaffolds `tarsier.config.trc` and `tarsier check` parses `.trc` syntax, but CLI commands do not yet load `.trc` configuration directly (they configure Vite through `@tarsier/compiler/vite`).        |
-| CLI project templates     | Generated `router` projects render `<RouterView />` without wiring a router instance yet.                                                                                                                               |
 | VS Code extension / LSP   | Declarative extension only: grammars, language configuration, icons, and theme; no LSP client and no Marketplace publish. Windows Explorer file association needs an OS installer.                                      |
 | Language server transport | `createLanguageServer` implements diagnostics, completions, definitions, and symbols as a facade; an LSP stdio/JSON-RPC transport is planned.                                                                           |
 | E2E and benchmark suites  | `tests/e2e/README.md` and `tests/benchmarks/README.md` describe planned Playwright/browser and micro-benchmark suites; neither runner is installed or measured yet.                                                     |

@@ -3,7 +3,7 @@
 > Public APIs, component types, automatic JSX runtime, context, lifecycle, and the app boundary for
 > Tarsier.js.
 
-**Status:** implemented (`0.0.0`, not yet published to npm).
+**Status:** implemented (`0.1.0`, not yet published to npm).
 
 ## Exports
 

@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/router",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Client-side routing for Tarsier.js applications.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",
@@ -35,8 +35,8 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/core": "*",
-    "@tarsier/runtime-dom": "*"
+    "@tarsier/core": "^0.1.0",
+    "@tarsier/runtime-dom": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

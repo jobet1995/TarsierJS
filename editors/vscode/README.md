@@ -55,7 +55,7 @@ Pick one of these:
    ```sh
    cd editors/vscode
    npx @vscode/vsce package
-   code --install-extension tarsier-vscode-0.0.0.vsix
+   code --install-extension tarsier-vscode-0.1.0.vsix
    ```
 
 Then create or open any `.trs`, `.trx`, `.trm`, or `.trc` file — for example
@@ -96,7 +96,7 @@ whenever you like.
   registry entry; this extension cannot change Explorer icons. Per-extension `.ico` assets
   (`icons/trs.ico`, `trx.ico`, `trm.ico`, `trc.ico`) and the primary `icons/tarsier.ico` are
   included for that future installer.
-- `publisher` (`tarsierjs`) and version (`0.0.0`) are placeholders; the extension is not published to
+- `publisher` (`tarsierjs`) is a placeholder and the extension (`0.1.0`) is not published to
   the VS Code Marketplace.
 
 ## File layout

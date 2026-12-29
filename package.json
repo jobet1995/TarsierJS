@@ -1,6 +1,6 @@
 {
   "name": "tarsierjs",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Tarsier.js is a TypeScript-first full-stack JavaScript framework featuring fine-grained reactivity, direct DOM rendering, code-first .trs single-file components, CMS-like Markdown content and search, REST and GraphQL data and API routes, typed forms, internationalization, head management, auth, stores, realtime, optional UI, motion, image, PWA and editor modules, client-side routing, server-side rendering with hydration, and first-party developer tooling.",
   "keywords": [
@@ -79,7 +79,7 @@
     "lint": "eslint .",
     "prestart": "npm run build",
     "preview:docs": "vitepress preview docs",
-    "start": "vite examples/counter",
+    "start": "node scripts/start.mjs",
     "test": "npm run build && vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b tsconfig.json && tsc -p tests/tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit && npm run typecheck --workspaces --if-present"

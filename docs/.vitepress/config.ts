@@ -8,6 +8,7 @@ const guideSidebar = [
       { text: 'Introduction', link: '/guide/' },
       { text: 'Installation', link: '/guide/installation' },
       { text: 'Quick start', link: '/guide/quick-start' },
+      { text: 'CLI & commands', link: '/guide/cli' },
       { text: 'Project structure', link: '/guide/project-structure' },
       { text: 'File types', link: '/guide/file-types' },
       { text: 'Design principles', link: '/guide/design' },
@@ -62,18 +63,53 @@ const advancedSidebar = [
 
 const apiSidebar = [
   {
-    text: 'API reference',
+    text: 'Foundation',
     items: [
-      { text: 'Core', link: '/api/core' },
       { text: 'Reactivity', link: '/api/reactivity' },
-      { text: 'Router', link: '/api/router' },
+      { text: 'Core', link: '/api/core' },
+      { text: 'Runtime DOM', link: '/api/runtime-dom' },
       { text: 'Compiler', link: '/api/compiler' },
+    ],
+  },
+  {
+    text: 'Developer experience',
+    items: [
+      { text: 'Router', link: '/api/router' },
+      { text: 'Testing', link: '/api/testing' },
+      { text: 'CLI', link: '/api/cli' },
+      { text: 'Devtools', link: '/api/devtools' },
+    ],
+  },
+  {
+    text: 'Server, content & data',
+    items: [
+      { text: 'Server renderer', link: '/api/server-renderer' },
       { text: 'Content', link: '/api/content' },
       { text: 'Data', link: '/api/data' },
+      { text: 'Server', link: '/api/server' },
+    ],
+  },
+  {
+    text: 'Application features',
+    items: [
       { text: 'Forms', link: '/api/forms' },
       { text: 'i18n', link: '/api/i18n' },
       { text: 'Head', link: '/api/head' },
-      { text: 'Server', link: '/api/server' },
+      { text: 'Auth', link: '/api/auth' },
+      { text: 'Store', link: '/api/store' },
+      { text: 'Realtime', link: '/api/realtime' },
+      { text: 'Config', link: '/api/config' },
+    ],
+  },
+  {
+    text: 'Ecosystem & platform',
+    items: [
+      { text: 'UI', link: '/api/ui' },
+      { text: 'Motion', link: '/api/motion' },
+      { text: 'Image', link: '/api/image' },
+      { text: 'PWA', link: '/api/pwa' },
+      { text: 'Adapters', link: '/api/adapters' },
+      { text: 'Language server', link: '/api/language-server' },
     ],
   },
 ];

@@ -6,11 +6,11 @@ title: Ecosystem modules
 
 Optional first-party modules complete the framework beyond the core stack. Every module is a small,
 independent ESM package — install only what the application uses. All modules are implemented and
-covered by tests; packages remain `0.0.0` and are not yet published to npm.
+covered by tests; packages remain `0.1.0` and are not yet published to npm.
 
-See the [Capability map](/guide/capabilities) for the full inventory of exports and phases.
+See the [Capability map](/guide/capabilities) for the full inventory of exports and packages.
 
-## Application modules (Phase 5)
+## Application modules
 
 ### `@tarsier/auth`
 
@@ -40,7 +40,7 @@ Typed environment configuration: `defineConfig({ publicPrefix, parse })` validat
 records and exposes `get()` plus `getPublic()` (only prefixed keys, safe for browser bundles). The
 package never reads `process.env` directly and never leaks private keys to the client.
 
-## Ecosystem & platform modules (Phase 6)
+## Ecosystem & platform modules
 
 ### `@tarsier/ui`
 
@@ -94,6 +94,18 @@ re-export specifiers get Tarsier scopes from `tarsier.injection` and `tarsier.ex
 which are injected into `source.ts`, `source.tsx`, `source.tarsier`, `source.trx`, and
 `source.trc` — so plain TypeScript/TSX files keep their built-in syntax. The extension itself
 contains no runtime code (no LSP client yet) — see `editors/vscode/README.md` for install steps.
+
+## API references
+
+- [`@tarsier/auth` API](/api/auth) · [`@tarsier/store` API](/api/store) ·
+  [`@tarsier/realtime` API](/api/realtime) · [`@tarsier/config` API](/api/config)
+- [`@tarsier/ui` API](/api/ui) · [`@tarsier/motion` API](/api/motion) ·
+  [`@tarsier/image` API](/api/image) · [`@tarsier/pwa` API](/api/pwa)
+- [`@tarsier/adapters` API](/api/adapters) · [`@tarsier/language-server` API](/api/language-server)
+
+Related tooling: [`@tarsier/testing` API](/api/testing) ·
+[`@tarsier/devtools` API](/api/devtools) · [`@tarsier/cli` API](/api/cli) ·
+[`@tarsier/server-renderer` API](/api/server-renderer) · [`@tarsier/runtime-dom` API](/api/runtime-dom)
 
 ## Content search (inside `@tarsier/content`)
 

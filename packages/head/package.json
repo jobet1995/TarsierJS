@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/head",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "SSR-ready document head and SEO metadata management for Tarsier.js applications.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",

@@ -31,8 +31,3 @@ design property rather than a measured claim.
   node identity.
 - `tests/benchmarks/README.md` describes the planned benchmark suite; no measurements are checked in
   yet.
-
-## TODO
-
-- [ ] Add signal, scheduler, compiler, and DOM update micro-benchmarks.
-- [ ] Publish reproducible benchmark results with environment details.

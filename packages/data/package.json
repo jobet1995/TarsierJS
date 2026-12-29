@@ -1,6 +1,6 @@
 {
   "name": "@tarsier/data",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Typed REST and GraphQL data clients with request caching for Tarsier.js applications.",
   "license": "MIT",
   "author": "Jobet P. Casquejo",

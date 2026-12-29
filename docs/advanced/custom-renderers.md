@@ -110,3 +110,6 @@ Types exported by `@tarsier/server-renderer`: `HydrationHandle`, `HydrationMisma
 **Current implementation detail:** hydration does not reuse or adopt server DOM nodes yet. After
 comparing markup it mounts the client-rendered DOM (replacing the container's children), whether or
 not recovery was needed. The DOM nodes in the container after `hydrate` come from the client render.
+
+See the [Runtime DOM API](/api/runtime-dom) and [Server Renderer API](/api/server-renderer) for the
+complete export lists and types.

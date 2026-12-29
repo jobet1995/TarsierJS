@@ -5,9 +5,11 @@ import { createCommand } from './commands/create.js';
 import { devCommand } from './commands/dev.js';
 import { generateCommand } from './commands/generate.js';
 import { previewCommand } from './commands/preview.js';
+import { startCommand } from './commands/start.js';
 import { createLogger } from './utilities/logger.js';
 
 export { createCommand } from './commands/create.js';
+export { startCommand } from './commands/start.js';
 export { devCommand } from './commands/dev.js';
 export { buildCommand } from './commands/build.js';
 export { previewCommand } from './commands/preview.js';
@@ -23,7 +25,7 @@ export { ensureDirectory, pathExists, writeTextFile } from './utilities/file-sys
 export { createLogger } from './utilities/logger.js';
 export type { Logger } from './utilities/logger.js';
 
-const CLI_VERSION = '0.0.0';
+const CLI_VERSION = '0.1.0';
 
 const USAGE = `Tarsier.js CLI
 
@@ -31,6 +33,7 @@ Usage:
   tarsier <command> [options]
 
 Commands:
+  start <project>         Scaffold a project if needed and start it with Vite
   create <directory>      Scaffold a new Tarsier.js project
   dev [directory]         Start the Vite development server
   build [directory]       Build the application for production
@@ -51,6 +54,7 @@ export interface RunCliOptions {
 type CommandHandler = (args: readonly string[], cwd: string) => Promise<void>;
 
 const COMMANDS: Readonly<Record<string, CommandHandler>> = {
+  start: startCommand,
   create: createCommand,
   dev: devCommand,
   build: buildCommand,

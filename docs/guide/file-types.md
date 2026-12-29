@@ -88,8 +88,9 @@ Markdown body...
 ## `.trc` — Tarsier config
 
 `tarsier.config.trc` is a TypeScript module whose default export is the project configuration.
-`tarsier create` scaffolds it for new projects; loading it directly in CLI commands is still
-planned (commands currently configure Vite through the Tarsier Vite plugin).
+`tarsier create` and `tarsier start` (for new projects) scaffold it; loading it directly in CLI
+commands is still planned (commands currently configure Vite through the Tarsier Vite plugin). See
+[CLI & project commands](/guide/cli) for the generated project layout.
 
 ```ts
 // tarsier.config.trc
@@ -123,10 +124,5 @@ export default {
 | VS Code icons + grammars            | Available in `editors/vscode`: all four extensions get their own Tarsier family logo, their own language ids, and grammars (`source.tarsier`, `source.trx`, `source.trm`, `source.trc`), plus `tarsier.injection` / `tarsier.export-injection` for Tarsier import and re-export specifiers across `.ts`, `.tsx`, `.trs`, `.trx`, and `.trc` |
 | Compiler (`@tarsier/compiler`)      | Implemented: `parseSfc`/`compileSfc` with scoped CSS, automatic JSX/TS transforms, reactive thunk transform, static analysis, and the Vite plugin for `.trs`, `.trx`, `.tsx`, and `.trc` (with virtual CSS modules)                                                                                                                         |
 | Content loader (`@tarsier/content`) | Implemented: `loadContent` discovers `.trm` (and `.md`) entries in collections, parses frontmatter, compiles Markdown, validates schemas, queries entries, and builds a search index                                                                                                                                                        |
-| CLI (`@tarsier/cli`)                | Implemented: `tarsier create` scaffolds projects with `.trx`/`.trs`/`.trc` files; `dev`, `build`, `preview`, `check`, and `generate` commands work. Loading `tarsier.config.trc` directly is still planned                                                                                                                                  |
+| CLI (`@tarsier/cli`)                | Implemented: `tarsier start <project>` scaffolds if needed and starts, `tarsier create` scaffolds `.trx`/`.trs`/`.trc` projects with `src/components/`, `src/routes/`, and `public/`; `dev`, `build`, `preview`, `check`, and `generate` commands work. Loading `tarsier.config.trc` directly is still planned                              |
 | Plain `tsc`                         | Checks `.ts` / `.tsx` only; `.trs`, `.trx`, and `.trc` are compiled by `@tarsier/compiler`/the Vite plugin, and `.trm` is handled by the content loader                                                                                                                                                                                     |
-
-## TODO
-
-- [ ] Add `tarsier.config.trc` loading to `@tarsier/cli` commands.
-- [ ] Add grammar fixtures and automated TextMate grammar tests.

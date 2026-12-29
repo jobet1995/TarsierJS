@@ -14,9 +14,9 @@ file in `.changeset/`.
 
 ## Current status
 
-All six development phases are implemented in this workspace. Packages remain at version `0.0.0`
-and are not published yet, and release automation in `.github/workflows/release.yml` is
-intentionally disabled until the first release is prepared.
+All packages are implemented in this workspace. Packages remain at version `0.1.0` and are not
+published yet, and release automation in `.github/workflows/release.yml` is intentionally disabled
+until the first release is prepared.
 
 See the [Changesets documentation](https://github.com/changesets/changesets/blob/main/docs/intro-to-using-changesets.md)
 for details on how changesets are consumed.

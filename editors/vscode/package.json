@@ -2,7 +2,7 @@
   "name": "tarsier-vscode",
   "displayName": "Tarsier.js",
   "description": "Tarsier.js language support for .trs components, .trx modules, .trm content, and .trc config files: Tarsier icons, syntax highlighting, and language configuration.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "publisher": "tarsierjs",
   "private": true,
   "license": "MIT",

@@ -5,7 +5,7 @@ title: Quick start
 # Quick start
 
 Tarsier.js is implemented and the workspace examples are runnable locally. Packages are still
-version `0.0.0` and are not yet published to npm, so the fastest way to try the framework is to run
+version `0.1.0` and are not yet published to npm, so the fastest way to try the framework is to run
 one of the bundled examples.
 
 ## Start the project
@@ -18,9 +18,18 @@ npm install
 npm start
 ```
 
-`npm start` runs `prestart` (which builds all workspace packages) and then starts the `counter`
-example with Vite. Open the URL Vite prints in a browser. Pass Vite flags after `--`, for example
-`npm start -- --port 3000`.
+`npm start` runs `prestart` (which builds all workspace packages), generates a fresh default
+project in `default-app/` — complete folder structure (`public/`, `src/components/`,
+`src/routes/`) and default starter files from the `basic` template — then starts it with Vite. Open
+the URL Vite prints in a browser. `default-app/` is recreated on every run; pass Vite flags after
+`--`, for example `npm start -- --port 3000`. Set the `TARSIER_TEMPLATE` environment variable to
+`minimal` or `router` to generate another built-in template.
+
+For a persistent project, use the unified CLI command `tarsier start <project>` (from a built
+checkout: `node packages/cli/dist/cli.js start my-app`). It generates the folder structure and
+default template if `my-app/` is missing or empty, then starts Vite; existing projects are started
+without overwriting files. `tarsier create my-app` scaffolds without starting, and `npm start` in a
+generated project runs `tarsier start .`.
 
 Other runnable examples:
 
@@ -105,6 +114,7 @@ The shared TypeScript configuration uses the automatic JSX runtime with
 
 ## Next steps
 
+- [CLI & project commands](/guide/cli)
 - [File types](/guide/file-types)
 - [Single-file components](/fundamentals/single-file-components)
 - [Signals](/reactivity/signals), [effects](/reactivity/effects), [memos](/reactivity/memos), and
