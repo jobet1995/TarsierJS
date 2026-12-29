@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Tarsier Config",
+  "scopeName": "source.trc",
+  "patterns": [{ "include": "#tarsier-imports" }, { "include": "source.ts" }],
+  "repository": {
+    "tarsier-imports": {
+      "patterns": [
+        {
+          "name": "meta.import.tarsier",
+          "match": "(\\b(?:from|import)\\s+)(['\"])(@tarsier/[\\w@./-]+)(['\"])",
+          "captures": {
+            "1": { "name": "keyword.control.import.tarsier" },
+            "2": { "name": "punctuation.definition.string.begin.tarsier" },
+            "3": { "name": "string.quoted.tarsier support.module.tarsier" },
+            "4": { "name": "punctuation.definition.string.end.tarsier" }
+          }
+        }
+      ]
+    }
+  }
+}

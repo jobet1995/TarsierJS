@@ -1,0 +1,133 @@
+{
+  "name": "tarsier-vscode",
+  "displayName": "Tarsier.js",
+  "description": "Tarsier.js language support for .trs components, .trx modules, .trm content, and .trc config files: Tarsier icons, syntax highlighting, and language configuration.",
+  "version": "0.0.0",
+  "publisher": "tarsierjs",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "tarsier",
+    "tarsierjs",
+    "trs",
+    "trx",
+    "trm",
+    "trc",
+    "single-file components"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jobet1995/tarsierjs.git",
+    "directory": "editors/vscode"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "tarsier",
+        "aliases": [
+          "Tarsier",
+          "Tarsier SFC",
+          "trs"
+        ],
+        "extensions": [
+          ".trs"
+        ],
+        "icon": {
+          "light": "./icons/tarsier.png",
+          "dark": "./icons/tarsier.png"
+        },
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "tarsier-tsx",
+        "aliases": [
+          "Tarsier Module",
+          "Tarsier TSX",
+          "trx"
+        ],
+        "extensions": [
+          ".trx"
+        ],
+        "icon": {
+          "light": "./icons/tarsier.png",
+          "dark": "./icons/tarsier.png"
+        },
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "tarsier-markdown",
+        "aliases": [
+          "Tarsier Markdown",
+          "Tarsier Content",
+          "trm"
+        ],
+        "extensions": [
+          ".trm"
+        ],
+        "icon": {
+          "light": "./icons/tarsier.png",
+          "dark": "./icons/tarsier.png"
+        }
+      },
+      {
+        "id": "tarsier-config",
+        "aliases": [
+          "Tarsier Config",
+          "trc"
+        ],
+        "extensions": [
+          ".trc"
+        ],
+        "icon": {
+          "light": "./icons/tarsier.png",
+          "dark": "./icons/tarsier.png"
+        },
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tarsier",
+        "scopeName": "source.tarsier",
+        "path": "./syntaxes/tarsier.tmLanguage.json"
+      },
+      {
+        "language": "tarsier-tsx",
+        "scopeName": "source.trx",
+        "path": "./syntaxes/tarsier-tsx.tmLanguage.json"
+      },
+      {
+        "language": "tarsier-markdown",
+        "scopeName": "source.trm",
+        "path": "./syntaxes/tarsier-markdown.tmLanguage.json"
+      },
+      {
+        "language": "tarsier-config",
+        "scopeName": "source.trc",
+        "path": "./syntaxes/tarsier-config.tmLanguage.json"
+      },
+      {
+        "scopeName": "tarsier.injection",
+        "path": "./syntaxes/tarsier.injection.tmLanguage.json",
+        "injectTo": [
+          "source.ts",
+          "source.tsx"
+        ]
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "tarsier-icons",
+        "label": "Tarsier Icons",
+        "path": "./icon-theme.json"
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@ import { generateComponent, generateProject } from '../src/index.js';
 describe('generators', () => {
   it.todo('copies the selected project template into the target directory');
   it.todo('replaces the package name in generated template files');
-  it.todo('creates a typed .tsx component file from a PascalCase name');
+  it.todo('creates a typed .trs single-file component from a PascalCase name');
   it.todo('refuses to overwrite an existing file or directory');
 
   it('fails loudly while placeholder implementations are in place', () => {

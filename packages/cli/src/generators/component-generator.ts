@@ -1,6 +1,6 @@
 // Component generator placeholder.
-// TODO(Phase 3): write a new `.tsx` component file with typed props into
-// `options.directory`.
+// TODO(Phase 3): write a new `.trs` single-file component (or `.tsx`
+// component) with typed props into `options.directory`.
 
 /** Options for `generateComponent`. */
 export interface ComponentGeneratorOptions {

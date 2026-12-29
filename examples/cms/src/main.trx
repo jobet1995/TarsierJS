@@ -1,7 +1,7 @@
 // Browser entry point for the CMS example.
 import { createApp } from '@tarsier/core';
 import { createRenderer } from '@tarsier/runtime-dom';
-import { App } from './app';
+import { App } from './app.trx';
 
 const container = document.getElementById('root');
 

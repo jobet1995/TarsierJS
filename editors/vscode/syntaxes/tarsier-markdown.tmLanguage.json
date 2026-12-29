@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Tarsier Markdown",
+  "scopeName": "source.trm",
+  "patterns": [{ "include": "#frontmatter" }, { "include": "text.html.markdown" }],
+  "repository": {
+    "frontmatter": {
+      "name": "meta.frontmatter.trm",
+      "begin": "\\A(---)\\s*$",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.frontmatter.begin.trm" }
+      },
+      "end": "^(---)\\s*$",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.frontmatter.end.trm" }
+      },
+      "contentName": "source.yaml",
+      "patterns": [{ "include": "source.yaml" }]
+    }
+  }
+}

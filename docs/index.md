@@ -28,7 +28,7 @@ features:
       hydration. Planned across Phases 1–6.
   - title: Markdown CMS collections
     details: >-
-      Content is organised like a CMS: typed collections of Markdown files with frontmatter,
+      Content is organised like a CMS: typed collections of `.trm` Markdown files with frontmatter,
       compiled into pages. Planned for Phase 4.
   - title: REST & GraphQL data
     details: >-
@@ -51,6 +51,11 @@ features:
       Strict TypeScript, ESM packages, a scoped automatic JSX runtime with typed HTML and SVG
       intrinsic elements, and code-first `.trs` single-file components with one optional
       `@style` section.
+  - title: Own file types
+    details: >-
+      `.trs` components, `.trx` app modules, `.trm` Markdown content, and `.trc` config use Tarsier
+      extensions while keeping TypeScript/TSX and Markdown syntax inside. The VS Code extension
+      ships icons and grammars for all four; compiler, loader, and CLI support is planned.
 ---
 
 ::: warning Project status: scaffolding

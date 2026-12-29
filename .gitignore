@@ -13,6 +13,9 @@ docs/.vitepress/dist/
 coverage/
 .nyc_output/
 
+# Packaged editor extensions
+*.vsix
+
 # Logs
 *.log
 npm-debug.log*

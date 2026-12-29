@@ -129,6 +129,37 @@ Uncompiled placeholder `.trs` components live in the examples:
 - `examples/todo/src/components/TodoItem.trs`
 - `examples/cms/src/components/PostCard.trs`
 
+## Other Tarsier file types
+
+- `.trx` — Tarsier module: TypeScript + JSX app files without styles (`app.trx`, `main.trx`).
+- `.trm` — Tarsier Markdown: `.trm` content files with YAML frontmatter for CMS collections.
+- `.trc` — Tarsier config: `tarsier.config.trc`, a TypeScript module with a default export.
+
+See [File types](/guide/file-types) for the full extension family and its tooling status.
+
+## Editor support (VS Code)
+
+`editors/vscode` contains a declarative VS Code extension for all four Tarsier file types:
+
+- **Tarsier file icon:** `.trs` (and `.trx`, `.trm`, `.trc`) are registered with their own language
+  ids and the **Tarsier logo** as their default file icon (`contributes.languages[].icon`).
+- **Tarsier Icons theme:** a bundled file icon theme mapping all four extensions to the Tarsier logo
+  for icon themes that don't fall back to language icons (Preferences: File Icon Theme → Tarsier
+  Icons).
+- **Own syntax grammars:** `source.tarsier` owns the `.trs` layout (`@style` / `@style global`
+  directives and Tarsier imports) while embedding TypeScript/TSX for the code section and CSS after
+  `@style`. `source.trx` handles `.trx` modules, `source.trm` handles `.trm` Markdown (YAML
+  frontmatter + Markdown), and `source.trc` handles `.trc` config. The `tarsier.injection` grammar
+  layers Tarsier import scopes (`@tarsier/*`, `*.trs`/`*.trx`) onto `.ts`/`.tsx` files without
+  replacing VS Code's built-in TypeScript syntax. Language configuration covers brackets, comments,
+  and folding.
+- **Try it:** Extensions view → `...` → **Install Extension from Location…** → select
+  `editors/vscode` (or open `editors/vscode` in VS Code and press F5).
+
+It contains no runtime code: diagnostics and completions will come from `@tarsier/language-server`
+once implemented. Windows Explorer file association needs an OS-level installer;
+`editors/vscode/icons/tarsier.ico` is included for that purpose.
+
 ## Open design questions
 
 - How scoped CSS is rewritten (attribute selectors vs. another strategy) and whether CSS modules

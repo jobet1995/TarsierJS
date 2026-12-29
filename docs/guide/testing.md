@@ -6,7 +6,7 @@ title: Testing
 
 Tarsier.js uses a layered testing strategy: fast unit tests for each package, compile-time type
 tests, integration tests that compose the real built packages, compiler fixture tests for `.trs`
-single-file components, and — once examples can boot — browser end-to-end tests.
+components and `.trx` / `.trc` modules, and — once examples can boot — browser end-to-end tests.
 
 ::: warning Current state
 No framework behaviour is implemented yet. Today's suite verifies **scaffolding behaviour**
@@ -17,15 +17,15 @@ entries. No test claims a feature works.
 
 ## Layers
 
-| Layer                  | Tool                                   | Location                                     | What it proves                                                 |
-| ---------------------- | -------------------------------------- | -------------------------------------------- | -------------------------------------------------------------- |
-| Unit                   | Vitest (Node or Happy DOM)             | `packages/*/tests/*.test.ts`                 | One package's behaviour in isolation                           |
-| Type                   | `tsc --noEmit` + Vitest typecheck      | `tests/type-tests/*.test-d.ts`               | Public types accept valid use and reject invalid use           |
-| Integration            | Vitest + Happy DOM                     | `tests/integration/*.test.tsx`               | Built packages work together across real boundaries            |
-| Compiler fixtures      | Vitest + snapshots                     | `tests/fixtures/`, `packages/compiler/tests` | `.tsx` and `.trs` compile to expected ESM/CSS and diagnostics  |
-| Browser end-to-end     | Playwright (planned)                   | `tests/e2e/`                                 | Real browser behaviour of the examples                         |
-| Benchmarks             | Runner TBD (planned)                   | `tests/benchmarks/`                          | Performance regressions in reactivity, rendering, and compiler |
-| Architecture/packaging | `scripts/verify-packages.ts` (planned) | repository root                              | Dependency rules, exports, `npm pack` contents, clean build    |
+| Layer                  | Tool                                   | Location                                     | What it proves                                                             |
+| ---------------------- | -------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------- |
+| Unit                   | Vitest (Node or Happy DOM)             | `packages/*/tests/*.test.ts`                 | One package's behaviour in isolation                                       |
+| Type                   | `tsc --noEmit` + Vitest typecheck      | `tests/type-tests/*.test-d.ts`               | Public types accept valid use and reject invalid use                       |
+| Integration            | Vitest + Happy DOM                     | `tests/integration/*.test.tsx`               | Built packages work together across real boundaries                        |
+| Compiler fixtures      | Vitest + snapshots                     | `tests/fixtures/`, `packages/compiler/tests` | `.tsx`, `.trs`, `.trx`, `.trc` compile to expected ESM/CSS and diagnostics |
+| Browser end-to-end     | Playwright (planned)                   | `tests/e2e/`                                 | Real browser behaviour of the examples                                     |
+| Benchmarks             | Runner TBD (planned)                   | `tests/benchmarks/`                          | Performance regressions in reactivity, rendering, and compiler             |
+| Architecture/packaging | `scripts/verify-packages.ts` (planned) | repository root                              | Dependency rules, exports, `npm pack` contents, clean build                |
 
 ## Test environments
 
@@ -49,8 +49,8 @@ Other conventions:
   or inject a fake fetch implementation.
 - **Filesystem:** use temporary directories (`mkdtemp`) for content-loading and CLI tests; never
   write into the repository.
-- **Fixtures:** put real `.tsx`, `.trs`, Markdown collection, and API payload fixtures under
-  `tests/fixtures/` instead of growing inline strings inside tests.
+- **Fixtures:** put real `.tsx`, `.trs`, `.trx`, `.trm` content collection, and API payload fixtures
+  under `tests/fixtures/` instead of growing inline strings inside tests.
 - **Time:** use `vi.useFakeTimers()` for cache TTLs, scheduling, and debounce behaviour.
 - **Cleanup:** component tests call `cleanup()` from `@tarsier/testing` in `afterEach` once it is
   implemented.
@@ -75,8 +75,8 @@ Other conventions:
 ### Compilation (Phase 2)
 
 - **`@tarsier/compiler`** — TypeScript compiler API parsing and transform snapshots; static vs.
-  dynamic JSX analysis; diagnostics and formatting; the Vite plugin transforms `.tsx` and `.trs`
-  imports into ESM; source maps.
+  dynamic JSX analysis; diagnostics and formatting; the Vite plugin transforms `.tsx`, `.trs`,
+  `.trx`, and `.trc` imports into ESM; source maps.
 - **`.trs` single-file components** — `parseSfc` splits code and style at a column-0 `@style` or
   `@style global` line (and rejects markers that are not at column 0 or appear more than once, and
   returns `style: null` when absent). `compileSfc` compiles the default export as the component,
@@ -95,8 +95,8 @@ Other conventions:
   generation, schema validation); typed `getCollection`; malformed files fail with file/line
   context. `buildSearchIndex` is tested for deterministic indexing, collection filters,
   title-over-body ranking, excerpts, empty queries, and index serialisation for static builds.
-  Fixtures live under `tests/fixtures/content/` (`posts`, `pages`, `authors`) and mirror
-  `examples/cms/content/`.
+  Fixtures (`.trm` files, plus `.md` compatibility cases) should live under
+  `tests/fixtures/content/` (`posts`, `pages`, `authors`) and mirror `examples/cms/content/`.
 - **`@tarsier/data`** — REST client against a fake `fetch` (base URL, path, query, merged headers,
   JSON body, response parsing, non-2xx errors); GraphQL client (document, typed variables,
   `operationName`, headers, GraphQL errors, partial data); request cache (get/set/delete/clear, TTL
@@ -152,7 +152,7 @@ Other conventions:
   runtime caching rules, offline fallback, and SSR-safe `registerServiceWorker` no-op.
 - **`@tarsier/adapters`** — `toNodeHandler` with real `node:http` request/response mocks (Node env)
   and `toFetchHandler` with standard `Request`/`Response`; header/query/body mapping and 500 errors.
-- **`@tarsier/language-server`** — diagnostics for `.trs`/`.tsx` through `@tarsier/compiler`,
+- **`@tarsier/language-server`** — diagnostics for `.trs`/`.trx`/`.trc`/`.tsx` through `@tarsier/compiler`,
   completions, symbols, go-to-definition, and clean disposal (Node env).
 
 ## Integration and end-to-end tests

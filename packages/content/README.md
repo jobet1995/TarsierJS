@@ -11,24 +11,25 @@ throws a "not implemented" error.
 - `collections/` — `defineCollection` and collection/entry/schema types
 - `frontmatter/` — split Markdown files into frontmatter data and body
 - `markdown/` — compile Markdown into renderable output with heading metadata
-- `loader/` — load configured collections from a content root of Markdown files
+- `loader/` — load configured collections from a content root of `.trm` (and `.md`) Markdown files
 - `query/` — typed access to loaded collections (`getCollection`)
 - `search/` — build-time full-text search index over loaded content (`buildSearchIndex`)
 
 ## Planned content structure
 
-Content is organised the way a CMS organises it: one directory per collection, one Markdown file
-per entry, and typed frontmatter at the top of each file.
+Content is organised the way a CMS organises it: one directory per collection, one Tarsier Markdown
+(`.trm`) file per entry, and typed frontmatter at the top of each file. `.trm` files use standard
+Markdown syntax; plain `.md` files are also accepted by the loader.
 
 ```text
 examples/cms/content/
 ├── authors/
-│   └── jobet.md
+│   └── jobet.trm
 ├── pages/
-│   └── about.md
+│   └── about.trm
 └── posts/
-    ├── fine-grained-reactivity.md
-    └── hello-tarsier.md
+    ├── fine-grained-reactivity.trm
+    └── hello-tarsier.trm
 ```
 
 ```ts

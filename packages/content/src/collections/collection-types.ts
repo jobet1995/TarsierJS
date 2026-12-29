@@ -8,7 +8,8 @@ export interface CollectionSchema<TData extends object> {
 
 /**
  * A CMS-like content collection. Each collection maps to one directory of
- * Markdown files, for example `content/posts/*.md`.
+ * Markdown files, for example `content/posts/*.trm` (`.md` files are also
+ * accepted).
  */
 export interface CollectionDefinition<TData extends object = Readonly<Record<string, unknown>>> {
   /** Unique collection name used by queries (for example `"posts"`). */

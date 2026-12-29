@@ -12,13 +12,12 @@ designed to cover the whole application stack:
 - **Browser UI:** **fine-grained reactivity** and **direct DOM rendering**. Instead of diffing a
   virtual DOM tree, Tarsier.js is meant to track the exact reactive state each DOM binding reads
   and update only the affected nodes.
-- **Compilation:** JSX and TypeScript transforms built on the TypeScript compiler API, code-first
-  `.trs` single-file components (TypeScript + JSX with one optional `@style` section), and a Vite
-  plugin.
+- **Compilation:** JSX and TypeScript transforms built on the TypeScript compiler API, Tarsier file
+  types (`.trs` components, `.trx` app modules, `.trc` config), and a Vite plugin.
 - **Routing:** client-side routing with route matching, navigation guards, history integration, and
   navigation components.
-- **Content (CMS):** content is organised the way a CMS organises it — collections of Markdown
-  files with frontmatter, typed schemas, and queryable entries (`@tarsier/content`).
+- **Content (CMS):** content is organised the way a CMS organises it — collections of `.trm`
+  Markdown files with frontmatter, typed schemas, and queryable entries (`@tarsier/content`).
 - **Data:** typed REST and GraphQL clients with a shared request cache for server rendering and
   browser code (`@tarsier/data`).
 - **Forms & i18n:** typed form state with validation (`@tarsier/forms`) and reactive message
@@ -87,6 +86,7 @@ tarsierjs/
 │   ├── devtools/          # @tarsier/devtools        (Phase 3)
 │   └── testing/           # @tarsier/testing         (Phase 3)
 ├── examples/              # counter, todo, forms, context, routing, dashboard, cms
+├── editors/vscode/        # VS Code extension: icons + grammars for .trs/.trx/.trm/.trc
 ├── docs/                  # VitePress documentation site
 ├── tests/                 # integration, type-tests, fixtures, e2e, benchmarks
 ├── scripts/               # orchestration placeholders (throw until implemented)
@@ -103,33 +103,33 @@ tarsierjs/
 
 ## Packages
 
-| Package                    | Responsibility                                                                         | Phase | Status              |
-| -------------------------- | -------------------------------------------------------------------------------------- | ----- | ------------------- |
-| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                                  | 1     | Placeholder exports |
-| `@tarsier/core`            | Public APIs, component types, automatic JSX runtime, context, app boundary             | 1     | Placeholder exports |
-| `@tarsier/runtime-dom`     | Browser renderer, elements, attributes, events, directives, dynamic bindings           | 1     | Placeholder exports |
-| `@tarsier/compiler`        | TypeScript compiler API parsing, JSX and `.trs` SFC compilation, analysis, Vite plugin | 2     | Placeholder exports |
-| `@tarsier/testing`         | `render`, `cleanup`, `screen`, event helpers, planned matchers                         | 3     | Placeholder exports |
-| `@tarsier/router`          | Routes, matching, navigation, history, guards, `Link`, `RouterView`                    | 3     | Placeholder exports |
-| `@tarsier/cli`             | `create`, `dev`, `build`, `preview`, `check`, `generate` commands                      | 3     | Placeholder binary  |
-| `@tarsier/devtools`        | Inspector, component tree, signal inspector, timeline, performance, bridge             | 3     | Placeholder exports |
-| `@tarsier/server-renderer` | Platform-neutral `renderToString`, `renderToStream`, `hydrate`                         | 4     | Placeholder exports |
-| `@tarsier/content`         | CMS-like collections of Markdown files, frontmatter, typed queries                     | 4     | Placeholder exports |
-| `@tarsier/data`            | Typed REST and GraphQL clients with a shared request cache                             | 4     | Placeholder exports |
-| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                               | 5     | Placeholder exports |
-| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                                      | 5     | Placeholder exports |
-| `@tarsier/head`            | SSR-ready document head and SEO metadata management                                    | 5     | Placeholder exports |
-| `@tarsier/server`          | REST routes, GraphQL endpoint handler, middleware, platform-neutral server             | 5     | Placeholder exports |
-| `@tarsier/auth`            | Sessions, password hashing, and OAuth providers                                        | 5     | Placeholder exports |
-| `@tarsier/store`           | Named reactive global stores                                                           | 5     | Placeholder exports |
-| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                                      | 5     | Placeholder exports |
-| `@tarsier/config`          | Typed, validated environment configuration                                             | 5     | Placeholder exports |
-| `@tarsier/ui`              | Headless, unstyled accessible UI primitives                                            | 6     | Placeholder exports |
-| `@tarsier/motion`          | CSS-driven `Presence` and transition primitives                                        | 6     | Placeholder exports |
-| `@tarsier/image`           | Responsive `Image` component and build-time optimization                               | 6     | Placeholder exports |
-| `@tarsier/pwa`             | Web app manifest, service worker generation, and registration                          | 6     | Placeholder exports |
-| `@tarsier/adapters`        | Node HTTP (`./node`) and Fetch (`./fetch`) host adapters for `@tarsier/server`         | 6     | Placeholder exports |
-| `@tarsier/language-server` | Editor-tooling foundation for `.trs` and Tarsier.js projects                           | 6     | Placeholder exports |
+| Package                    | Responsibility                                                                              | Phase | Status              |
+| -------------------------- | ------------------------------------------------------------------------------------------- | ----- | ------------------- |
+| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                                       | 1     | Placeholder exports |
+| `@tarsier/core`            | Public APIs, component types, automatic JSX runtime, context, app boundary                  | 1     | Placeholder exports |
+| `@tarsier/runtime-dom`     | Browser renderer, elements, attributes, events, directives, dynamic bindings                | 1     | Placeholder exports |
+| `@tarsier/compiler`        | TypeScript compiler API parsing, JSX, `.trs` SFC / `.trx` / `.trc` compilation, Vite plugin | 2     | Placeholder exports |
+| `@tarsier/testing`         | `render`, `cleanup`, `screen`, event helpers, planned matchers                              | 3     | Placeholder exports |
+| `@tarsier/router`          | Routes, matching, navigation, history, guards, `Link`, `RouterView`                         | 3     | Placeholder exports |
+| `@tarsier/cli`             | `create`, `dev`, `build`, `preview`, `check`, `generate` commands                           | 3     | Placeholder binary  |
+| `@tarsier/devtools`        | Inspector, component tree, signal inspector, timeline, performance, bridge                  | 3     | Placeholder exports |
+| `@tarsier/server-renderer` | Platform-neutral `renderToString`, `renderToStream`, `hydrate`                              | 4     | Placeholder exports |
+| `@tarsier/content`         | CMS-like collections of `.trm` Markdown files, frontmatter, typed queries                   | 4     | Placeholder exports |
+| `@tarsier/data`            | Typed REST and GraphQL clients with a shared request cache                                  | 4     | Placeholder exports |
+| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                                    | 5     | Placeholder exports |
+| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                                           | 5     | Placeholder exports |
+| `@tarsier/head`            | SSR-ready document head and SEO metadata management                                         | 5     | Placeholder exports |
+| `@tarsier/server`          | REST routes, GraphQL endpoint handler, middleware, platform-neutral server                  | 5     | Placeholder exports |
+| `@tarsier/auth`            | Sessions, password hashing, and OAuth providers                                             | 5     | Placeholder exports |
+| `@tarsier/store`           | Named reactive global stores                                                                | 5     | Placeholder exports |
+| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                                           | 5     | Placeholder exports |
+| `@tarsier/config`          | Typed, validated environment configuration                                                  | 5     | Placeholder exports |
+| `@tarsier/ui`              | Headless, unstyled accessible UI primitives                                                 | 6     | Placeholder exports |
+| `@tarsier/motion`          | CSS-driven `Presence` and transition primitives                                             | 6     | Placeholder exports |
+| `@tarsier/image`           | Responsive `Image` component and build-time optimization                                    | 6     | Placeholder exports |
+| `@tarsier/pwa`             | Web app manifest, service worker generation, and registration                               | 6     | Placeholder exports |
+| `@tarsier/adapters`        | Node HTTP (`./node`) and Fetch (`./fetch`) host adapters for `@tarsier/server`              | 6     | Placeholder exports |
+| `@tarsier/language-server` | Editor-tooling foundation for `.trs`, `.trx`, `.trm`, `.trc`, and Tarsier.js projects       | 6     | Placeholder exports |
 
 Each package has its own `package.json`, `tsconfig.json` (composite project), `README.md`, `src/`,
 and `tests/`. All packages are ESM (`"type": "module"`) and publish `dist/` with declaration files
@@ -149,7 +149,7 @@ server, developer tooling, server rendering, and hydration.
 
 @tarsier/compiler ──► typescript (compiler API)
 @tarsier/router          ──► @tarsier/core, @tarsier/runtime-dom
-@tarsier/content         ──► Markdown files (CMS-like collections; build/server I/O)
+@tarsier/content         ──► .trm Markdown files (CMS-like collections; build/server I/O)
 @tarsier/data            ──► REST & GraphQL APIs (platform-neutral clients)
 @tarsier/forms           ──► @tarsier/reactivity
 @tarsier/i18n            ──► @tarsier/reactivity
@@ -180,7 +180,7 @@ Architecture rules:
 - **SSR stays browser-free.** `@tarsier/server-renderer` depends only on `@tarsier/core` and is
   type-checked without the `DOM` library.
 - **Content and data stay platform-neutral.** `@tarsier/content` reads CMS-like collections of
-  Markdown files from the filesystem at build/server time, and `@tarsier/data` provides REST and
+  `.trm` Markdown files from the filesystem at build/server time, and `@tarsier/data` provides REST and
   GraphQL clients that work in both the browser and server runtimes without browser-only APIs.
   Neither package has workspace dependencies yet.
 - **Application and ecosystem modules stay platform-neutral.** Forms, i18n, head, server, auth,
@@ -188,6 +188,8 @@ Architecture rules:
   from their public APIs. Browser- or host-specific code is isolated: `@tarsier/pwa` enables `DOM`
   for registration, and `@tarsier/adapters` splits `./node` and `./fetch` into separate subpaths so
   neither host bundles the other.
+- **No cycles.** Workspace dependencies follow the graph above; examples depend on the packages they
+  demonstrate.
 - **Complete, but modular.** Only the foundation (`reactivity`, `core`, `runtime-dom`) is mandatory;
   every other capability is an optional package with no cross-dependencies beyond what it needs.
 
@@ -199,8 +201,11 @@ Architecture rules:
   nodes they affect.
 - **Code-first `.trs` components** — TypeScript + JSX with one optional `@style` section; no
   wrappers, macros, or directives.
-- **Content is part of the framework** — Markdown collections with frontmatter, typed queries, and
-  a build-time search index.
+- **Own file types** — `.trs` components, `.trx` app modules, `.trm` Markdown content, and `.trc`
+  config. TypeScript/TSX syntax still applies inside them and remains supported for plain
+  `.ts`/`.tsx` files.
+- **Content is part of the framework** — `.trm` Markdown collections with frontmatter, typed queries,
+  and a build-time search index.
 - **Full-stack type continuity** — typed content, form values, REST/GraphQL clients, API routes,
   and head descriptors.
 - **Explicit over magic** — no decorators, no macros, no implicit env loading, no `any`; unimplemented
@@ -210,27 +215,33 @@ Read [`docs/guide/design.md`](./docs/guide/design.md) and
 [`docs/guide/capabilities.md`](./docs/guide/capabilities.md) for the complete design principles and
 capability inventory.
 
-- **No cycles.** Workspace dependencies follow the graph above; examples depend on the packages they
-  demonstrate.
-
 ## Examples
 
 `examples/counter`, `examples/todo`, `examples/forms`, `examples/context`, `examples/routing`,
 `examples/dashboard`, and `examples/cms` are standalone workspace applications. Each has its own
-`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/app.tsx`, `src/main.tsx`, and
-`src/components/` folder, and references local workspace packages with `"*"` versions.
-`examples/cms` additionally ships a CMS-like `content/` tree of Markdown files under
-`content/posts/`, `content/pages/`, and `content/authors/` (see `examples/cms/README.md`). The
-counter, todo, and cms examples also contain sample `.trs` single-file components under
-`src/components/` — code-first components with optional `@style` sections (not compiled yet).
+`package.json`, `tsconfig.json`, `vite.config.ts`, `tarsier.config.trc`, `index.html`,
+`src/app.trx`, `src/main.trx`, and `src/components/` folder, and references local workspace packages
+with `"*"` versions.
+
+Each example uses the Tarsier file types for its framework files:
+
+- `.trx` — app shell and browser entry (`src/app.trx`, `src/main.trx`)
+- `.trs` — sample components (`src/components/*.trs`, where present)
+- `.trc` — project configuration (`tarsier.config.trc`)
+- `.trm` — Tarsier Markdown content in `examples/cms/content/` (`posts`, `pages`, `authors`)
+
+`vite.config.ts` stays standard TypeScript because it is Vite's own config file. See
+[`docs/guide/file-types.md`](./docs/guide/file-types.md) for the full extension family.
 
 They are **not runnable yet**:
 
 1. `vite.config.ts` calls `tarsierCompilerPlugin()` from `@tarsier/compiler/vite`, which is a
    placeholder that throws when Vite loads the config (Phase 2).
-2. `src/main.tsx` composes `createApp` with `createRenderer`, both of which throw "not implemented"
+2. `src/main.trx` composes `createApp` with `createRenderer`, both of which throw "not implemented"
    (Phase 1).
-3. `src/app.tsx` renders static placeholder JSX through a JSX runtime that throws.
+3. `src/app.trx` renders static placeholder JSX through a JSX runtime that throws.
+4. `.trx`, `.trs`, `.trm`, and `.trc` files are not compiled, loaded, or type-checked by Tarsier
+   tooling yet — `.ts`/`.tsx` remain the only files plain `tsc` and Vite understand today.
 
 These failures are intentional until the foundation and compiler packages are implemented.
 
@@ -325,6 +336,23 @@ come from `packages/core/src/jsx-runtime/index.ts`. Custom elements are not type
 
 > JSX factories currently throw. Do not assume JSX expressions are reactive.
 
+## Tarsier file types
+
+Tarsier.js projects use Tarsier-specific extensions for framework files, while standard TypeScript
+and Markdown files remain fully supported:
+
+| Extension | Name              | Syntax                                               | Purpose                                                          |
+| --------- | ----------------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
+| `.trs`    | Tarsier component | TypeScript + JSX, optional trailing `@style` section | Single-file components                                           |
+| `.trx`    | Tarsier module    | TypeScript + JSX                                     | App entry (`main.trx`), app shell (`app.trx`), plain JSX modules |
+| `.trm`    | Tarsier Markdown  | Markdown + optional YAML frontmatter                 | CMS content collections (`.md` also accepted)                    |
+| `.trc`    | Tarsier config    | TypeScript module with a default export              | Project config (`tarsier.config.trc`)                            |
+
+Framework packages in this repository stay `.ts` so `tsc`, npm, and editors keep working. Plain
+`.ts`/`.tsx` modules (shared utilities, tests, `vite.config.ts`, TSX components) and `.md` docs
+remain supported; `.trs`/`.trx`/`.trc` embed TypeScript syntax, and `.trm` embeds Markdown. See
+[`docs/guide/file-types.md`](./docs/guide/file-types.md).
+
 ## Single-file components (`.trs`)
 
 Tarsier.js defines its own single-file component extension, `.trs` (short for Tarsier), built on
@@ -372,6 +400,27 @@ export default function Counter() {
 Read [`docs/fundamentals/single-file-components.md`](./docs/fundamentals/single-file-components.md)
 for the rules, planned compilation pipeline, and open questions.
 
+### VS Code: Tarsier icons and syntax for `.trs`, `.trx`, `.trm`, `.trc`
+
+`editors/vscode` is a declarative VS Code extension for all Tarsier file types. Install it locally
+via **Extensions → … → Install Extension from Location…** and select `editors/vscode` (or open that
+folder in VS Code and press F5). It then:
+
+- registers `.trs` (`tarsier`), `.trx` (`tarsier-tsx`), `.trm` (`tarsier-markdown`), and `.trc`
+  (`tarsier-config`) with the **Tarsier logo** (`icons/tarsier.png`) as the default file icon for
+  new and existing files;
+- contributes a **Tarsier Icons** file icon theme (`Preferences: File Icon Theme`) mapping all four
+  extensions to the Tarsier logo for icon themes that do not fall back to language icons;
+- ships its own grammars: `source.tarsier` (`.trs` layout, `@style` directives, Tarsier imports,
+  embedded TypeScript/TSX + CSS), `source.trx` (Tarsier modules), `source.trm` (YAML frontmatter +
+  Markdown), and `source.trc` (Tarsier config). `tarsier.injection` is injected into `source.ts` /
+  `source.tsx` so plain TypeScript/TSX files keep their built-in syntax and gain Tarsier import
+  scopes. Language configuration covers brackets, comments, and folding. The LSP client for
+  `@tarsier/language-server` is planned.
+
+The extension has no runtime code and is not published to the Marketplace. Windows Explorer file
+association needs an OS-level installer; `editors/vscode/icons/tarsier.ico` is included for that.
+
 ## Development priorities
 
 | Phase | Packages                                                                                                                                         |
@@ -410,8 +459,9 @@ phase.
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Package source           | Exports are placeholders that throw; no reactive engine, renderer, compiler, router, content, data, forms, i18n, head, server, auth, store, realtime, config, ui, motion, image, pwa, adapters, language-server, SSR, devtools, or CLI logic exists. |
 | JSX runtime              | `jsx`/`jsxs`/`jsxDEV` throw; JSX has types but no runtime.                                                                                                                                                                                           |
-| `.trs` SFCs              | Types and `parseSfc`/`compileSfc` placeholders exist; no SFC compiler, Vite transform, or editor extension yet.                                                                                                                                      |
-| Examples                 | `vite dev`/`vite build` fail in the placeholder compiler plugin; `main.tsx` bootstrap throws.                                                                                                                                                        |
+| Tarsier file types       | `.trs` SFC types and `parseSfc`/`compileSfc` placeholders exist; `.trx`, `.trm`, and `.trc` are used in examples and editor support only — no compiler, content loader, config loader, or Vite transform yet.                                        |
+| VS Code extension        | Declarative only: languages, Tarsier file icons, "Tarsier Icons" theme, own grammars for `.trs`/`.trx`/`.trm`/`.trc` plus TS/TSX injection; no LSP client, and Windows Explorer association needs an OS installer.                                   |
+| Examples                 | `vite dev`/`vite build` fail in the placeholder compiler plugin; `main.trx` bootstrap throws.                                                                                                                                                        |
 | Compiler Vite plugin     | `tarsierCompilerPlugin()` throws at config load time.                                                                                                                                                                                                |
 | `scripts/*.ts`           | All six scripts throw "not implemented"; root scripts use `tsc -b` instead.                                                                                                                                                                          |
 | Release workflow         | Disabled with `if: ${{ false }}`; no npm publishing or provenance setup is active.                                                                                                                                                                   |

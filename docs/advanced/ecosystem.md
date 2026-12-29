@@ -73,11 +73,23 @@ Host adapters for the platform-neutral `@tarsier/server`:
 
 The package has no root entry point, so Node code never bundles Fetch-specific parts and vice versa.
 
-### `@tarsier/language-server`
+### `@tarsier/language-server` and the VS Code extension
 
-Editor-tooling facade (`createLanguageServer`) for `.trs` files and Tarsier.js projects: diagnostics
-from `@tarsier/compiler`, completions, go-to-definition, and document symbols. An LSP transport and
-a separate VS Code extension will wrap this facade once the format is stable.
+Editor-tooling facade (`createLanguageServer`) for `.trs`, `.trx`, `.trm`, and `.trc` files and
+Tarsier.js projects: diagnostics from `@tarsier/compiler`, completions, go-to-definition, and
+document symbols. An LSP transport and the LSP client will wrap this facade once the format is
+stable.
+
+The declarative VS Code extension in `editors/vscode` is already in place for the basics. It
+registers all four Tarsier file types — `.trs` (`tarsier`), `.trx` (`tarsier-tsx`), `.trm`
+(`tarsier-markdown`), and `.trc` (`tarsier-config`) — and gives each the **Tarsier logo as its file
+icon** via `contributes.languages[].icon`, plus a **Tarsier Icons** file icon theme for themes that
+don't fall back to language icons. Each type has its own grammar: `source.tarsier` (`.trs` layout,
+`@style` directive, Tarsier imports; embeds TSX + CSS), `source.trx` (Tarsier modules; embeds
+TSX), `source.trm` (Tarsier Markdown: YAML frontmatter + Markdown), and `source.trc` (Tarsier
+config; embeds TS). `tarsier.injection` adds Tarsier import scopes to `source.ts`/`source.tsx` so
+plain TypeScript/TSX files keep their built-in syntax. It contains no runtime code yet — see
+`editors/vscode/README.md` for install steps.
 
 ## Content search (inside `@tarsier/content`)
 

@@ -5,7 +5,7 @@ import { getCollection, loadContent } from '../src/index.js';
 import type { LoadedContent } from '../src/index.js';
 
 describe('content loader', () => {
-  it.todo('loads every Markdown file in each configured collection directory');
+  it.todo('loads every .trm (and .md) Markdown entry in each configured collection directory');
   it.todo('parses frontmatter and body for each entry');
   it.todo('ignores non-Markdown files and builds slugs from file paths');
   it.todo('applies the collection schema and reports invalid entries');

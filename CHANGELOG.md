@@ -57,9 +57,34 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
   `SearchDocument`, `SearchResult`, and `SearchOptions` types.
 - Design principles (differentiation manifesto) and the complete capability map documentation pages,
   linked from the README and sidebar.
+- Tarsier file types for framework files, documented on the new File types guide page:
+  - `.trs` — Tarsier component (TypeScript + JSX, optional trailing `@style` section).
+  - `.trx` — Tarsier module for app entries (`src/main.trx`), app shells (`src/app.trx`), and shared
+    JSX modules.
+  - `.trm` — Tarsier Markdown content for CMS collections (`content/**/*.trm`; `.md` remains
+    accepted).
+  - `.trc` — Tarsier project config (`tarsier.config.trc`).
+    All seven examples now use `.trx` app modules, `tarsier.config.trc`, and `.trm` content files.
+    Framework package source stays `.ts`, and plain `.ts`/`.tsx`/`.md` files remain supported.
+- Declarative VS Code extension in `editors/vscode`: registers all four Tarsier file types —
+  `.trs` (`tarsier`), `.trx` (`tarsier-tsx`), `.trm` (`tarsier-markdown`), and `.trc`
+  (`tarsier-config`) — with the Tarsier logo as their file icon (`contributes.languages[].icon` +
+  `icons/tarsier.png`), a "Tarsier Icons" file icon theme mapping all four extensions, language
+  configuration, and `tarsier.svg` / `tarsier.ico` assets. No runtime code or LSP client yet.
+- Tarsier's own TextMate grammars in `editors/vscode/syntaxes/`:
+  - `source.tarsier` (`tarsier.tmLanguage.json`) owns the `.trs` layout — `@style` / `@style global`
+    directives and Tarsier imports — while embedding TSX syntax (`source.tsx`) for code and CSS
+    syntax (`source.css`) after `@style`.
+  - `source.trx` for `.trx` modules (Tarsier imports + embedded `source.tsx`), `source.trm` for
+    `.trm` Markdown (YAML frontmatter + embedded `text.html.markdown`), and `source.trc` for `.trc`
+    config (Tarsier imports + embedded `source.ts`).
+  - `tarsier.injection` is injected into `source.ts` / `source.tsx` via `injectTo`, layering
+    Tarsier import scopes (`@tarsier/*`, `*.trs`, `*.trx`) onto TypeScript/TSX files without
+    replacing their built-in syntax. Import scopes: `support.module.tarsier` and
+    `support.module.tarsier-file`.
 - Full-stack content and data layers: `@tarsier/content` (CMS-like Markdown collections,
   frontmatter, typed queries), `@tarsier/data` (REST and GraphQL clients with a shared request
-  cache), the `examples/cms` Markdown content tree (`posts`, `pages`, `authors`), and the
+  cache), the `examples/cms` `.trm` Markdown content tree (`posts`, `pages`, `authors`), and the
   Content & CMS / REST & GraphQL guide and API pages.
 
 ### Changed

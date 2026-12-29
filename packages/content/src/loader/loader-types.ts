@@ -1,4 +1,5 @@
-// Public types for loading CMS-like content trees from Markdown files.
+// Public types for loading CMS-like content trees from `.trm` (Tarsier
+// Markdown) files; `.md` files are also accepted.
 import type { CollectionDefinition, ContentEntry } from '../collections/collection-types.js';
 
 /** Options for loading a CMS-like content tree from Markdown files. */

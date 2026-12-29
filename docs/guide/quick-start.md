@@ -15,6 +15,9 @@ CLI) does the same. The examples in `examples/` are placeholders and fail at sta
 ## What exists today
 
 - A strict TypeScript monorepo with twenty-five ESM packages and project references.
+- Tarsier file types for framework files — `.trs` components, `.trx` modules, `.trm` Markdown
+  content, and `.trc` config — plus a declarative VS Code extension with icons and grammars for all
+  four. See [File types](/guide/file-types).
 - An automatic JSX runtime surface (`jsxImportSource: "@tarsier/core"`) with typed intrinsic
   elements. The factories are placeholders.
 - Placeholder APIs across the complete stack: reactivity, routing, CMS-like Markdown content and
@@ -25,14 +28,14 @@ CLI) does the same. The examples in `examples/` are placeholders and fail at sta
 ## Planned workflow
 
 The intended bootstrap composes `@tarsier/core` with the browser adapter from
-`@tarsier/runtime-dom`. The snippet below mirrors the placeholder `src/main.tsx` files in the
+`@tarsier/runtime-dom`. The snippet below mirrors the placeholder `src/main.trx` files in the
 examples and **currently throws** when executed:
 
 ```tsx
 // Planned composition — not functional yet.
 import { createApp } from '@tarsier/core';
 import { createRenderer } from '@tarsier/runtime-dom';
-import { App } from './app';
+import { App } from './app.trx';
 
 const container = document.getElementById('root');
 if (container !== null) {

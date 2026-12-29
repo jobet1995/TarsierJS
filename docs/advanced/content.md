@@ -11,27 +11,29 @@ title: Content & CMS
 
 Tarsier.js treats content the way a CMS does: **collections of Markdown files** stored in a
 predictable folder structure, with typed frontmatter and a loading pipeline that produces
-queryable entries.
+queryable entries. Tarsier content files use the **`.trm`** extension (Tarsier Markdown); plain
+`.md` files are also accepted, and the syntax is standard Markdown either way.
 
 ## CMS-like structure
 
 ```text
 content/
 ├── authors/
-│   └── jobet.md
+│   └── jobet.trm
 ├── pages/
-│   └── about.md
+│   └── about.trm
 └── posts/
-    ├── fine-grained-reactivity.md
-    └── hello-tarsier.md
+    ├── fine-grained-reactivity.trm
+    └── hello-tarsier.trm
 ```
 
 - One directory per **collection** (`posts`, `pages`, `authors`).
-- One **Markdown file** per entry, named after its slug.
+- One **`.trm` file** per entry, named after its slug (`.md` also works).
 - YAML **frontmatter** at the top of each file holds structured fields.
 - The Markdown body holds the readable content.
 
-A sample of this layout lives in `examples/cms/content` in this repository.
+A sample of this layout lives in `examples/cms/content` in this repository. See
+[File types](/guide/file-types) for all Tarsier extensions.
 
 ## Frontmatter and collections
 
@@ -65,8 +67,8 @@ const posts = defineCollection({
 ## Planned pipeline
 
 1. `parseFrontmatter` splits a Markdown file into frontmatter data and body.
-2. `loadContent` reads each collection directory, parses entries, and validates frontmatter
-   against the collection schema.
+2. `loadContent` reads each collection directory for `.trm` (and `.md`) entries, parses them, and
+   validates frontmatter against the collection schema.
 3. `compileMarkdown` compiles Markdown bodies into renderable output and heading metadata.
 4. `getCollection` returns typed entries for an application to render.
 

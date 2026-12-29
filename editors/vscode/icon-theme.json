@@ -1,0 +1,23 @@
+{
+  "iconDefinitions": {
+    "_tarsier": { "iconPath": "./icons/tarsier.svg" },
+    "_file": { "iconPath": "./icons/file.svg" },
+    "_folder": { "iconPath": "./icons/folder.svg" },
+    "_folder_open": { "iconPath": "./icons/folder-open.svg" }
+  },
+  "file": "_file",
+  "folder": "_folder",
+  "folderExpanded": "_folder_open",
+  "fileExtensions": {
+    "trs": "_tarsier",
+    "trx": "_tarsier",
+    "trm": "_tarsier",
+    "trc": "_tarsier"
+  },
+  "languageIds": {
+    "tarsier": "_tarsier",
+    "tarsier-tsx": "_tarsier",
+    "tarsier-markdown": "_tarsier",
+    "tarsier-config": "_tarsier"
+  }
+}

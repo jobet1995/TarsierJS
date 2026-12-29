@@ -5,7 +5,8 @@
 import type { LoadedContent, LoadContentOptions } from './loader-types.js';
 
 /**
- * Loads every configured content collection from Markdown files under `root`.
+ * Loads every configured content collection from Markdown files (`.trm`, plus
+ * `.md`) under `root`.
  *
  * @throws Error until the Phase 4 content layer is implemented.
  */

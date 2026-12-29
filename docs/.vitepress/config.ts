@@ -9,6 +9,7 @@ const guideSidebar = [
       { text: 'Installation', link: '/guide/installation' },
       { text: 'Quick start', link: '/guide/quick-start' },
       { text: 'Project structure', link: '/guide/project-structure' },
+      { text: 'File types', link: '/guide/file-types' },
       { text: 'Design principles', link: '/guide/design' },
       { text: 'Capability map', link: '/guide/capabilities' },
       { text: 'Testing', link: '/guide/testing' },
@@ -80,7 +81,7 @@ const apiSidebar = [
 export default defineConfig({
   title: 'Tarsier.js',
   description:
-    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, with code-first .trs single-file components, CMS-like Markdown content, REST and GraphQL data and API routes, forms, i18n, head management, auth, realtime, optional ecosystem modules, and server-side rendering.',
+    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, with its own file types (.trs components, .trx modules, .trm Markdown content, .trc config), REST and GraphQL data and API routes, forms, i18n, head management, auth, realtime, optional ecosystem modules, and server-side rendering.',
   lang: 'en-US',
   cleanUrls: true,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
