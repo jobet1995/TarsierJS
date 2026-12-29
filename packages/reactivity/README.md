@@ -2,43 +2,62 @@
 
 > Fine-grained reactive primitives, dependency tracking, ownership, and cleanup for Tarsier.js.
 
-**Status:** scaffolding only (Phase 1 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error. The test files contain `it.todo` entries describing the intended
-behaviour.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-This package is the authoritative owner of:
+| Export         | Kind     | Description                                                                    |
+| -------------- | -------- | ------------------------------------------------------------------------------ |
+| `createSignal` | function | Creates a readable/writable signal with `Object.is` equality by default        |
+| `createEffect` | function | Runs a side effect immediately and re-runs it when tracked dependencies change |
+| `createMemo`   | function | Derived value that recomputes eagerly and notifies dependents only on change   |
+| `createRoot`   | function | Creates an ownership scope for effects and cleanup                             |
+| `getOwner`     | function | Returns the active owner scope, or `null`                                      |
+| `runWithOwner` | function | Runs a callback under a specific owner                                         |
+| `batch`        | function | Groups writes so dependent effects run once with the final values              |
+| `untrack`      | function | Reads values without recording dependencies                                    |
+| `onCleanup`    | function | Registers cleanup for the current owner (LIFO order on disposal)               |
 
-- Signals and dependency tracking (`signal/`)
-- Reactive effects (`effect/`)
-- Memoized derived values (`memo/`)
-- Reactive ownership, disposal, and cleanup (`owner/`, `utilities/on-cleanup.ts`)
-- Update batching and scheduling (`scheduler/`)
+Types: `Accessor`, `Setter`, `Signal`, `SignalOptions`, `EffectCallback`, `EffectCleanup`,
+`EffectOptions`, `RootCallback`, `MemoOptions`, `Owner`.
 
-`@tarsier/core` re-exports the ownership and cleanup APIs from this package. It must never provide
-a second implementation.
+## Usage
 
-## Planned public API
+```ts
+import {
+  batch,
+  createEffect,
+  createMemo,
+  createRoot,
+  createSignal,
+  onCleanup,
+} from '@tarsier/reactivity';
 
-| Export                                                                                                                                      | Kind     | Current state               |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------- |
-| `createSignal`                                                                                                                              | function | placeholder (throws)        |
-| `createEffect`                                                                                                                              | function | placeholder (throws)        |
-| `createMemo`                                                                                                                                | function | placeholder (throws)        |
-| `createRoot`                                                                                                                                | function | placeholder (throws)        |
-| `getOwner`                                                                                                                                  | function | placeholder (throws)        |
-| `runWithOwner`                                                                                                                              | function | placeholder (throws)        |
-| `batch`                                                                                                                                     | function | placeholder (throws)        |
-| `untrack`                                                                                                                                   | function | placeholder (throws)        |
-| `onCleanup`                                                                                                                                 | function | placeholder (throws)        |
-| `Accessor`, `Setter`, `Signal`, `SignalOptions`, `EffectCallback`, `EffectCleanup`, `EffectOptions`, `RootCallback`, `MemoOptions`, `Owner` | types    | available for type-checking |
+const [count, setCount] = createSignal(0);
+const doubled = createMemo(() => count() * 2);
 
-Signatures are provisional and will be refined while the reactive engine is implemented.
+createRoot((dispose) => {
+  createEffect(() => {
+    console.log(count(), doubled());
+  });
+  onCleanup(() => console.log('disposed'));
+  batch(() => {
+    setCount(1);
+    setCount(2);
+  });
+  dispose();
+});
+```
+
+- Signals support updater functions (`setCount((value) => value + 1)`), optional custom equality via
+  `SignalOptions.equals`, and return the current value from the setter call.
+- Effects run synchronously when created (outside a batch) and after a `batch` completes; cleanup
+  callbacks from the previous run execute before the next run.
+- Ownership and cleanup live here — `@tarsier/core` re-exports them and never duplicates them.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
@@ -48,6 +67,6 @@ npm test
 
 ## Dependencies
 
-This package has no runtime dependencies. `@tarsier/core`, `@tarsier/runtime-dom`, `@tarsier/router`,
-`@tarsier/devtools`, `@tarsier/testing`, and `@tarsier/server-renderer` depend on it (directly or
-transitively).
+No runtime dependencies. `@tarsier/core`, `@tarsier/runtime-dom`, `@tarsier/router`,
+`@tarsier/forms`, `@tarsier/i18n`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/devtools`,
+`@tarsier/testing`, and `@tarsier/server-renderer` depend on it directly or transitively.

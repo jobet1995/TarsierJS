@@ -5,8 +5,8 @@ title: Capability map
 # Capability map
 
 The complete Tarsier.js feature inventory, organised by layer. Every package is part of the official
-framework; most are optional, so an application only ships what it uses. Everything below is
-currently a **placeholder** (`0.0.0`) whose runtime exports throw "not implemented" errors.
+framework; most are optional, so an application only ships what it uses. All packages are
+implemented and covered by tests; they remain version `0.0.0` and are not yet published to npm.
 
 ## Coverage at a glance
 
@@ -21,30 +21,30 @@ currently a **placeholder** (`0.0.0`) whose runtime exports throw "not implement
 
 ## Foundation (Phase 1)
 
-| Package                | Capability                                                                           | Key planned exports                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `@tarsier/reactivity`  | Signals, effects, memos, ownership, cleanup, batching, dependency tracking           | `createSignal`, `createEffect`, `createMemo`, `createRoot`, `batch`, `untrack`, `onCleanup`                     |
-| `@tarsier/core`        | Public APIs, JSX runtime, components, context, lifecycle, renderer adapter boundary  | `createApp`, `createContext`, `useContext`, `onMount`, `jsx`, `jsxs`, `jsxDEV`, `Fragment`                      |
-| `@tarsier/runtime-dom` | Direct DOM renderer, elements, attributes, events, directives, fine-grained bindings | `createRenderer`, `mount`, `unmount`, `insert`, `createElement`, `setAttribute`, `setStyle`, `addEventListener` |
+| Package                | Capability                                                                           | Key exports                                                                                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@tarsier/reactivity`  | Signals, effects, memos, ownership, cleanup, batching, dependency tracking           | `createSignal`, `createEffect`, `createMemo`, `createRoot`, `runWithOwner`, `batch`, `untrack`, `onCleanup`                                                                              |
+| `@tarsier/core`        | Public APIs, JSX runtime, components, context, lifecycle, renderer adapter boundary  | `createApp`, `createContext`, `useContext`, `onMount`, `onCleanup`, `jsx`, `jsxs`, `jsxDEV`, `Fragment`                                                                                  |
+| `@tarsier/runtime-dom` | Direct DOM renderer, elements, attributes, events, directives, fine-grained bindings | `createRenderer`, `mount`, `unmount`, `insert`, `createElement`, `setAttribute`, `setStyle`, `addEventListener`, `createDynamicChild`, `createDynamicAttribute`, `applyShow`, `applyRef` |
 
 ## Compilation (Phase 2)
 
-| Package             | Capability                                                                                                             | Key planned exports                                                                                                         |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `@tarsier/compiler` | TypeScript compiler API parsing, JSX/TS transforms, static/dynamic analysis, codegen, `.trs` SFC pipeline, Vite plugin | `parseSourceFile`, `parseSfc`, `compileSfc`, `transformJsx`, `transformTypeScript`, `generateCode`, `tarsierCompilerPlugin` |
+| Package             | Capability                                                                                                             | Key exports                                                                                                                                     |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@tarsier/compiler` | TypeScript compiler API parsing, JSX/TS transforms, static/dynamic analysis, codegen, `.trs` SFC pipeline, Vite plugin | `parseSourceFile`, `parseSfc`, `compileSfc`, `transformJsx`, `transformTypeScript`, `analyzeStaticJsx`, `generateCode`, `tarsierCompilerPlugin` |
 
 ## Developer experience (Phase 3)
 
-| Package             | Capability                                                                 | Key planned exports                                                                                      |
-| ------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `@tarsier/router`   | Client-side routing, matching, history, guards, `Link`, `RouterView`       | `createRouter`, `defineRoutes`, `matchRoute`, `navigate`, `runGuards`, `Link`, `RouterView`              |
-| `@tarsier/testing`  | Test render helper, cleanup, queries, events, Vitest matchers              | `render`, `cleanup`, `screen`, `fireEvent`, `click`, `TarsierMatchers`                                   |
-| `@tarsier/devtools` | Inspector, component tree, signal inspector, timeline, performance, bridge | `createInspector`, `getComponentTree`, `createSignalInspector`, `createTimeline`, `createDevtoolsBridge` |
-| `@tarsier/cli`      | Project scaffolding and dev/build/check commands                           | `runCli`, `createCommand`, `devCommand`, `buildCommand`, `generateCommand`                               |
+| Package             | Capability                                                                 | Key exports                                                                                                  |
+| ------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `@tarsier/router`   | Client-side routing, matching, history, guards, `Link`, `RouterView`       | `createRouter`, `defineRoutes`, `matchRoute`, `navigate`, `runGuards`, `Link`, `RouterView`                  |
+| `@tarsier/testing`  | Test render helper, cleanup, queries, events, Vitest matcher types         | `render`, `cleanup`, `screen`, `fireEvent`, `click`, `TarsierMatchers`                                       |
+| `@tarsier/devtools` | Inspector, component tree, signal inspector, timeline, performance, bridge | `createInspector`, `getComponentTree`, `createSignalInspector`, `createTimeline`, `createDevtoolsBridge`     |
+| `@tarsier/cli`      | Project scaffolding and dev/build/preview/check/generate commands          | `runCli`, `createCommand`, `devCommand`, `buildCommand`, `previewCommand`, `checkCommand`, `generateCommand` |
 
 ## Server, content & data (Phase 4)
 
-| Package                    | Capability                                                                                         | Key planned exports                                                                                           |
+| Package                    | Capability                                                                                         | Key exports                                                                                                   |
 | -------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `@tarsier/server-renderer` | Platform-neutral string/stream SSR, HTML escaping, state serialisation, hydration                  | `renderToString`, `renderToStream`, `escapeHtml`, `serializeState`, `hydrate`                                 |
 | `@tarsier/content`         | CMS-like Markdown collections (`.trm`), frontmatter, typed queries, Markdown compile, search index | `defineCollection`, `parseFrontmatter`, `compileMarkdown`, `loadContent`, `getCollection`, `buildSearchIndex` |
@@ -52,7 +52,7 @@ currently a **placeholder** (`0.0.0`) whose runtime exports throw "not implement
 
 ## Application features (Phase 5)
 
-| Package             | Capability                                                                 | Key planned exports                                                             |
+| Package             | Capability                                                                 | Key exports                                                                     |
 | ------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `@tarsier/forms`    | Typed form state, field tracking, sync/async validation, submission        | `createForm`, `required`, `minLength`, `maxLength`, `pattern`, `email`          |
 | `@tarsier/i18n`     | Reactive locales, message catalogs, fallback lookup, interpolation         | `createI18n`, `formatMessage`                                                   |
@@ -65,15 +65,15 @@ currently a **placeholder** (`0.0.0`) whose runtime exports throw "not implement
 
 ## Ecosystem & platform modules (Phase 6)
 
-| Package                               | Capability                                                                                                                                                                                                                                                                                               | Key planned exports                                                                      |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `@tarsier/ui`                         | Headless, unstyled accessible primitives (`Dialog`, `Menu`, `Tabs`, `Tooltip`, `Switch`)                                                                                                                                                                                                                 | `Dialog`, `Menu`, `Tabs`, `Tooltip`, `Switch`                                            |
-| `@tarsier/motion`                     | CSS-driven `Presence` / transitions with reduced-motion support                                                                                                                                                                                                                                          | `Presence`                                                                               |
-| `@tarsier/image`                      | Responsive `Image` component and build-time AVIF/WebP optimization                                                                                                                                                                                                                                       | `Image`, `optimizeImage`                                                                 |
-| `@tarsier/pwa`                        | Web app manifest, service worker generation, browser registration                                                                                                                                                                                                                                        | `defineManifest`, `generateServiceWorker`, `registerServiceWorker`                       |
-| `@tarsier/adapters`                   | Host adapters for Node HTTP and Fetch API runtimes                                                                                                                                                                                                                                                       | `@tarsier/adapters/node` → `toNodeHandler`; `@tarsier/adapters/fetch` → `toFetchHandler` |
-| `@tarsier/language-server`            | Editor tooling foundation for `.trs` and Tarsier.js projects (LSP transport later)                                                                                                                                                                                                                       | `createLanguageServer`                                                                   |
-| `editors/vscode` (not an npm package) | Declarative VS Code extension: languages + Tarsier file icons for `.trs`, `.trx`, `.trm`, `.trc`; "Tarsier Icons" theme; own grammars (`source.tarsier`, `source.trx`, `source.trm`, `source.trc`) embedding TS/TSX, CSS, Markdown, YAML; `tarsier.injection` for TS/TSX imports; language configuration | `contributes.languages[].icon`, `contributes.iconThemes`, `contributes.grammars`         |
+| Package                               | Capability                                                                                                                                                                                                                                                                                                                                                                                      | Key exports                                                                              |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `@tarsier/ui`                         | Headless, unstyled accessible primitives (`Dialog`, `Menu`, `Tabs`, `Tooltip`, `Switch`)                                                                                                                                                                                                                                                                                                        | `Dialog`, `Menu`, `Tabs`, `Tooltip`, `Switch`                                            |
+| `@tarsier/motion`                     | CSS-driven `Presence` / transitions with reduced-motion support                                                                                                                                                                                                                                                                                                                                 | `Presence`                                                                               |
+| `@tarsier/image`                      | Responsive `Image` component and build-time AVIF/WebP optimization                                                                                                                                                                                                                                                                                                                              | `Image`, `optimizeImage`                                                                 |
+| `@tarsier/pwa`                        | Web app manifest, service worker generation, browser registration                                                                                                                                                                                                                                                                                                                               | `defineManifest`, `generateServiceWorker`, `registerServiceWorker`                       |
+| `@tarsier/adapters`                   | Host adapters for Node HTTP and Fetch API runtimes                                                                                                                                                                                                                                                                                                                                              | `@tarsier/adapters/node` → `toNodeHandler`; `@tarsier/adapters/fetch` → `toFetchHandler` |
+| `@tarsier/language-server`            | Diagnostics, completions, symbols, and definitions for Tarsier projects (LSP transport later)                                                                                                                                                                                                                                                                                                   | `createLanguageServer`                                                                   |
+| `editors/vscode` (not an npm package) | Declarative VS Code extension: languages + per-extension Tarsier logos for `.trs`, `.trx`, `.trm`, `.trc`; "Tarsier Icons" theme; own grammars (`source.tarsier`, `source.trx`, `source.trm`, `source.trc`) embedding TSX, TS, CSS, Markdown, YAML; `tarsier.injection` + `tarsier.export-injection` for import/re-export specifiers across TS/TSX and Tarsier grammars; language configuration | `contributes.languages[].icon`, `contributes.iconThemes`, `contributes.grammars`         |
 
 ## Deliberately not bundled
 
@@ -82,10 +82,12 @@ and unopinionated:
 
 - **Database drivers / ORM** — implement storage interfaces (for example `SessionStore` in
   `@tarsier/auth`) or call your database from `@tarsier/server` handlers.
-- **GraphQL implementation** — `GraphQLHandlerOptions.schema` is typed `unknown` until you provide
-  the schema from your preferred GraphQL library.
+- **GraphQL implementation** — `GraphQLHandlerOptions.schema` accepts a callable executor or an
+  object with `execute` from your preferred GraphQL library; no GraphQL runtime is bundled.
 - **Email / payments / analytics / search engines** — call from server handlers via services.
 - **Visual design system** — `@tarsier/ui` supplies behavior and accessibility only; styling lives
   in your CSS or `.trs` `@style` sections.
 - **Route generation from the file system** — routes and content collections are declared explicitly
   in code.
+- **Published packages** — every `@tarsier/*` package is still `0.0.0` and unpublished; see
+  [Installation](/guide/installation).

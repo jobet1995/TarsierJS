@@ -1,4 +1,6 @@
 // Public types for the GraphQL client.
+import type { RequestCache } from '../cache/request-cache.js';
+import type { FetchLike } from '../shared/fetch-types.js';
 
 /** Variables passed to a GraphQL operation. */
 export type GraphQLVariables = Readonly<Record<string, unknown>>;
@@ -10,13 +12,22 @@ export interface GraphQLError {
   readonly extensions?: Readonly<Record<string, unknown>>;
 }
 
-/** Options for `createGraphQLClient`. */
-export interface GraphQLClientOptions {
-  /** GraphQL endpoint URL. */
-  readonly endpoint: string;
+/** Shared options for `createGraphQLClient`. */
+interface GraphQLClientBaseOptions {
   /** Default headers merged into every request. */
   readonly headers?: Readonly<Record<string, string>>;
+  /** Fetch implementation; defaults to `globalThis.fetch` when available. */
+  readonly fetch?: FetchLike;
+  /** Optional shared request cache used for queries. */
+  readonly cache?: RequestCache;
 }
+
+/** Options for `createGraphQLClient`; provide an endpoint (or its `url` alias). */
+export type GraphQLClientOptions = GraphQLClientBaseOptions &
+  (
+    | { readonly endpoint: string; readonly url?: string }
+    | { readonly endpoint?: string; readonly url: string }
+  );
 
 /** Per-operation options for a GraphQL request. */
 export interface GraphQLRequestOptions<TVariables extends GraphQLVariables = GraphQLVariables> {

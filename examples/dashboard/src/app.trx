@@ -1,16 +1,39 @@
-// Dashboard example shell.
-// TODO(Phase 1+): combine reactive widgets, routing, and fine-grained DOM
-// updates once the foundation and router exist.
+// Dashboard example: reactive metrics with fine-grained updates.
 import type { JSX } from '@tarsier/core/jsx-runtime';
+import { batch, createMemo, createSignal } from '@tarsier/reactivity';
+import StatCard from './components/StatCard.trs';
 
 export function App(): JSX.Element {
+  const [views, setViews] = createSignal(1280);
+  const [signups, setSignups] = createSignal(42);
+  const [revenue, setRevenue] = createSignal(3180);
+
+  const conversionRate = createMemo(() => {
+    const totalViews = views();
+    return totalViews === 0 ? '0%' : `${((signups() / totalViews) * 100).toFixed(1)}%`;
+  });
+
+  const refresh = (): void => {
+    batch(() => {
+      setViews((value) => value + 120);
+      setSignups((value) => value + 4);
+      setRevenue((value) => value + 350);
+    });
+  };
+
   return (
     <main>
       <h1>Dashboard</h1>
       <p>See changes. React instantly.</p>
-      <p>
-        TODO: this example will combine reactive widgets, routing, and fine-grained DOM updates.
-      </p>
+      <section class="cards">
+        <StatCard label="Views" value={() => views().toLocaleString()} tone="amber" />
+        <StatCard label="Signups" value={signups} tone="sky" />
+        <StatCard label="Revenue" value={() => `$${revenue().toLocaleString()}`} tone="mint" />
+        <StatCard label="Conversion" value={conversionRate} tone="violet" />
+      </section>
+      <button type="button" onClick={refresh}>
+        Refresh metrics
+      </button>
     </main>
   );
 }

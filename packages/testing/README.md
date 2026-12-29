@@ -1,27 +1,46 @@
 # @tarsier/testing
 
-> Testing utilities and matchers for Tarsier.js components and applications.
+> Component and application testing helpers for Happy DOM (and other DOM) environments.
 
-**Status:** scaffolding only (Phase 3 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `render.ts` — mount a component into a happy-dom test container
-- `cleanup.ts` — unmount everything mounted through `render`
-- `screen.ts` — queries bound to the current container (`screen` is a placeholder object)
-- `events.ts` — `fireEvent` / `click` helpers
-- `matchers.ts` — `TarsierMatchers` type for future Vitest `expect.extend` matchers
+| Export                   | Description                                                                 |
+| ------------------------ | --------------------------------------------------------------------------- |
+| `render`                 | Mounts a component into a container; returns `{ container, unmount }`       |
+| `cleanup`                | Unmounts all tracked `render()` results and removes auto-created containers |
+| `screen`                 | Queries over the most recent active container                               |
+| `fireEvent`              | Dispatches an event; returns `true` when not canceled                       |
+| `click`                  | Dispatches a bubbling, cancelable click event                               |
+| `TarsierMatchers` (type) | Type declarations for `toHaveText` / `toBeVisible` matcher names            |
 
-## Testing stack
+`screen` exposes `getByText`, `queryByText`, `getByRole`, and `queryByRole`. Text matching
+normalizes whitespace and supports exact strings or regular expressions; role queries match the
+`role` attribute.
 
-The repository uses **Vitest** with **Happy DOM** (configured in the root `vitest.config.ts`).
-`screen` and the custom matchers are not wired to Vitest yet; `matchers.ts` only declares the
-planned matcher names.
+## Usage
+
+```tsx
+import { afterEach, expect, test } from 'vitest';
+import { cleanup, click, render, screen } from '@tarsier/testing';
+import { Counter } from './Counter.trs';
+
+afterEach(cleanup);
+
+test('increments the counter', () => {
+  render(Counter);
+  click(screen.getByRole('button'));
+  expect(screen.getByRole('button').textContent).toContain('1');
+});
+```
+
+`@tarsier/testing` carries no runtime dependency on Vitest; `TarsierMatchers` describes optional
+`expect.extend` matcher types for test suites that register them.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

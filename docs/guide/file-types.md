@@ -7,12 +7,28 @@ title: File types
 Tarsier.js projects use their own file extensions for framework files, while standard TypeScript and
 Markdown files remain fully supported wherever they make sense.
 
-| Extension | Name              | Syntax                                               | Purpose                                                           |
-| --------- | ----------------- | ---------------------------------------------------- | ----------------------------------------------------------------- |
-| `.trs`    | Tarsier component | TypeScript + JSX, optional trailing `@style` section | Single-file components with optional scoped CSS                   |
-| `.trx`    | Tarsier module    | TypeScript + JSX                                     | App entry (`main.trx`), app shell (`app.trx`), shared JSX modules |
-| `.trm`    | Tarsier Markdown  | Markdown + optional YAML frontmatter                 | CMS content collections (posts, pages, authors)                   |
-| `.trc`    | Tarsier config    | TypeScript module with a default export              | Project configuration (`tarsier.config.trc`)                      |
+| Logo                                                                | Extension | Name              | Syntax                                               | Purpose                                                           |
+| ------------------------------------------------------------------- | --------- | ----------------- | ---------------------------------------------------- | ----------------------------------------------------------------- |
+| <img src="/logos/trs.svg" width="44" height="44" alt=".trs logo" /> | `.trs`    | Tarsier component | TypeScript + JSX, optional trailing `@style` section | Single-file components with optional scoped CSS                   |
+| <img src="/logos/trx.svg" width="44" height="44" alt=".trx logo" /> | `.trx`    | Tarsier module    | TypeScript + JSX                                     | App entry (`main.trx`), app shell (`app.trx`), shared JSX modules |
+| <img src="/logos/trm.svg" width="44" height="44" alt=".trm logo" /> | `.trm`    | Tarsier Markdown  | Markdown + optional YAML frontmatter                 | CMS content collections (posts, pages, authors)                   |
+| <img src="/logos/trc.svg" width="44" height="44" alt=".trc logo" /> | `.trc`    | Tarsier config    | TypeScript module with a default export              | Project configuration (`tarsier.config.trc`)                      |
+
+Each file type has its own Tarsier family logo sharing the tarsier mascot and midnight-navy badge,
+with a distinct accent colour, glyph, and ribbon: `.trs` amber `<>` (component), `.trx` sky-blue
+`{}` (module), `.trm` mint `#` (Markdown content), and `.trc` violet sliders (config). The VS Code
+extension uses these as both language icons and file icon theme icons.
+
+## Different by design
+
+- **Next.js / React** use standard `.tsx` / `.jsx` files for components; Tarsier components use
+  `.trs`.
+- **Vue** components use `.vue` single-file components with `<template>`, `<script>`, and `<style>`
+  blocks; Tarsier's `.trs` is a code-first TypeScript + JSX module with one optional `@style`
+  section.
+- **Tarsier.js** extends its own naming across the framework: `.trs` components, `.trx` app
+  modules, `.trm` Markdown content, and `.trc` config. Standard `.ts` / `.tsx` files remain
+  supported for utilities, tests, and Vite config.
 
 ## Project layout
 
@@ -71,8 +87,9 @@ Markdown body...
 
 ## `.trc` — Tarsier config
 
-`tarsier.config.trc` is a TypeScript module whose default export is the project configuration. It
-is intended to be loaded by `@tarsier/cli` (config loader planned).
+`tarsier.config.trc` is a TypeScript module whose default export is the project configuration.
+`tarsier create` scaffolds it for new projects; loading it directly in CLI commands is still
+planned (commands currently configure Vite through the Tarsier Vite plugin).
 
 ```ts
 // tarsier.config.trc
@@ -101,17 +118,15 @@ export default {
 
 ## Tooling status
 
-| Area                                | Status                                                                                                                                                                                                                               |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| VS Code icons + grammars            | Available in `editors/vscode`: all four extensions get the Tarsier file icon, their own language ids, and grammars (`source.tarsier`, `source.trx`, `source.trm`, `source.trc`), plus `tarsier.injection` for `.ts` / `.tsx` imports |
-| Compiler (`@tarsier/compiler`)      | Planned: `.trs`, `.trx`, and `.trc` parsing/compilation and the Vite transform (currently placeholders)                                                                                                                              |
-| Content loader (`@tarsier/content`) | Planned: discover `.trm` (and `.md`) entries in collections (currently placeholder)                                                                                                                                                  |
-| CLI (`@tarsier/cli`)                | Planned: load `tarsier.config.trc` (currently placeholder)                                                                                                                                                                           |
-| Plain `tsc`                         | Checks `.ts` / `.tsx` only; `.trs`, `.trx`, `.trm`, and `.trc` await Tarsier tooling                                                                                                                                                 |
+| Area                                | Status                                                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| VS Code icons + grammars            | Available in `editors/vscode`: all four extensions get their own Tarsier family logo, their own language ids, and grammars (`source.tarsier`, `source.trx`, `source.trm`, `source.trc`), plus `tarsier.injection` / `tarsier.export-injection` for Tarsier import and re-export specifiers across `.ts`, `.tsx`, `.trs`, `.trx`, and `.trc` |
+| Compiler (`@tarsier/compiler`)      | Implemented: `parseSfc`/`compileSfc` with scoped CSS, automatic JSX/TS transforms, reactive thunk transform, static analysis, and the Vite plugin for `.trs`, `.trx`, `.tsx`, and `.trc` (with virtual CSS modules)                                                                                                                         |
+| Content loader (`@tarsier/content`) | Implemented: `loadContent` discovers `.trm` (and `.md`) entries in collections, parses frontmatter, compiles Markdown, validates schemas, queries entries, and builds a search index                                                                                                                                                        |
+| CLI (`@tarsier/cli`)                | Implemented: `tarsier create` scaffolds projects with `.trx`/`.trs`/`.trc` files; `dev`, `build`, `preview`, `check`, and `generate` commands work. Loading `tarsier.config.trc` directly is still planned                                                                                                                                  |
+| Plain `tsc`                         | Checks `.ts` / `.tsx` only; `.trs`, `.trx`, and `.trc` are compiled by `@tarsier/compiler`/the Vite plugin, and `.trm` is handled by the content loader                                                                                                                                                                                     |
 
 ## TODO
 
-- [ ] Implement `.trs`, `.trx`, and `.trc` handling in `@tarsier/compiler` and the Vite plugin.
-- [ ] Implement `.trm` discovery in `@tarsier/content`.
-- [ ] Implement `tarsier.config.trc` loading in `@tarsier/cli`.
+- [ ] Add `tarsier.config.trc` loading to `@tarsier/cli` commands.
 - [ ] Add grammar fixtures and automated TextMate grammar tests.

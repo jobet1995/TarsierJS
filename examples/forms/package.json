@@ -2,16 +2,19 @@
   "name": "@tarsier-examples/forms",
   "version": "0.0.0",
   "private": true,
-  "description": "Forms example application for Tarsier.js (placeholder).",
+  "description": "Forms example application for Tarsier.js.",
   "type": "module",
   "scripts": {
     "build": "vite build",
     "dev": "vite",
     "preview": "vite preview",
+    "start": "vite",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@tarsier/core": "*",
+    "@tarsier/forms": "*",
+    "@tarsier/reactivity": "*",
     "@tarsier/runtime-dom": "*"
   },
   "devDependencies": {

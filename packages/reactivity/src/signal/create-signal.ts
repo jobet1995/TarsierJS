@@ -1,15 +1,13 @@
-// Placeholder for signal creation and dependency tracking.
-// TODO(Phase 1): implement fine-grained signals with automatic dependency
-// tracking and equal-value short-circuiting.
+// Reactive signals with automatic dependency tracking and equality checks.
+import { createSignalInternal } from '../internal/engine.js';
 import type { Signal, SignalOptions } from './signal-types.js';
 
 /**
  * Creates a reactive signal.
  *
- * @throws Error until the Phase 1 reactive engine is implemented.
+ * Reading the getter inside an effect or memo subscribes that observer; the
+ * setter notifies subscribers only when the value changes.
  */
 export function createSignal<T>(initialValue: T, options?: SignalOptions<T>): Signal<T> {
-  void initialValue;
-  void options;
-  throw new Error('@tarsier/reactivity: createSignal() is not implemented yet.');
+  return createSignalInternal(initialValue, options);
 }

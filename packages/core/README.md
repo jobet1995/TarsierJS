@@ -1,65 +1,60 @@
 # @tarsier/core
 
-> Public framework APIs, components, automatic JSX runtime, context, and application interfaces for
+> Public APIs, component types, automatic JSX runtime, context, lifecycle, and the app boundary for
 > Tarsier.js.
 
-**Status:** scaffolding only (Phase 1 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- Application factory and the platform-neutral `RendererAdapter` boundary (`app/`)
-- Component and element types (`component/`, `types/`)
-- Automatic JSX runtime entry points (`jsx-runtime/`, `jsx-dev-runtime/`)
-- Context creation and lookup placeholders (`context/`)
-- Lifecycle hooks (`lifecycle/`)
-- Public ownership re-exports (`ownership/`)
+- App boundary: `createApp`, `App`, `AppOptions`, `RenderHandle`, `RendererAdapter`.
+- Components/types: `AnyComponent`, `Component`, `ComponentChild`, `ComponentChildren`,
+  `ComponentProps`, `ComponentReturn`, `CSSProperties`, `EmptyProps`, `Props`, `StyleValue`,
+  `TarsierElement`.
+- Context: `createContext`, `useContext`, `Context`, `ContextProviderProps`. Context uses
+  `Context.Provider` as a component and `useContext(context)` to read the current value.
+- Lifecycle: `onMount`, `onCleanup`.
+- Ownership re-exports from `@tarsier/reactivity`: `createRoot`, `getOwner`, `runWithOwner`,
+  `Owner`.
 
-### Ownership rule
+Subpaths:
 
-`@tarsier/reactivity` owns the authoritative ownership and cleanup implementation. This package's
-`src/ownership/index.ts` only re-exports `createRoot`, `getOwner`, `runWithOwner`, `onCleanup`, and
-`Owner` from `@tarsier/reactivity`. Do not add a second ownership or cleanup implementation here.
+- `@tarsier/core/jsx-runtime` — automatic runtime (`jsx`, `jsxs`, `Fragment`, `JSX` namespace).
+- `@tarsier/core/jsx-dev-runtime` — development runtime (`jsxDEV`, `Fragment`, `JSX`).
+- `@tarsier/core/internal` — renderer/compiler internals (descriptor helpers and component scope),
+  not part of the stable public API.
 
-### Platform boundary
+## Usage
 
-Core never imports `@tarsier/runtime-dom` or any browser-only runtime API. `createApp` receives a
-`RendererAdapter` and an opaque container through `AppOptions`; `@tarsier/runtime-dom` supplies the
-browser adapter, and the application entry point composes the two.
+```tsx
+import { createApp, createContext, onMount, useContext } from '@tarsier/core';
+import { createSignal } from '@tarsier/reactivity';
+import { createRenderer } from '@tarsier/runtime-dom';
 
-## JSX configuration
+const ThemeContext = createContext('light');
 
-Tarsier.js uses the automatic JSX runtime. Configure TypeScript (and compatible tooling) with:
-
-```json
-{
-  "compilerOptions": {
-    "jsx": "react-jsx",
-    "jsxImportSource": "@tarsier/core"
-  }
+function App() {
+  const [theme, setTheme] = createSignal('light');
+  onMount(() => console.log('mounted'));
+  return (
+    <ThemeContext.Provider value={theme}>
+      <button onClick={() => setTheme(theme() === 'light' ? 'dark' : 'light')}>
+        {useContext(ThemeContext)}
+      </button>
+    </ThemeContext.Provider>
+  );
 }
+
+createApp(App, { renderer: createRenderer(), container: document.getElementById('root')! }).mount();
 ```
 
-The package exposes two runtime subpaths:
-
-- `@tarsier/core/jsx-runtime` — exports `jsx`, `jsxs`, `Fragment`, and the scoped `JSX` namespace
-- `@tarsier/core/jsx-dev-runtime` — exports `jsxDEV`, `Fragment`, and the scoped `JSX` namespace
-
-The `JSX` namespace is exported from the runtime module rather than declared globally, so Tarsier.js
-JSX types can coexist with other JSX libraries. Intrinsic HTML and SVG elements are derived from
-TypeScript's `HTMLElementTagNameMap` and `SVGElementTagNameMap`, with dedicated attribute interfaces
-for common tags.
-
-`src/types/jsx.d.ts` mirrors the scoped namespace globally for tools that expect a global `JSX`
-namespace. It is a source-only bridge: `tsc` does not emit declaration inputs, so the published
-types come from `src/jsx-runtime/index.ts`.
-
-> Note: the JSX factories currently throw "not implemented" errors. Ordinary JSX expressions are
-> **not** reactive yet, and nothing in this package renders to the DOM.
+Core stays platform-neutral: `createApp` accepts any `RendererAdapter` through `AppOptions`, and
+never imports `@tarsier/runtime-dom`. The JSX runtime returns descriptors consumed by renderers and
+`@tarsier/server-renderer`.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
@@ -70,6 +65,3 @@ npm test
 ## Dependencies
 
 - `@tarsier/reactivity`
-
-Core must not depend on `@tarsier/runtime-dom`, `@tarsier/compiler`, or any other higher-level
-Tarsier.js package.

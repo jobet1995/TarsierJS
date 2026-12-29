@@ -1,80 +1,59 @@
 # @tarsier/compiler
 
-> JSX and `.trs` single-file component compilation, AST transforms, static analysis, and code
-> generation for Tarsier.js, built on the TypeScript compiler API.
+> TypeScript compiler API transforms, `.trs` single-file components, reactive JSX bindings, and the
+> Tarsier Vite plugin.
 
-**Status:** scaffolding only (Phase 2 priority). Every function is a typed placeholder that throws a
-"not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `parser/` — parse TSX/TS source files
-- `sfc/` — parse and compile `.trs` single-file components
-- `ast/` — AST wrapper types and (later) Tarsier-specific node helpers
-- `transform/` — TypeScript erasure and JSX lowering
-- `optimize/` — static/dynamic JSX classification for future fine-grained output
-- `codegen/` — printing transformed modules
-- `plugins/` — the Vite plugin exposed as `@tarsier/compiler/vite`
-- `diagnostics/` — compiler diagnostic types and formatting
+| Export                | Description                                                                |
+| --------------------- | -------------------------------------------------------------------------- |
+| `parseSourceFile`     | Parses TypeScript/TSX source with the TypeScript compiler API              |
+| `parseSfc`            | Splits a `.trs` file into TypeScript module code and optional `@style` CSS |
+| `compileSfc`          | Compiles a `.trs` component (TS erasure, JSX lowering, scoped CSS, thunks) |
+| `transformJsx`        | Lowers JSX to automatic runtime calls (`jsx`/`jsxs`/`Fragment`)            |
+| `transformTypeScript` | Erases TypeScript syntax via `transpileModule`                             |
+| `analyzeStaticJsx`    | Conservatively classifies static/dynamic JSX regions                       |
+| `isDynamicExpression` | Reports whether an expression must stay as a reactive binding              |
+| `generateCode`        | Emits code with inline source maps and diagnostics helpers                 |
+| `formatDiagnostic`    | Formats compiler diagnostics for CLI/editor output                         |
 
-## Approach
+Vite subpath (`@tarsier/compiler/vite`):
 
-The compiler is intentionally planned around the **TypeScript compiler API** (`typescript`):
+- `tarsierCompilerPlugin(options?)` (also the default export) handles `.trs`, `.trx`, `.tsx`, and
+  `.trc`, serves `.trs` styles through a `?tarsier-style.css` virtual module, injects
+  `data-tarsier-scope` attributes, rewrites scoped selectors, and applies the reactive thunk
+  transform to `.trs`/`.trx`/`.tsx`.
 
-- Parsing and TSX syntax use TypeScript's parser instead of a custom parser.
-- JSX and TypeScript transforms use TypeScript's AST and factory/printer APIs.
-- Custom JSX optimisation (static hoisting, fine-grained bindings) is introduced incrementally once
-  the foundation packages exist.
+Compilation is powered by the TypeScript compiler API (`typescript` is a runtime dependency). The
+compiler never changes TS/TSX syntax: `.trs`/`.trx`/`.trc` remain TypeScript + JSX modules, and
+plain `.ts`/`.tsx` files keep their normal syntax.
 
-`@tarsier/compiler` does **not** implement the runtime. Ordinary JSX expressions are not reactive
-until the compiler and runtime designs are implemented together.
+## Usage
 
-## Single-file components (`.trs`)
+```ts
+import { compileSfc, parseSfc } from '@tarsier/compiler';
 
-`.trs` (short for Tarsier) is Tarsier.js's own single-file component extension. It is code-first and
-deliberately simpler than Vue SFCs: no `<template>`/`<script>` wrappers and no compiler macros. A `.trs` file
-is a TypeScript + JSX module whose default export is the component, optionally followed by one
-trailing `@style` section holding CSS. Styles are scoped to the component by default; `@style global`
-opts out.
-
-```text
-import { createSignal } from '@tarsier/reactivity';
-
-export default function Counter() {
-  const [count, setCount] = createSignal(0);
-  return <button onClick={() => setCount((value) => value + 1)}>{count()}</button>;
-}
-
-@style
-.counter { font-weight: 600; }
+const { code, style } = parseSfc(source, 'Counter.trs');
+const output = compileSfc(source, { fileName: 'Counter.trs', dev: true });
 ```
 
-| Export                         | Kind     | Current state        |
-| ------------------------------ | -------- | -------------------- |
-| `parseSfc(source, fileName?)`  | function | Placeholder (throws) |
-| `compileSfc(source, options?)` | function | Placeholder (throws) |
+```ts
+// vite.config.ts
+import { tarsierCompilerPlugin } from '@tarsier/compiler/vite';
+import { defineConfig } from 'vite';
 
-`SfcDescriptor`, `SfcStyleBlock`, `SfcStyleMode`, `SfcSourceLocation`, `SfcCompileOptions`, and
-`SfcCompileResult` are exported from the package root.
+export default defineConfig({ plugins: [tarsierCompilerPlugin()] });
+```
 
-The planned pipeline is: split the optional trailing `@style` section with `parseSfc`, compile the
-TypeScript + JSX module with the TypeScript compiler API and the automatic JSX runtime, validate the
-default export as the component, and rewrite selectors for scoped `@style` sections using a generated
-scope id (`@style global` is emitted unchanged). See
-`docs/fundamentals/single-file-components.md` for the format rules and open questions.
-
-## Vite plugin
-
-`@tarsier/compiler/vite` exports `tarsierCompilerPlugin` (and a default export). It is a placeholder
-that throws when called, which means every example's `vite.config.ts` currently fails loudly when
-Vite loads it. This is intentional until Phase 2. Once implemented, the plugin will also compile
-`.trs` imports with `compileSfc`.
-
-`vite` is an optional peer dependency: the main `@tarsier/compiler` entry point does not require it.
+`.trs` rules: at most one `@style` section, it must be the last section and start at column 0 on its
+own line; `@style global` opts out of scoping. The module must have a default export. Diagnostics
+report structured errors with file names and ranges.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
@@ -84,6 +63,4 @@ npm test
 
 ## Dependencies
 
-- `typescript` (`~6.0.3`, direct dependency; the compiler API version is pinned while the toolchain
-  stays on TypeScript 6.x, because `typescript-eslint` does not yet accept TypeScript 7)
-- `vite` (optional peer, for the Vite plugin types)
+- `typescript` (`~6.0.3`)

@@ -1,51 +1,55 @@
 # @tarsier/realtime
 
-> Reactive WebSocket and Server-Sent Events clients for Tarsier.js applications.
+> Reactive WebSocket and Server-Sent Events clients built on Tarsier.js signals.
 
-**Status:** scaffolding only (Phase 5 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `realtime/` — `createRealtimeClient` for channel-based WebSocket messaging with reactive
-  connection status
-- `eventsource/` — `createEventStream` for Server-Sent Events
+| Export                 | Description                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `createRealtimeClient` | WebSocket client with JSON channel envelopes, reactive status, and reconnects |
+| `createEventStream`    | Server-Sent Events client with a fetch-based SSE parser and `Last-Event-ID`   |
+
+Types: `RealtimeClient`, `RealtimeClientOptions`, `RealtimeMessage`, `ConnectionStatus`,
+`EventStream`, `EventStreamOptions`.
+
+## Usage
 
 ```ts
 import { createEventStream, createRealtimeClient } from '@tarsier/realtime';
 
-// Planned usage — every function currently throws "not implemented".
-const live = createRealtimeClient({ url: 'wss://example.com/live', reconnect: true });
-live.subscribe('posts', (message) => {
-  // update a signal or store from the message payload
-  void message;
-});
+const client = createRealtimeClient({ url: 'wss://example.com/realtime' });
+client.status(); // Accessor<'idle' | 'connecting' | 'open' | 'reconnecting' | 'closed'>
+client.subscribe<{ text: string }>('chat', (message) => console.log(message.data));
+client.connect();
+client.send('chat', { text: 'hello' });
+client.disconnect();
 
 const events = createEventStream({ url: 'https://example.com/events' });
+const off = events.on<{ count: number }>('tick', (data) => console.log(data.count));
+off();
+events.close();
 ```
 
-## Existing behaviour
+## Behaviour
 
-| Export                 | Kind     | Current state        |
-| ---------------------- | -------- | -------------------- |
-| `createRealtimeClient` | function | Placeholder (throws) |
-| `createEventStream`    | function | Placeholder (throws) |
-
-`ConnectionStatus`, `RealtimeMessage`, `RealtimeClientOptions`, `RealtimeClient`,
-`EventStreamOptions`, and `EventStream` types are exported from the package root.
-
-## Design notes
-
-- Connection status is an `Accessor<ConnectionStatus>` backed by `@tarsier/reactivity`, so UI
-  indicators react to reconnects without polling.
-- The package is platform-neutral (no `DOM` or Node types); actual WebSocket/EventSource bindings
-  will be resolved at runtime or injected once implemented.
-- Channel messages are intended to compose with `@tarsier/store` and `@tarsier/data` caches.
-- Reconnect backoff, heartbeats, and SSR-safe guards are planned.
+- **WebSocket client:** lazy — no connection is opened until `connect()`, making creation
+  SSR-safe. Incoming JSON frames are expected to have the shape `{ channel, data }`; `send()`
+  emits the same envelope. Reconnects automatically after unexpected disconnects with exponential
+  backoff (1s base, capped at 30s), up to `maxRetries` (default 5); set `reconnect: false` to
+  disable. `status` is a reactive `Accessor<ConnectionStatus>`.
+- **Event stream:** stays `idle` until the first `on()` subscription. Uses a global
+  `EventSource` when available, otherwise a fetch-based SSE parser supporting multi-line `data`,
+  comments, `id`, `retry`, and CRLF/LF line endings, with reconnects and the `Last-Event-ID`
+  header. `close()` stops the stream and sets status to `closed`.
+- Uses `WebSocket`/`EventSource`/`fetch` from `globalThis`; inject or polyfill globals in tests and
+  non-browser runtimes. Browser-specific pieces are isolated so the package stays import-safe in
+  Node/SSR.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

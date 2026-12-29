@@ -4,24 +4,36 @@ title: Reactivity API
 
 # `@tarsier/reactivity` API
 
-::: warning Status: scaffolding
-Every function below is a typed placeholder that throws a "not implemented" error. Signatures are
-provisional until the Phase 1 reactive engine is implemented.
-:::
+The reactivity package implements the framework's fine-grained reactive engine: signals, memos,
+effects, batching, and the ownership/disposal tree.
 
-## Planned exports
+## Exports
 
-| Export         | Kind     | Current state        |
-| -------------- | -------- | -------------------- |
-| `createSignal` | function | Placeholder (throws) |
-| `createEffect` | function | Placeholder (throws) |
-| `createMemo`   | function | Placeholder (throws) |
-| `createRoot`   | function | Placeholder (throws) |
-| `getOwner`     | function | Placeholder (throws) |
-| `runWithOwner` | function | Placeholder (throws) |
-| `batch`        | function | Placeholder (throws) |
-| `untrack`      | function | Placeholder (throws) |
-| `onCleanup`    | function | Placeholder (throws) |
+| Export         | Signature                                                                    | Summary                                                                                                                |
+| -------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `createSignal` | `createSignal<T>(initialValue: T, options?: SignalOptions<T>): Signal<T>`    | Creates a writable signal; default equality is `Object.is`, setter returns the resulting value and accepts an updater. |
+| `createEffect` | `createEffect(effect: EffectCallback, options?: EffectOptions): void`        | Runs immediately, re-runs synchronously on tracked changes, runs cleanups on re-run/disposal.                          |
+| `createMemo`   | `createMemo<T>(computation: () => T, options?: MemoOptions<T>): Accessor<T>` | Computes immediately, recomputes eagerly on tracked changes, notifies only when changed.                               |
+| `createRoot`   | `createRoot<T>(fn: (dispose: () => void) => T): T`                           | Runs `fn` under a new owner and returns its result; `dispose` tears down the subtree.                                  |
+| `getOwner`     | `getOwner(): Owner \| null`                                                  | Returns the active owner, or `null`.                                                                                   |
+| `runWithOwner` | `runWithOwner<T>(owner: Owner \| null, fn: () => T): T`                      | Runs `fn` with an explicit owner and restores the previous one.                                                        |
+| `batch`        | `batch<T>(fn: () => T): T`                                                   | Defers flushes to the end of the outermost batch, deduplicates observers, returns `fn` result; flushes on throw.       |
+| `untrack`      | `untrack<T>(fn: () => T): T`                                                 | Runs `fn` without subscribing the active observer.                                                                     |
+| `onCleanup`    | `onCleanup(cleanup: () => void): void`                                       | Registers a cleanup on the active owner/effect; runs on re-run or disposal in LIFO order.                              |
+
+## Semantics
+
+- Signal reads subscribe the active effect or memo; equality uses `Object.is` unless a custom
+  `equals` is supplied. Equal writes short-circuit and return the current value.
+- Memos recompute during the scheduler flush before dependent effects, and only propagate when their
+  value changes.
+- Effects run immediately, re-run synchronously outside batches, and run returned and `onCleanup`
+  cleanups before each re-run and on disposal, in LIFO order. Errors propagate to the caller.
+- `createRoot` creates an ownership scope. Effects, memos, and `onCleanup` callbacks registered
+  beneath an owner are disposed together; disposal is idempotent. `onCleanup` throws outside an active
+  owner and when targeting a disposed owner.
+- `runWithOwner(owner, fn)` sets the active owner for `fn` and restores the previous owner
+  afterwards.
 
 ## Types
 
@@ -38,10 +50,6 @@ provisional until the Phase 1 reactive engine is implemented.
 
 ## Ownership
 
-This package owns the framework's only ownership and cleanup implementation. `@tarsier/core` and
-`@tarsier/devtools` re-export or depend on it; they do not duplicate it.
-
-## TODO
-
-- [ ] Implement the primitives and update this reference.
-- [ ] Document equality defaults, updater semantics, and disposal ordering once settled.
+This package owns the framework's only ownership and cleanup implementation. `@tarsier/core`
+re-exports `onCleanup`, `createRoot`, `getOwner`, `runWithOwner`, and `Owner` from
+`@tarsier/reactivity`; other packages depend on it instead of duplicating it.

@@ -4,31 +4,56 @@ title: Lifecycle
 
 # Lifecycle
 
-::: warning Status: placeholder throws (Phase 1)
-`onMount` is a typed placeholder that throws "not implemented". Components have no lifecycle yet.
-:::
+Tarsier.js has two lifecycle APIs, both integrated with reactive ownership:
 
-## Planned hooks
+| API                                        | Package                     | Behaviour                                                                                                          |
+| ------------------------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `onMount(callback)`                        | `@tarsier/core`             | Registers a callback during component rendering; runs after the component's first output is inserted into the DOM. |
+| `onCleanup(cleanup)`                       | `@tarsier/core` (re-export) | Re-exported from `@tarsier/reactivity`; registers cleanup on the active owner or enclosing effect.                 |
+| `createRoot` / `getOwner` / `runWithOwner` | `@tarsier/core` (re-export) | Re-exported from `@tarsier/reactivity`.                                                                            |
 
-| API                                        | Package                     | Current state                          |
-| ------------------------------------------ | --------------------------- | -------------------------------------- |
-| `onMount`                                  | `@tarsier/core`             | Placeholder function (throws)          |
-| `onCleanup`                                | `@tarsier/core` (re-export) | Re-exported from `@tarsier/reactivity` |
-| `createRoot` / `getOwner` / `runWithOwner` | `@tarsier/core` (re-export) | Re-exported from `@tarsier/reactivity` |
+## `onMount`
 
-## Ownership rule
+```tsx
+import { onMount } from '@tarsier/core';
 
-`@tarsier/reactivity` is the single source of truth for ownership and cleanup. Core's
-`src/ownership/index.ts` and `src/lifecycle/on-cleanup.ts` only re-export the reactivity functions.
-A unit test asserts that `onCleanup` from core and from reactivity are the same function.
+function Panel() {
+  onMount(() => {
+    // Runs once, after the first DOM insertion
+  });
+  return <div>Panel</div>;
+}
+```
 
-When implemented, `onCleanup` is expected to register work against the active owner, and `onMount`
-is expected to run a callback after the component's first DOM mount, tied to the component's
-ownership scope. Those semantics are **not implemented yet**.
+- `onMount` must be called during component rendering. Calling it outside a component render throws.
+- The callback runs once, after the component's first render is in the DOM. It runs under the
+  component instance's ownership scope.
+- `onMount` calls registered after the component has already mounted are ignored.
+- During server rendering `onMount` callbacks are not executed.
 
-## TODO
+## `onCleanup` and ownership
 
-- [ ] Implement ownership roots, cleanup registration, and disposal in `@tarsier/reactivity`.
-- [ ] Implement `onMount` on top of the ownership API and the renderer mount hook.
-- [ ] Define error handling and ordering for cleanup callbacks.
-- [ ] Document lifecycle behaviour with runnable tests once the runtime exists.
+`onCleanup` is the same function as `@tarsier/reactivity`'s `onCleanup`; core only re-exports it.
+Calling it registers a cleanup on the active owner or enclosing effect. Cleanups run when that owner
+is disposed or the enclosing effect re-runs, in LIFO (reverse registration) order. Calling
+`onCleanup` outside an active owner throws.
+
+In a component, the render function executes inside a reactive effect owned by the component
+instance:
+
+1. Render runs; `onCleanup` callbacks registered during render are attached to that render scope.
+2. The DOM is inserted and `onMount` callbacks run after the first render.
+3. On a re-render, the previous render cleanups run before the component function runs again.
+4. On unmount, the component's owners are disposed (running cleanups) and its DOM is removed.
+
+`createRoot(callback)` creates an ownership scope and passes a `dispose` function; `getOwner()`
+returns the active owner or `null`; `runWithOwner(owner, fn)` runs `fn` under an explicit owner and
+restores the previous one. Disposal is idempotent.
+
+## Server rendering
+
+`onMount` is ignored while rendering to HTML; `onCleanup` callbacks run when the render root is
+disposed (`renderToString` disposes its root before returning, and `renderToStream` disposes its root
+when iteration finishes). See
+[Custom renderers](/advanced/custom-renderers#server-rendering-and-hydration) for SSR and hydration
+details.

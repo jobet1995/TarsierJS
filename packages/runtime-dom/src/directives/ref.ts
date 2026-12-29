@@ -1,4 +1,4 @@
-// Reactive `ref` directive placeholder.
+// Reactive `ref` directive.
 
 /** Callback form of a template ref. */
 export type RefCallback<T> = (value: T | null) => void;
@@ -11,14 +11,11 @@ export interface RefObject<T> {
 /** Accepted ref forms. */
 export type Ref<T = Element> = RefCallback<T> | RefObject<T>;
 
-/**
- * Assigns `value` to a ref and returns nothing. Disposal is handled by the
- * binding that owns the element.
- *
- * @throws Error until the Phase 1 renderer is implemented.
- */
+/** Assigns `value` to a ref with callback or object semantics. */
 export function applyRef<T>(value: T | null, ref: Ref<T>): void {
-  void value;
-  void ref;
-  throw new Error('@tarsier/runtime-dom: the ref directive is not implemented yet.');
+  if (typeof ref === 'function') {
+    ref(value);
+    return;
+  }
+  ref.current = value;
 }

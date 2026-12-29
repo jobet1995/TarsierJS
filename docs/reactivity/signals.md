@@ -4,25 +4,35 @@ title: Signals
 
 # Signals
 
-::: warning Status: placeholder (Phase 1)
-`createSignal` is exported from `@tarsier/reactivity` as a typed placeholder that throws
-"not implemented". No dependency tracking exists yet.
-:::
-
-Signals are the intended primitive for fine-grained reactive state. A signal pairs a getter
-(`Accessor<T>`) with a setter (`Setter<T>`):
+Signals are fine-grained reactive state. `createSignal` from `@tarsier/reactivity` returns a
+readable getter and a writable setter:
 
 ```ts
-import type { Signal } from '@tarsier/reactivity';
+import { createSignal } from '@tarsier/reactivity';
 
-// Shape of the planned return type.
-type CountSignal = Signal<number>;
-// readonly [get: () => number, set: (value: number | ((previous: number) => number)) => number]
+const [count, setCount] = createSignal(0);
 
-// Calling createSignal(0) currently throws "not implemented".
+count(); // 0
+setCount(1); // returns 1
+setCount((previous) => previous + 1); // returns 2
 ```
 
-## Existing types
+## Behaviour
+
+- **Automatic tracking.** Reading the getter inside an effect or memo subscribes that observer to the
+  signal. Reads outside an observer (or inside `untrack`) do not subscribe.
+- **Value and updater forms.** The setter accepts a replacement value or an updater function that
+  receives the previous value.
+- **Setter return value.** The setter returns the resulting signal value, including when an equality
+  check short-circuits the write.
+- **Equality short-circuit.** Values are compared with `Object.is` by default. Pass
+  `equals(previous, next)` in the options to customise the check. When equal, the signal keeps its
+  existing value and no observer is notified.
+- **Options.** `SignalOptions<T>` accepts `equals` and a debug `name` label.
+- **Synchronous updates.** Observers are marked dirty and flushed synchronously unless the write
+  happens inside `batch` (see [Batching](/reactivity/batching)).
+
+## Types
 
 | Type               | Meaning                                                                |
 | ------------------ | ---------------------------------------------------------------------- |
@@ -30,9 +40,3 @@ type CountSignal = Signal<number>;
 | `Setter<T>`        | Accepts a replacement value or an updater receiving the previous value |
 | `Signal<T>`        | `readonly [get: Accessor<T>, set: Setter<T>]`                          |
 | `SignalOptions<T>` | Optional custom equality check and debug label                         |
-
-## TODO
-
-- [ ] Implement signal storage, read/write tracking, and equal-value short-circuiting.
-- [ ] Define setter return values and updater semantics precisely once implemented.
-- [ ] Add runnable examples after the Phase 1 reactive engine lands.

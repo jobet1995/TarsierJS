@@ -21,4 +21,6 @@ export type {
   SearchIndex,
   SearchOptions,
   SearchResult,
+  SerializedSearchDocument,
+  SerializedSearchIndex,
 } from '../search/search-types.js';

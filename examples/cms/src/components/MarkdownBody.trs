@@ -1,0 +1,19 @@
+export interface MarkdownBodyProps {
+  readonly html: string;
+}
+
+// Renders HTML produced by compileMarkdown(entry.body). The CMS collects
+// Markdown from local `.trm` files; for untrusted content keep
+// `allowHtml: false` (the default) so raw HTML is escaped.
+export default function MarkdownBody(props: MarkdownBodyProps) {
+  return (
+    <div
+      class="markdown-body"
+      ref={(element) => {
+        if (element !== null && element !== undefined) {
+          (element as HTMLElement).innerHTML = props.html;
+        }
+      }}
+    />
+  );
+}

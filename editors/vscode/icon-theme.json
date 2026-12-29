@@ -1,6 +1,9 @@
 {
   "iconDefinitions": {
-    "_tarsier": { "iconPath": "./icons/tarsier.svg" },
+    "_trs": { "iconPath": "./icons/trs.svg" },
+    "_trx": { "iconPath": "./icons/trx.svg" },
+    "_trm": { "iconPath": "./icons/trm.svg" },
+    "_trc": { "iconPath": "./icons/trc.svg" },
     "_file": { "iconPath": "./icons/file.svg" },
     "_folder": { "iconPath": "./icons/folder.svg" },
     "_folder_open": { "iconPath": "./icons/folder-open.svg" }
@@ -9,15 +12,15 @@
   "folder": "_folder",
   "folderExpanded": "_folder_open",
   "fileExtensions": {
-    "trs": "_tarsier",
-    "trx": "_tarsier",
-    "trm": "_tarsier",
-    "trc": "_tarsier"
+    "trs": "_trs",
+    "trx": "_trx",
+    "trm": "_trm",
+    "trc": "_trc"
   },
   "languageIds": {
-    "tarsier": "_tarsier",
-    "tarsier-tsx": "_tarsier",
-    "tarsier-markdown": "_tarsier",
-    "tarsier-config": "_tarsier"
+    "tarsier": "_trs",
+    "tarsier-tsx": "_trx",
+    "tarsier-markdown": "_trm",
+    "tarsier-config": "_trc"
   }
 }

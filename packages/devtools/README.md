@@ -1,33 +1,57 @@
 # @tarsier/devtools
 
-> Framework inspection, debugging, and performance tooling for Tarsier.js.
+> Framework inspection for component trees, signals, timelines, performance, and devtools bridges.
 
-**Status:** scaffolding only (Phase 3 priority). Every export is a typed placeholder that throws a
-"not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm). The package is optional so inspection
+code can be left out of production builds.
 
-## Responsibility
+## Exports
 
-- `inspector/` — top-level inspector coordinating the panels
-- `component-tree/` — component hierarchy snapshots
-- `signal-inspector/` — live signal snapshots and dependencies
-- `performance/` — render/effect timing samples
-- `timeline/` — chronological event log
-- `bridge/` — connection between the runtime and devtools front-ends
+- **Inspector:** `createInspector(options?)` coordinates timeline, performance, signal, component
+  tree, and bridge panels with `start()`, `stop()`, `dispose()`, `running`, `timeline`,
+  `performance`, `signals`, `bridge`, `getComponentTree()`, `registerComponent()`, and getters.
+- **Component tree:** `createComponentRegistry`, `getComponentRegistry`, `registerComponent`,
+  `unregisterComponent`, `getComponentTree`, `clearComponentTree`, `resetComponentTree`.
+- **Signals:** `createSignalInspector`, `registerSignal`, `trackSignal`, `unregisterSignal`,
+  `getRegisteredSignals`, `clearSignalRegistry`.
+- **Performance:** `createPerformanceMonitor` with `mark`, `measure`, and `average` samples.
+- **Timeline:** `createTimeline` with event collection, subscriptions, filtering, and chronological
+  ordering.
+- **Bridge:** `createDevtoolsBridge` with `emit`, `on`, `off`, `disconnect`, and message history.
 
-## Dependencies
+Types include `Inspector`, `InspectorOptions`, `ComponentRegistry`, `ComponentTreeNode`,
+`SignalInspector`, `SignalSnapshot`, `PerformanceMonitor`, `PerformanceSample`, `Timeline`,
+`TimelineEvent`, `TimelineFilter`, `DevtoolsBridge`, and `DevtoolsBridgeMessage`.
 
-- `@tarsier/core`
-- `@tarsier/reactivity`
+## Usage
 
-The devtools are intentionally independent of `@tarsier/runtime-dom` and must stay opt-in so
-applications can tree-shake them out of production builds.
+```ts
+import { createInspector } from '@tarsier/devtools';
+
+const inspector = createInspector();
+const component = inspector.registerComponent('Counter');
+inspector.performance.mark('update-start');
+inspector.timeline.record({ type: 'signal', name: 'count' });
+console.log(inspector.getComponentTree());
+component.unmount();
+inspector.dispose();
+```
+
+Collectors start paused (`enabled: false`) and activate when the inspector starts or when a
+standalone collector is enabled. Global registry helpers operate on one shared registry per process;
+create isolated registries for tests.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
 npm run typecheck
 npm test
 ```
+
+## Dependencies
+
+- `@tarsier/core`
+- `@tarsier/reactivity`

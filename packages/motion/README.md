@@ -1,37 +1,59 @@
 # @tarsier/motion
 
-> CSS-driven presence and transition primitives for Tarsier.js interfaces.
+> CSS-driven presence and transition primitives for Tarsier.js.
 
-**Status:** scaffolding only (Phase 6 priority). `Presence` is a typed placeholder that throws when
-rendered.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-```text
-<Presence when={visible} transition="fade">
-  <p>Saved.</p>
-</Presence>
+## Exports
+
+| Export     | Description                                                         |
+| ---------- | ------------------------------------------------------------------- |
+| `Presence` | Keeps children mounted until a CSS-driven leave transition finishes |
+
+Types: `PresenceProps`, `TransitionName` (`'fade' | 'slide-up' | 'slide-down' | 'scale' | 'none'`).
+
+## Usage
+
+```tsx
+import { Presence } from '@tarsier/motion';
+import { createSignal } from '@tarsier/reactivity';
+
+function Toast() {
+  const [visible, setVisible] = createSignal(true);
+  return (
+    <>
+      <Presence when={visible()} transition="slide-up" durationMs={200}>
+        <div class="toast">Saved!</div>
+      </Presence>
+      <button type="button" onClick={() => setVisible(false)}>
+        Hide
+      </button>
+    </>
+  );
+}
 ```
 
-## Existing exports
+Props: `when` (required), `transition` (default `"fade"`), `durationMs` (default `300`), `children`,
+and `respectReducedMotion` (default `true`).
 
-| Export     | Kind      | Current state        |
-| ---------- | --------- | -------------------- |
-| `Presence` | component | Throws when rendered |
+## Behaviour
 
-Types: `PresenceProps`, `TransitionName`.
-
-## Design notes
-
-- **CSS-first:** transitions use CSS classes/attributes applied by `@tarsier/runtime-dom`; there is
-  no JavaScript animation loop by default. A spring/tween helper can be added later if needed.
-- `Presence` keeps children mounted while a leave transition finishes, then unmounts them.
-- `respectReducedMotion` defaults to true and disables transitions when the user prefers reduced
-  motion.
-- Future additions: `Transition` presets, list move transitions, and shared element transitions
-  (design TBD).
+- When `when` is true, children render immediately with transition classes and a `data-state` /
+  `data-phase` reflecting `entering`, `entered`, or `leaving` (also `data-tarsier-presence` and
+  `data-transition`).
+- When `when` becomes false, children receive leave classes for `durationMs` and are removed after
+  the timer elapses. When `when` becomes true again during a leave, the leave is cancelled and
+  children re-enter.
+- `transition="none"`, `durationMs <= 0`, or `prefers-reduced-motion: reduce` (unless
+  `respectReducedMotion={false}`) remove/enter children immediately without timers.
+- CSS-first: no JavaScript animation loop. Timers and media-query listeners are torn down when the
+  component unmounts.
+- If a single intrinsic child is passed, classes/attributes are applied directly to it; otherwise a
+  wrapper `<div class="tarsier-presence ...">` is rendered.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

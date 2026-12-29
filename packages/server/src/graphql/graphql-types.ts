@@ -12,6 +12,8 @@ export interface GraphQLHandlerOptions {
   readonly context?: (request: ApiRequest) => unknown;
   /** Path handled by the endpoint. Defaults to `"/graphql"`. */
   readonly path?: string;
+  /** Status code used for executed GraphQL responses. Defaults to `200`. */
+  readonly status?: number;
 }
 
 /** Executes GraphQL operations for one HTTP request. */

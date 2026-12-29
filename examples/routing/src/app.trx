@@ -1,15 +1,28 @@
-// Routing example shell.
-// TODO(Phase 3): configure `createRouter()` with routes and render the matched
-// route through `<RouterView />`.
+// Routing example: client-side routing with <Link> and <RouterView>.
+import { onCleanup } from '@tarsier/core';
 import type { JSX } from '@tarsier/core/jsx-runtime';
-import { RouterView } from '@tarsier/router';
+import { RouterView, createRouter, defineRoutes } from '@tarsier/router';
+import NavBar from './components/NavBar.trs';
+import About from './pages/About.trs';
+import Home from './pages/Home.trs';
+import Post from './pages/Post.trs';
+
+const routes = defineRoutes([
+  { path: '/', name: 'home', component: Home },
+  { path: '/about', name: 'about', component: About },
+  { path: '/posts/:slug', name: 'post', component: Post },
+  { path: '/home', redirect: '/' },
+]);
 
 export function App(): JSX.Element {
+  const router = createRouter({ routes });
+  onCleanup(() => router.dispose());
+
   return (
     <main>
       <h1>Routing</h1>
       <p>See changes. React instantly.</p>
-      <p>TODO: this example will navigate between routes with @tarsier/router.</p>
+      <NavBar />
       <RouterView />
     </main>
   );

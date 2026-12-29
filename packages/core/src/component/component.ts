@@ -1,6 +1,3 @@
-// Component authoring helpers (placeholder).
-//
-// TODO(Phase 1): add component helpers here once the lifecycle and binding
-// model is implemented. Plain functions `(props) => JSX.Element | null` already
-// satisfy the `Component` type, so no wrapper helper is exported yet.
+﻿// Reserved module for future component authoring helpers.
+// Plain functions `(props) => JSX.Element | null` satisfy the `Component` type.
 export {};

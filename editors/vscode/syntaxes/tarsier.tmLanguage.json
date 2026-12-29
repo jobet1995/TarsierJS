@@ -2,36 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "Tarsier Single-File Component",
   "scopeName": "source.tarsier",
-  "patterns": [
-    { "include": "#tarsier-imports" },
-    { "include": "#style-section" },
-    { "include": "source.tsx" }
-  ],
+  "patterns": [{ "include": "#style-section" }, { "include": "source.tsx" }],
   "repository": {
-    "tarsier-imports": {
-      "patterns": [
-        {
-          "name": "meta.import.tarsier",
-          "match": "(\\b(?:from|import)\\s+)(['\"])(@tarsier/[\\w@./-]+)(['\"])",
-          "captures": {
-            "1": { "name": "keyword.control.import.tarsier" },
-            "2": { "name": "punctuation.definition.string.begin.tarsier" },
-            "3": { "name": "string.quoted.tarsier support.module.tarsier" },
-            "4": { "name": "punctuation.definition.string.end.tarsier" }
-          }
-        },
-        {
-          "name": "meta.import.tarsier",
-          "match": "(\\b(?:from|import)\\s+)(['\"])([^'\"\\s]+\\.(?:trs|trx))(['\"])",
-          "captures": {
-            "1": { "name": "keyword.control.import.tarsier" },
-            "2": { "name": "punctuation.definition.string.begin.tarsier" },
-            "3": { "name": "string.quoted.tarsier support.module.tarsier-file" },
-            "4": { "name": "punctuation.definition.string.end.tarsier" }
-          }
-        }
-      ]
-    },
     "style-section": {
       "name": "meta.style-section.tarsier",
       "begin": "^(@style)(?:\\s+(global))?\\s*$",

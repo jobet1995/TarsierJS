@@ -1,21 +1,36 @@
-// Fine-grained dynamic attribute binding placeholder.
-// TODO(Phase 1): subscribe to `source` and update only the bound attribute.
+// Fine-grained dynamic attribute binding.
+import { createEffect, createRoot } from '@tarsier/reactivity';
+import { setAttribute } from '../attributes/set-attribute.js';
+import { setClass } from '../attributes/class.js';
+import { setStyle } from '../attributes/style.js';
 
 /** Produces the current attribute value for a dynamic binding. */
 export type AttributeSource = () => unknown;
 
-/**
- * Binds an attribute to a reactive source and returns a disposer.
- *
- * @throws Error until the Phase 1 renderer is implemented.
- */
+/** Binds an attribute to a reactive source and returns a disposer. */
 export function createDynamicAttribute(
   element: Element,
   name: string,
   source: AttributeSource,
 ): () => void {
-  void element;
-  void name;
-  void source;
-  throw new Error('@tarsier/runtime-dom: createDynamicAttribute() is not implemented yet.');
+  const dispose = createRoot((disposeRoot) => {
+    createEffect(() => {
+      const value = source();
+      if (name === 'class' || name === 'className') {
+        setClass(element, value as string | readonly string[] | Record<string, boolean> | null);
+      } else if (name === 'style') {
+        setStyle(element, value as string | Record<string, string | number | null> | null);
+      } else {
+        setAttribute(element, name, value);
+      }
+    });
+    return disposeRoot;
+  });
+
+  let active = true;
+  return () => {
+    if (!active) return;
+    active = false;
+    dispose();
+  };
 }

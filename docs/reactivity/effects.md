@@ -4,27 +4,46 @@ title: Effects
 
 # Effects
 
-::: warning Status: placeholder (Phase 1)
-`createEffect` is a typed placeholder that throws "not implemented". Nothing subscribes to signals
-yet.
-:::
-
-Effects are intended to run side effects that automatically re-run when reactive values read during
-their execution change. `createEffect` accepts an `EffectCallback` that may return a cleanup
-function:
+`createEffect` registers a reactive side effect. The callback runs immediately and re-runs whenever
+a signal or memo read during its execution changes:
 
 ```ts
-import type { EffectCallback } from '@tarsier/reactivity';
+import { createEffect, createRoot, createSignal, onCleanup } from '@tarsier/reactivity';
 
-const persist: EffectCallback = () => {
-  // Read reactive values here (not implemented yet).
-  return () => {
-    // Optional cleanup, run before the next execution (not implemented yet).
-  };
-};
+createRoot((dispose) => {
+  const [count, setCount] = createSignal(0);
+
+  createEffect(() => {
+    const value = count();
+    onCleanup(() => console.log('cleanup', value));
+    return () => console.log('returned cleanup', value);
+  });
+
+  setCount(1); // effect re-runs synchronously
+  dispose(); // effect is disposed
+});
 ```
 
-## Existing types
+## Behaviour
+
+- **Runs immediately.** `createEffect` runs the callback once synchronously when called, then tracks
+  signals and memos read during that run.
+- **Synchronous re-runs.** Outside `batch`, updates re-run tracked effects synchronously. Effects
+  created without an owner are not automatically disposed.
+- **Cleanups.** An effect can return a cleanup function and/or register cleanups with `onCleanup`.
+  Cleanups run before each re-run and when the effect is disposed. They run in LIFO (reverse
+  registration) order, so a returned cleanup runs before `onCleanup` callbacks registered during the
+  same run.
+- **Owner-scoped.** Effects created under an active owner (`createRoot`, component instance) are
+  disposed with it. Each run gets its own ownership scope for nested effects and cleanups.
+- **Errors propagate.** If an effect throws, the error propagates to the caller (the first error from
+  a flush is rethrown) and the failing effect is disposed.
+- **Options.** `EffectOptions` accepts a debug `name` label.
+
+`onCleanup` (from `@tarsier/reactivity`, re-exported by `@tarsier/core`) registers cleanup work
+against the active owner or enclosing effect. Calling it outside an active owner throws.
+
+## Types
 
 | Type             | Meaning                       |
 | ---------------- | ----------------------------- |
@@ -32,11 +51,4 @@ const persist: EffectCallback = () => {
 | `EffectCleanup`  | `() => void`                  |
 | `EffectOptions`  | Optional debug label (`name`) |
 
-`onCleanup` (from `@tarsier/reactivity`, re-exported by `@tarsier/core`) will register cleanup work
-against the active owner.
-
-## TODO
-
-- [ ] Implement effect scheduling, cleanup ordering, and error propagation.
-- [ ] Define how effects inherit owners and how nested effects are disposed.
-- [ ] Decide the effect timing model (sync vs microtask) before documenting it.
+See [Batching](/reactivity/batching) for `batch` and `untrack`.

@@ -1,35 +1,17 @@
-// Automatic JSX runtime factory functions (placeholders).
-// TODO(Phase 1): create real lightweight element descriptors and hand them to
-// @tarsier/runtime-dom for direct DOM mounting.
+// Automatic JSX runtime factory functions.
+import { createElementDescriptor } from '../internal/elements.js';
 import type { AnyComponent, TarsierElement } from '../types/component.js';
+import type { Fragment } from './fragment.js';
 
 /** Tag names, components, and other values accepted in JSX tag position. */
-export type JSXElementType = string | AnyComponent;
+export type JSXElementType = string | AnyComponent | typeof Fragment;
 
-function fail(): never {
-  throw new Error('@tarsier/core: the JSX runtime is not implemented yet.');
-}
-
-/**
- * JSX factory for a single child.
- *
- * @throws Error until the Phase 1 renderer is implemented.
- */
+/** JSX factory for a single child. */
 export function jsx(type: JSXElementType, props: unknown, key?: string | number): TarsierElement {
-  void type;
-  void props;
-  void key;
-  return fail();
+  return createElementDescriptor(type, props, key);
 }
 
-/**
- * JSX factory for multiple static children.
- *
- * @throws Error until the Phase 1 renderer is implemented.
- */
+/** JSX factory for multiple static children. */
 export function jsxs(type: JSXElementType, props: unknown, key?: string | number): TarsierElement {
-  void type;
-  void props;
-  void key;
-  return fail();
+  return createElementDescriptor(type, props, key);
 }

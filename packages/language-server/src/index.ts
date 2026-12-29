@@ -1,7 +1,6 @@
 // Public entry point for @tarsier/language-server.
 //
-// Phase 6 priority: implement language-server and editor tooling for `.trs`
-// files and Tarsier.js projects. `createLanguageServer()` is a placeholder that
-// throws a "not implemented" error.
+// Editor tooling facade for `.trs`, `.trx`, `.trc`, `.tsx`, and Markdown
+// documents with diagnostics, completions, symbols, and go-to-definition.
 export { createLanguageServer } from './server/create-language-server.js';
 export type * from './types/index.js';

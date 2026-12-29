@@ -1,5 +1,4 @@
-// Path parsing placeholder.
-// TODO(Phase 3): split a path into pathname, search, and hash components.
+// Path parsing helpers.
 
 /** Parsed pieces of a location string. */
 export interface ParsedPath {
@@ -11,9 +10,25 @@ export interface ParsedPath {
 /**
  * Splits a path string into its pathname, search, and hash components.
  *
- * @throws Error until the Phase 3 router is implemented.
+ * The returned `search` includes its leading `?` when present and `hash`
+ * includes its leading `#` when present.
  */
 export function parsePath(path: string): ParsedPath {
-  void path;
-  throw new Error('@tarsier/router: parsePath() is not implemented yet.');
+  let rest = path;
+  let hash = '';
+
+  const hashIndex = rest.indexOf('#');
+  if (hashIndex !== -1) {
+    hash = rest.slice(hashIndex);
+    rest = rest.slice(0, hashIndex);
+  }
+
+  let search = '';
+  const searchIndex = rest.indexOf('?');
+  if (searchIndex !== -1) {
+    search = rest.slice(searchIndex);
+    rest = rest.slice(0, searchIndex);
+  }
+
+  return { pathname: rest, search, hash };
 }

@@ -1,9 +1,12 @@
 ---
 title: About
 description: About this CMS example.
-draft: true
+draft: false
 ---
 
 # About
 
 This page lives in `content/pages/` and demonstrates a `pages` collection alongside `posts`.
+
+Content entries are plain Markdown files with YAML frontmatter. The example parses and compiles
+them through `@tarsier/content`, then searches across their titles, tags, and bodies.

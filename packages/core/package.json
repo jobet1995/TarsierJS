@@ -34,6 +34,11 @@
       "import": "./dist/jsx-dev-runtime/index.js",
       "default": "./dist/jsx-dev-runtime/index.js"
     },
+    "./internal": {
+      "types": "./dist/internal/index.d.ts",
+      "import": "./dist/internal/index.js",
+      "default": "./dist/internal/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

@@ -1,16 +1,19 @@
-// Code generation placeholder.
-// TODO(Phase 2): print transformed source files with the TypeScript printer and
-// emit source maps.
+// Code generation through the TypeScript compiler pipeline.
 import type * as ts from 'typescript';
 import type { TransformOptions } from '../ast/ast-types.js';
+import { compileModuleText } from '../internal/ts-utils.js';
 
 /**
- * Prints `sourceFile` as JavaScript source text.
- *
- * @throws Error until the Phase 2 compiler is implemented.
+ * Prints `sourceFile` as valid ESM JavaScript with an inline source map,
+ * lowering TypeScript and JSX syntax with the automatic runtime when needed.
  */
 export function generateCode(sourceFile: ts.SourceFile, options?: TransformOptions): string {
-  void sourceFile;
-  void options;
-  throw new Error('@tarsier/compiler: generateCode() is not implemented yet.');
+  const result = compileModuleText(sourceFile.getFullText(), sourceFile.fileName, {
+    jsxImportSource: options?.jsxImportSource ?? '@tarsier/core',
+    development: options?.development ?? false,
+    sourceMap: true,
+  });
+  if (result.mapText === undefined) return result.code;
+  const encoded = Buffer.from(result.mapText, 'utf8').toString('base64');
+  return `${result.code.trimEnd()}\n//# sourceMappingURL=data:application/json;base64,${encoded}\n`;
 }

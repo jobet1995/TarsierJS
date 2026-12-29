@@ -1,4 +1,4 @@
-// Logger abstraction placeholder for CLI output.
+// Logger abstraction for CLI output.
 
 /** Minimal logger used by CLI commands. */
 export interface Logger {
@@ -8,12 +8,21 @@ export interface Logger {
   error(message: string): void;
 }
 
-/**
- * Creates a scoped logger for a CLI module.
- *
- * @throws Error until the Phase 3 CLI is implemented.
- */
+/** Creates a scoped logger for a CLI module. */
 export function createLogger(scope: string): Logger {
-  void scope;
-  throw new Error('@tarsier/cli: createLogger() is not implemented yet.');
+  const prefix = `[${scope}]`;
+  return {
+    info(message: string): void {
+      console.log(`${prefix} ${message}`);
+    },
+    success(message: string): void {
+      console.log(`${prefix} ${message}`);
+    },
+    warn(message: string): void {
+      console.warn(`${prefix} ${message}`);
+    },
+    error(message: string): void {
+      console.error(`${prefix} ${message}`);
+    },
+  };
 }

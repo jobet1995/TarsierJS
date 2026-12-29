@@ -1,9 +1,6 @@
 #!/usr/bin/env node
 // Executable entry point for the `tarsier` CLI (package `bin` -> dist/cli.js).
-//
-// Command parsing and dispatch are intentionally not implemented yet (Phase 3).
-// Running the binary currently reports the placeholder error and exits with
-// code 1 instead of pretending to succeed.
+// Command parsing and dispatch live in `runCli`, which resolves to an exit code.
 import { runCli } from './index.js';
 
 async function main(): Promise<void> {

@@ -1,53 +1,65 @@
 # @tarsier/i18n
 
-> Reactive internationalization, message catalogs, and interpolation for Tarsier.js applications.
+> Reactive locales, message catalogs, and interpolation for Tarsier.js applications.
 
-**Status:** scaffolding only (Phase 5 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `i18n/` — `createI18n` and reactive locale/message-catalog types
-- `format/` — `formatMessage` for named-parameter interpolation (plural/select formatting later)
+| Export          | Description                                                                 |
+| --------------- | --------------------------------------------------------------------------- |
+| `createI18n`    | Creates a reactive locale controller from `I18nOptions`                     |
+| `formatMessage` | Interpolates `{placeholder}` tokens and ICU-style plural/select expressions |
+
+Types: `I18n`, `I18nOptions`, `MessageCatalog`, `TranslationParams`.
+
+## Usage
 
 ```ts
-import { createI18n } from '@tarsier/i18n';
+import { createI18n, formatMessage } from '@tarsier/i18n';
 
-// Planned usage — createI18n currently throws "not implemented".
 const i18n = createI18n({
   locale: 'en',
   fallbackLocale: 'en',
   messages: {
-    en: { greeting: 'Hello, {name}!' },
+    en: {
+      greeting: 'Hello, {name}!',
+      items: '{count, plural, =0 {No items} one {# item} other {# items}}',
+      role: '{role, select, admin {Admin} member {Member} other {Guest}}',
+    },
     fil: { greeting: 'Kumusta, {name}!' },
   },
 });
 
-i18n.t('greeting', { name: 'Tarsier' });
+i18n.locale(); // 'en' — reactive Accessor<string>
+i18n.locales; // ['en', 'fil']
+i18n.t('greeting', { name: 'Tarsier' }); // 'Hello, Tarsier!'
+i18n.setLocale('fil');
+i18n.t('greeting', { name: 'Tarsier' }); // 'Kumusta, Tarsier!'
+i18n.t('items', { count: 3 }); // '3 items'
+i18n.t('missing.key'); // 'missing.key'
+
+formatMessage('Use {{braces}} literally', {}); // 'Use {braces} literally'
 ```
 
-## Existing behaviour
+## Behaviour
 
-| Export          | Kind     | Current state        |
-| --------------- | -------- | -------------------- |
-| `createI18n`    | function | Placeholder (throws) |
-| `formatMessage` | function | Placeholder (throws) |
-
-`I18n`, `I18nOptions`, `MessageCatalog`, and `TranslationParams` types are exported from the
-package root.
-
-## Design notes
-
-- The active locale is intended to be backed by `@tarsier/reactivity`, so translated bindings update
-  only when the locale or the referenced message changes.
-- The package is platform-neutral (no `DOM` or Node types), so the same controller works during
-  server rendering and in the browser.
-- Locale routing (`@tarsier/router`) and serialising the active locale during SSR/hydration are
-  planned integration points.
+- `locale` is an `Accessor<string>` backed by a signal; `t()` reads it, so reactive bindings update
+  when `setLocale` is called.
+- Lookup order: active locale catalog → `fallbackLocale` catalog → the key itself. Empty-string
+  translations are preserved and do not fall back. `locales` lists the supplied catalog keys in
+  their original order.
+- `formatMessage` supports named `{placeholder}` values, doubled braces for literal braces,
+  `{count, plural, =N {...} zero {...} one {...} two {...} other {...}}` with `#` replaced by the
+  count, and `{role, select, key {...} other {...}}`. Missing parameters leave the original token
+  intact.
+- Values are inserted verbatim (no HTML escaping); renderers escape untrusted text for their output
+  context.
+- Platform-neutral: no DOM or Node types, so the same controller works during server rendering.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

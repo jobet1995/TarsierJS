@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="tarsier-trm-title tarsier-trm-desc">
+  <title id="tarsier-trm-title">Tarsier.js .trm Markdown content logo</title>
+  <desc id="tarsier-trm-desc">The Tarsier.js tarsier mascot on a midnight navy badge with a mint-green TRM ribbon and a hash mark for .trm Markdown content.</desc>
+  <defs>
+    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1C2D52" />
+      <stop offset="0.55" stop-color="#0C1528" />
+      <stop offset="1" stop-color="#060A14" />
+    </linearGradient>
+    <linearGradient id="ring" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BBF7D0" />
+      <stop offset="0.5" stop-color="#34D399" />
+      <stop offset="1" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="pill" x1="42" y1="190" x2="214" y2="234" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#86EFAC" />
+      <stop offset="1" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="fur" x1="128" y1="56" x2="128" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E9AE6E" />
+      <stop offset="0.55" stop-color="#CB854B" />
+      <stop offset="1" stop-color="#9E5D30" />
+    </linearGradient>
+    <radialGradient id="ear" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#DA9860" />
+      <stop offset="1" stop-color="#9B5A2F" />
+    </radialGradient>
+    <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#34D399" stop-opacity="0.24" />
+      <stop offset="0.6" stop-color="#34D399" stop-opacity="0.07" />
+      <stop offset="1" stop-color="#34D399" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mask" x1="128" y1="84" x2="128" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBE7C9" />
+      <stop offset="1" stop-color="#EBC391" />
+    </linearGradient>
+    <radialGradient id="iris" cx="0.42" cy="0.36" r="0.75">
+      <stop offset="0" stop-color="#FFF3BD" />
+      <stop offset="0.3" stop-color="#FFD35C" />
+      <stop offset="0.62" stop-color="#FFA51F" />
+      <stop offset="1" stop-color="#D9650A" />
+    </radialGradient>
+    <radialGradient id="pupil" cx="0.42" cy="0.36" r="0.8">
+      <stop offset="0" stop-color="#263553" />
+      <stop offset="0.55" stop-color="#0A1122" />
+      <stop offset="1" stop-color="#03060D" />
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded app-icon badge in this extension's accent colour -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)" />
+  <rect x="9.25" y="9.25" width="237.5" height="237.5" rx="54.75" fill="none" stroke="url(#ring)" stroke-opacity="0.7" stroke-width="2.5" />
+
+  <!-- Accent aura behind the tarsier -->
+  <circle cx="128" cy="108" r="82" fill="url(#aura)" />
+
+  <!-- Tarsier mascot -->
+  <g transform="translate(128 104) scale(0.84) translate(-128 -128)">
+
+  <!-- Ears behind the head -->
+  <g stroke="#5C3419" stroke-width="2.5">
+    <g transform="rotate(-16 64 94)">
+      <ellipse cx="64" cy="94" rx="22" ry="25" fill="url(#ear)" />
+      <ellipse cx="64" cy="95" rx="11.5" ry="14" fill="#4A2915" />
+    </g>
+    <g transform="rotate(16 192 94)">
+      <ellipse cx="192" cy="94" rx="22" ry="25" fill="url(#ear)" />
+      <ellipse cx="192" cy="95" rx="11.5" ry="14" fill="#4A2915" />
+    </g>
+  </g>
+
+  <!-- Head silhouette -->
+  <path d="M128 56 C 165 56 198 82 203 124 C 207 158 190 192 161 204 C 149 209 138 210 128 210 C 118 210 107 209 95 204 C 66 192 49 158 53 124 C 58 82 91 56 128 56 Z" fill="url(#fur)" stroke="#6B3D1D" stroke-width="2.5" />
+  <path d="M82 89 C 94 73 111 66 128 66 C 145 66 162 73 174 89 C 160 79 145 76 128 76 C 111 76 96 79 82 89 Z" fill="#F6CE9B" opacity="0.35" />
+
+  <!-- Pale facial mask: eye rings and muzzle -->
+  <g fill="url(#mask)">
+    <circle cx="93" cy="124" r="39" />
+    <circle cx="163" cy="124" r="39" />
+    <ellipse cx="128" cy="169" rx="37" ry="27" />
+  </g>
+
+  <!-- Oversized amber eyes -->
+  <g>
+    <circle cx="93" cy="124" r="34" fill="#291711" />
+    <circle cx="93" cy="124" r="29" fill="url(#iris)" />
+    <circle cx="93" cy="124" r="29" fill="none" stroke="#A8560A" stroke-opacity="0.6" stroke-width="1.5" />
+    <circle cx="93" cy="124" r="17.5" fill="url(#pupil)" />
+    <circle cx="84" cy="114" r="6.2" fill="#FFFFFF" />
+    <circle cx="102" cy="133" r="2.9" fill="#FFFFFF" opacity="0.85" />
+
+    <circle cx="163" cy="124" r="34" fill="#291711" />
+    <circle cx="163" cy="124" r="29" fill="url(#iris)" />
+    <circle cx="163" cy="124" r="29" fill="none" stroke="#A8560A" stroke-opacity="0.6" stroke-width="1.5" />
+    <circle cx="163" cy="124" r="17.5" fill="url(#pupil)" />
+    <circle cx="154" cy="114" r="6.2" fill="#FFFFFF" />
+    <circle cx="172" cy="133" r="2.9" fill="#FFFFFF" opacity="0.85" />
+  </g>
+
+  <!-- Nose and gentle mouth -->
+  <path d="M128 154 C 133 154 138 157 138 162 C 138 167 132 171 128 174 C 124 171 118 167 118 162 C 118 157 123 154 128 154 Z" fill="#3A2115" />
+  <ellipse cx="124.5" cy="159" rx="2.8" ry="1.9" fill="#FFFFFF" opacity="0.32" transform="rotate(-24 124.5 159)" />
+  <path d="M128 173 C 124 180 116 181 111 176 M128 173 C 132 180 140 181 145 176" fill="none" stroke="#4A2B1A" stroke-width="3" stroke-linecap="round" />
+
+  </g>
+
+  <!-- Extension ribbon: a Markdown hash + TRM -->
+  <rect x="42" y="190" width="172" height="44" rx="22" fill="url(#pill)" stroke="#0B1324" stroke-opacity="0.35" stroke-width="1.5" />
+  <g fill="none" stroke="#0B1324" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(77 200)">
+
+      <path d="M 11 4 L 8.5 20" />
+      <path d="M 19.5 4 L 17 20" />
+      <path d="M 4.5 9.5 H 25" />
+      <path d="M 3.5 15.5 H 24" />
+  
+    </g>
+    <g transform="translate(117 202)"><path d="M 1 3 H 15 M 8 3 V 19" /></g>
+    <g transform="translate(140 202)"><path d="M 2 19 V 3 H 9 C 14 3 14 10 9 10 H 2 M 9 10 L 14 19" /></g>
+    <g transform="translate(163 202)"><path d="M 1.5 19 V 3 L 8 12 L 14.5 3 V 19" /></g>
+  </g>
+</svg>

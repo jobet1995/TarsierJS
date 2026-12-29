@@ -1,55 +1,52 @@
-# CMS example (placeholder)
+# CMS example
 
-This example demonstrates the planned CMS-like content structure for Tarsier.js: content lives in
-Tarsier Markdown (`.trm`) files grouped into collections under `content/`.
+Demonstrates Tarsier.js's CMS-like content layer with `@tarsier/content`:
+
+- `.trm` files under `content/` are grouped into `posts`, `pages`, and `authors` collections.
+- `src/content.ts` imports the files with Vite `?raw`, parses YAML frontmatter, validates typed
+  schemas with `defineCollection`, compiles Markdown with `compileMarkdown`, and builds a search
+  index with `buildSearchIndex`.
+- `src/app.trx` renders a reactive post list, a full Markdown article viewer, author names resolved
+  from the `authors` collection, and live search results with excerpts.
+- `src/components/PostCard.trs` uses scoped `@style` CSS; `src/components/MarkdownBody.trs` mounts
+  compiled HTML through a ref. Untrusted content should keep `allowHtml: false` (the default).
+- `src/styles.css` holds the page and Markdown layout styles (imported by `src/main.trx`).
+
+```sh
+npm start        # Vite dev server (alias for npm run dev)
+npm run build    # production build
+npm run preview  # preview the build
+```
+
+## Content layout
 
 ```text
 examples/cms/
 ├── content/
-│   ├── authors/
-│   │   └── jobet.trm
-│   ├── pages/
-│   │   └── about.trm
+│   ├── authors/jobet.trm
+│   ├── pages/about.trm
 │   └── posts/
 │       ├── fine-grained-reactivity.trm
 │       └── hello-tarsier.trm
 ├── src/
-│   ├── app.trx              # app shell
+│   ├── app.trx              # reactive CMS UI
+│   ├── content.ts           # parse, validate, compile, search
 │   ├── main.trx             # browser entry
+│   ├── styles.css           # global page/Markdown styles
 │   └── components/
+│       ├── MarkdownBody.trs
 │       └── PostCard.trs
-├── tarsier.config.trc       # project config placeholder
+├── tarsier.config.trc       # project config convention (CLI .trc loading planned)
 └── vite.config.ts
 ```
 
-Each `.trm` file is Markdown with YAML frontmatter (title, description, date, tags, and so on)
-followed by Markdown content. The app is intended to load these collections with `@tarsier/content`,
-render them through Tarsier.js, and combine them with REST or GraphQL data loaded through
-`@tarsier/data`.
+In a Node or SSG/server-rendering context, use `loadContent({ root, collections })` from
+`@tarsier/content` to read the same directory structure from disk instead of `?raw` imports.
 
 ## File types used
 
 - `.trm` — Tarsier Markdown content for the `posts`, `pages`, and `authors` collections.
-- `.trs` — Tarsier single-file component (`src/components/PostCard.trs`).
-- `.trx` — Tarsier TypeScript + JSX app modules (`src/app.trx`, `src/main.trx`).
+- `.trs` — Tarsier single-file components (`PostCard.trs`, `MarkdownBody.trs`).
+- `.trx` — Tarsier TypeScript + JSX modules (`app.trx`, `main.trx`).
 - `.trc` — Tarsier project config (`tarsier.config.trc`).
-- `.ts` — Vite's own `vite.config.ts` (standard TypeScript).
-
-## Status
-
-This example is not runnable yet:
-
-- `@tarsier/content`, `@tarsier/data`, `@tarsier/core`, and `@tarsier/runtime-dom` are placeholder
-  packages that throw "not implemented" errors.
-- `vite.config.ts` calls the placeholder `@tarsier/compiler/vite` plugin, which throws when Vite
-  loads the config.
-- `src/app.trx` is a static shell and `src/main.trx` is the planned bootstrap.
-- The `.trx`, `.trs`, `.trm`, and `.trc` files are not compiled, loaded, or type-checked by Tarsier
-  tooling yet.
-
-## TODO
-
-- [ ] Define `posts`, `pages`, and `authors` collections with typed schemas (Phase 4).
-- [ ] Query and render the `.trm` entries in `src/app.trx`.
-- [ ] Fetch live data from a REST or GraphQL endpoint with `@tarsier/data`.
-- [ ] Load `tarsier.config.trc` through `@tarsier/cli` once the config loader exists.
+- `.ts` — typed content pipeline (`src/content.ts`) and Vite config (`vite.config.ts`).

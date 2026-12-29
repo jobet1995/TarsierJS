@@ -4,30 +4,35 @@ title: Memos
 
 # Memos
 
-::: warning Status: placeholder (Phase 1)
-`createMemo` is a typed placeholder that throws "not implemented".
-:::
-
-Memos are intended to cache derived values and notify dependents only when the computed value
-actually changes:
+`createMemo` creates a cached derived value. It returns a read-only `Accessor<T>`:
 
 ```ts
-import type { Accessor, MemoOptions } from '@tarsier/reactivity';
+import { createMemo, createSignal } from '@tarsier/reactivity';
 
-type Double = (count: number) => Accessor<number>;
-// const double: Double = (count) => createMemo(() => count * 2);
-// The line above is illustrative only: createMemo currently throws.
+const [count, setCount] = createSignal(2);
+const doubled = createMemo(() => count() * 2);
+
+doubled(); // 4
+setCount(3);
+doubled(); // 6
 ```
 
-## Existing types
+## Behaviour
+
+- **Immediate initial computation.** The computation runs when the memo is created and tracks every
+  signal or memo it reads.
+- **Eager recomputation.** When a tracked dependency changes, the memo recomputes during the
+  scheduler flush before dependent effects run. A read while dirty also recomputes on demand.
+- **Equality gate.** The memo compares the previous and next value with `Object.is` by default, or
+  with `options.equals`. Dependents are notified only when the value actually changes.
+- **Ownership and disposal.** A memo created inside an owner is registered with that owner and is
+  disposed with it; disposal detaches its dependencies and disposes cleanups created during its
+  computation.
+- **Options.** `MemoOptions<T>` accepts `equals` and a debug `name` label.
+
+## Types
 
 | Type                   | Meaning                                                    |
 | ---------------------- | ---------------------------------------------------------- |
 | `MemoOptions<T>`       | Optional custom equality check (`equals`) and debug `name` |
 | `Accessor<T>` (return) | Memos are read-only accessors, not writable signals        |
-
-## TODO
-
-- [ ] Implement lazy recomputation and equality short-circuiting.
-- [ ] Define memo ownership and disposal behaviour with `createRoot`.
-- [ ] Benchmark memo chains once the reactive engine exists.

@@ -1,47 +1,52 @@
 # @tarsier/store
 
-> Named reactive stores built on Tarsier.js signals for shared application state.
+> Named reactive global stores built on Tarsier.js signals.
 
-**Status:** scaffolding only (Phase 5 priority). `createStore()` is a typed placeholder that throws
-a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `store/` — `createStore` plus `Store` and `StoreOptions` types
+- `createStore<TState extends object>(options)` — creates a store from `{ name, initialState }`.
+
+Types: `StoreOptions`, `Store`.
+
+## Usage
 
 ```ts
 import { createStore } from '@tarsier/store';
 
-// Planned usage — currently throws "not implemented".
-const cart = createStore({
-  name: 'cart',
-  initialState: { items: [] as string[] },
+interface CounterState {
+  count: number;
+  label: string;
+}
+
+const counter = createStore<CounterState>({
+  name: 'counter',
+  initialState: { count: 0, label: 'Clicks' },
 });
 
-cart.state(); // reactive read
-cart.setState({ items: ['tarsier-mug'] });
+counter.state(); // reactive read of the whole state
+counter.setState({ count: 1 }); // immutable partial merge
+const unsubscribe = counter.subscribe((state) => console.log(state.count));
+counter.reset(); // restores { count: 0, label: 'Clicks' }
+unsubscribe();
 ```
 
-## Existing behaviour
+## Behaviour
 
-| Export        | Kind     | Current state        |
-| ------------- | -------- | -------------------- |
-| `createStore` | function | Placeholder (throws) |
-
-`Store` and `StoreOptions` types are exported from the package root.
-
-## Design notes
-
-- No action/getter boilerplate: stores are plain reactive state with `setState`, `reset`, and
-  `subscribe`; derived values can use `createMemo` from `@tarsier/reactivity`.
-- State is intended to be backed by signals so components update only affected DOM nodes.
-- For server rendering, create stores per request (or use a registry) to avoid cross-request state
-  leaks; a registry helper is planned.
-- Devtools integration (named stores, timelines) is planned.
+- State lives in a signal local to each store instance, so separate stores (including per-request
+  stores during server rendering) never share state.
+- `setState(patch)` merges patches immutably, ignores empty patches/no-op writes (shallow `Object.is`
+  comparison), and notifies subscribers only when a value actually changes.
+- `reset()` restores a copy of the initial state and notifies subscribers if anything changed.
+- `subscribe(listener)` returns an idempotent unsubscribe function. Listener errors do not stop
+  later subscribers; the first error is rethrown after all listeners run.
+- Derived values compose with `createMemo` from `@tarsier/reactivity` — no actions/getters
+  boilerplate is required.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

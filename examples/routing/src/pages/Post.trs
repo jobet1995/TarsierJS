@@ -1,0 +1,30 @@
+export interface PostPageProps {
+  readonly slug?: string;
+  readonly params?: Readonly<Record<string, string>>;
+}
+
+export default function Post(props: PostPageProps) {
+  const slug = props.slug ?? props.params?.slug ?? 'unknown';
+  return (
+    <section class="page">
+      <h2>Post</h2>
+      <p>
+        Matched parameter <code>slug</code>: <output data-testid="slug">{slug}</output>
+      </p>
+    </section>
+  );
+}
+
+@style
+.page {
+  padding: 1rem 1.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+}
+
+code {
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+  background: #e2e8f0;
+}

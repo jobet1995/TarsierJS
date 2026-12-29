@@ -1,9 +1,12 @@
-// Low-level DOM insertion placeholder.
-// TODO(Phase 1): insert `child` before `anchor` (or append when `anchor` is
-// null/undefined) and keep fragment anchors in sync.
+// Low-level DOM insertion helper.
+/**
+ * Inserts `child` before `anchor`, or appends it when `anchor` is absent or not
+ * a child of `parent`.
+ */
 export function insert(parent: Node, child: Node, anchor?: Node | null): void {
-  void parent;
-  void child;
-  void anchor;
-  throw new Error('@tarsier/runtime-dom: insert() is not implemented yet.');
+  if (anchor && anchor.parentNode === parent) {
+    parent.insertBefore(child, anchor);
+    return;
+  }
+  parent.appendChild(child);
 }

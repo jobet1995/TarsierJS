@@ -1,0 +1,248 @@
+import { createSignal } from '@tarsier/reactivity';
+import {
+  createForm,
+  email,
+  maxLength,
+  minLength,
+  pattern,
+  required,
+} from '@tarsier/forms';
+
+type Topic = 'general' | 'support' | 'feedback';
+
+interface ContactValues {
+  readonly name: string;
+  readonly email: string;
+  readonly topic: Topic;
+  readonly message: string;
+}
+
+const fieldNames = ['name', 'email', 'topic', 'message'] as const;
+const topicPattern = /^(general|support|feedback)$/;
+
+export default function ContactForm() {
+  const [submitted, setSubmitted] = createSignal<string | null>(null);
+  const [submitting, setSubmitting] = createSignal(false);
+
+  const form = createForm<ContactValues>({
+    initialValues: { name: '', email: '', topic: 'general', message: '' },
+    validators: {
+      name: [
+        required('Please enter your name.'),
+        minLength(2, 'Name must be at least 2 characters.'),
+        maxLength(60, 'Name must be at most 60 characters.'),
+      ],
+      email: [required('Please enter your email address.'), email('Enter a valid email address.')],
+      topic: [required('Choose a topic.'), pattern(topicPattern, 'Choose a valid topic.')],
+      message: [
+        required('Please enter a message.'),
+        minLength(10, 'Message must be at least 10 characters.'),
+        maxLength(500, 'Message must be at most 500 characters.'),
+      ],
+    },
+    async onSubmit(values) {
+      // Replace this with a real request through @tarsier/data or fetch().
+      await Promise.resolve(values);
+      setSubmitted(`Thanks, ${values.name.trim()}! Your ${values.topic} message was received.`);
+    },
+  });
+
+  const touchAll = (): void => {
+    for (const name of fieldNames) form.setTouched(name, true);
+  };
+
+  const handleSubmit = async (event: Event): Promise<void> => {
+    event.preventDefault();
+    if (submitting()) return;
+    setSubmitted(null);
+    setSubmitting(true);
+    touchAll();
+    try {
+      await form.submit();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleReset = (): void => {
+    form.reset();
+    setSubmitted(null);
+  };
+
+  return (
+    <form class="contact-form" noValidate onSubmit={handleSubmit}>
+      <p class="contact-form__hint">All fields are required. Errors appear after a field is blurred or the form is submitted.</p>
+
+      <div class="field">
+        <label for="contact-name">Name</label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          value={form.field('name').value}
+          aria-invalid={form.field('name').touched && form.field('name').error !== null ? 'true' : undefined}
+          onInput={(event) => form.setValue('name', (event.target as HTMLInputElement).value)}
+          onBlur={() => {
+            form.setTouched('name', true);
+            void form.validate();
+          }}
+        />
+        <p class="field__error">{form.field('name').touched ? (form.field('name').error ?? '') : ''}</p>
+      </div>
+
+      <div class="field">
+        <label for="contact-email">Email</label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          value={form.field('email').value}
+          aria-invalid={form.field('email').touched && form.field('email').error !== null ? 'true' : undefined}
+          onInput={(event) => form.setValue('email', (event.target as HTMLInputElement).value)}
+          onBlur={() => {
+            form.setTouched('email', true);
+            void form.validate();
+          }}
+        />
+        <p class="field__error">{form.field('email').touched ? (form.field('email').error ?? '') : ''}</p>
+      </div>
+
+      <div class="field">
+        <label for="contact-topic">Topic</label>
+        <select
+          id="contact-topic"
+          name="topic"
+          value={form.field('topic').value}
+          onInput={(event) =>
+            form.setValue('topic', (event.target as HTMLSelectElement).value as Topic)
+          }
+          onBlur={() => {
+            form.setTouched('topic', true);
+            void form.validate();
+          }}
+        >
+          <option value="general">General</option>
+          <option value="support">Support</option>
+          <option value="feedback">Feedback</option>
+        </select>
+        <p class="field__error">{form.field('topic').touched ? (form.field('topic').error ?? '') : ''}</p>
+      </div>
+
+      <div class="field">
+        <label for="contact-message">Message</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows={4}
+          placeholder="How can we help?"
+          value={form.field('message').value}
+          aria-invalid={form.field('message').touched && form.field('message').error !== null ? 'true' : undefined}
+          onInput={(event) => form.setValue('message', (event.target as HTMLTextAreaElement).value)}
+          onBlur={() => {
+            form.setTouched('message', true);
+            void form.validate();
+          }}
+        />
+        <p class="field__error">{form.field('message').touched ? (form.field('message').error ?? '') : ''}</p>
+      </div>
+
+      <div class="contact-form__actions">
+        <button type="submit" disabled={submitting()}>
+          {submitting() ? 'Sending…' : 'Send message'}
+        </button>
+        <button type="button" class="secondary" onClick={handleReset}>Reset</button>
+      </div>
+
+      <p class="contact-form__success" role="status">{submitted() ?? ''}</p>
+    </form>
+  );
+}
+
+@style
+.contact-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+  padding: 1.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.contact-form__hint {
+  margin: 0;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.field label {
+  font-weight: 600;
+  color: #0b1220;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.4rem;
+  color: #0b1220;
+  background: #f8fafc;
+}
+
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.field__error {
+  min-height: 1.1rem;
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.contact-form__actions button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.45rem;
+  border: 1px solid #0b1220;
+  color: #ffffff;
+  background: #0b1220;
+  cursor: pointer;
+}
+
+.contact-form__actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.contact-form__actions .secondary {
+  color: #0b1220;
+  background: transparent;
+  border-color: #cbd5e1;
+}
+
+.contact-form__success {
+  min-height: 1.25rem;
+  margin: 0;
+  color: #166534;
+  font-weight: 600;
+}

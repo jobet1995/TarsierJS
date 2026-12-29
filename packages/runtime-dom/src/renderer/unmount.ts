@@ -1,14 +1,8 @@
-// Direct DOM unmount placeholder.
-// TODO(Phase 1): dispose the mounted ownership scope, remove reactive bindings,
-// and detach the nodes created by `mount`.
+// Direct DOM unmount helper.
 import type { DomContainer } from '../elements/element-types.js';
+import { unmountFromContainer } from './dom-renderer.js';
 
-/**
- * Unmounts whatever Tarsier.js tree is mounted in `container`.
- *
- * @throws Error until the Phase 1 renderer is implemented.
- */
+/** Unmounts whatever Tarsier.js tree is mounted in `container`. */
 export function unmount(container: DomContainer): void {
-  void container;
-  throw new Error('@tarsier/runtime-dom: unmount() is not implemented yet.');
+  unmountFromContainer(container);
 }

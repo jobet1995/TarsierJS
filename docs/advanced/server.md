@@ -4,42 +4,62 @@ title: Server & API routes
 
 # Server & API routes
 
-::: warning Status: placeholder (Phase 5)
-`@tarsier/server` is a typed placeholder package. Every function on this page throws
-"not implemented".
-:::
+`@tarsier/server` provides a platform-neutral server layer for **REST API routes**, **GraphQL
+endpoint handling**, **middleware**, and a fallback handler for page rendering. Host runtimes adapt
+their native request/response objects to the normalized `ApiRequest` / `ApiResponse` shapes.
 
-Tarsier.js includes a platform-neutral server layer for **REST API routes**, **GraphQL endpoint
-handling**, **middleware**, and a fallback handler for page rendering. Host runtimes adapt their
-native request/response objects to the normalized `ApiRequest` / `ApiResponse` shapes.
-
-## Planned usage
+## Usage
 
 ```ts
 import { createGraphQLHandler, createRestRouter, createServer } from '@tarsier/server';
+import type { ApiHandler, ApiRequest } from '@tarsier/server';
 
-// Planned usage — every function currently throws "not implemented".
-const rest = createRestRouter([{ method: 'GET', path: '/api/posts/:slug', handler: getPost }]);
-const graphql = createGraphQLHandler({ schema });
+const rest = createRestRouter([
+  {
+    method: 'GET',
+    path: '/api/posts/:slug',
+    handler: async ({ params }) => ({
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+      body: { slug: params.slug },
+    }),
+  },
+]);
+
+// Provide a schema from your preferred GraphQL library as a callable or { execute }.
+const graphql = createGraphQLHandler({
+  schema: async (request) => executeGraphQL(request),
+});
+
+const fallback: ApiHandler = (request: ApiRequest) => ({
+  status: 200,
+  headers: { 'content-type': 'text/html; charset=utf-8' },
+  body: '<!doctype html><div id="root"></div>',
+});
 
 const server = createServer({
   rest: [rest],
   graphql: [graphql],
   middleware: [],
-  fallback: renderPage,
+  fallback,
 });
 
-const response = await server.handle(request);
+const response = await server.handle({
+  method: 'GET',
+  path: '/api/posts/hello-tarsier',
+  headers: {},
+  query: {},
+});
 ```
 
-## Existing exports
+## Exports
 
-| Export                 | Kind     | Current state        |
-| ---------------------- | -------- | -------------------- |
-| `createRestRouter`     | function | Placeholder (throws) |
-| `createGraphQLHandler` | function | Placeholder (throws) |
-| `composeMiddleware`    | function | Placeholder (throws) |
-| `createServer`         | function | Placeholder (throws) |
+| Export                 | Kind     | Description                                                                    |
+| ---------------------- | -------- | ------------------------------------------------------------------------------ |
+| `createRestRouter`     | function | Method/path matching, `:param` extraction, async handlers; `null` if unmatched |
+| `createGraphQLHandler` | function | GET/POST GraphQL handling with callable or `{ execute }` schema                |
+| `composeMiddleware`    | function | Ordered middleware composition with short-circuiting                           |
+| `createServer`         | function | Middleware → REST → GraphQL → fallback resolution with 404/500 handling        |
 
 Types: `ApiRequest`, `ApiResponse`, `ApiHandler`, `HeaderMap`, `HttpMethod`, `RestRoute`,
 `RestRouter`, `RouteContext`, `RouteHandler`, `RouteParams`, `GraphQLHandler`,
@@ -47,22 +67,30 @@ Types: `ApiRequest`, `ApiResponse`, `ApiHandler`, `HeaderMap`, `HttpMethod`, `Re
 
 ## Design notes
 
-- **Platform-neutral:** the package omits `DOM` and Node types. Host adapters (Node, serverless,
-  edge) are planned and will translate native requests into `ApiRequest`.
+- **Platform-neutral:** the package omits `DOM` and Node types. Host adapters translate native
+  requests into `ApiRequest`.
 - **REST:** routes match an HTTP method and path, extracting named parameters from `:param`
-  segments. Unmatched requests return `null` from the router so the server can try the next
-  handler.
-- **GraphQL:** `GraphQLHandlerOptions.schema` is typed as `unknown` because no GraphQL
-  implementation is bundled or chosen yet.
-- **Resolution order (planned):** middleware → REST routers → GraphQL handlers → fallback; 404
-  when nothing matches, consistent 500 responses for thrown errors.
-- **Full-stack integrations:** `fallback` is intended for `@tarsier/server-renderer`, routes can
-  read content from `@tarsier/content`, and handlers can share request/response conventions with
+  segments. Unmatched requests return `null` from the router so the server can try the next handler.
+- **GraphQL:** `GraphQLHandlerOptions.schema` is typed as `unknown`; pass a callable executor or an
+  object with `execute` from your GraphQL library. No GraphQL runtime is bundled.
+- **Resolution order:** middleware → REST routers → GraphQL handlers → fallback; `404` when nothing
+  matches, consistent `500` responses for thrown errors.
+- **Full-stack integrations:** `fallback` works with `@tarsier/server-renderer`, routes can read
+  content from `@tarsier/content`, and handlers share request/response conventions with
   `@tarsier/data`.
 
-## TODO
+## Host adapters
 
-- [ ] Implement `createRestRouter`, `createGraphQLHandler`, `composeMiddleware`, and `createServer`
-      (Phase 5).
-- [ ] Choose the GraphQL implementation and replace the `unknown` schema type.
-- [ ] Add host adapters (Node, serverless, edge) and SSR/content integration.
+- **`@tarsier/adapters/node`** — `toNodeHandler(server)` reads `node:http` incoming requests
+  (including JSON, form, and text bodies) and writes status, headers, and response bodies.
+- **`@tarsier/adapters/fetch`** — `toFetchHandler(server)` accepts a standard `Request` and returns a
+  `Response`, suitable for edge/serverless Fetch runtimes.
+
+The adapters package has no root entry point, so host-specific code stays split by subpath.
+
+## Page rendering and content
+
+For server-rendered pages, render a component with `renderToString` or `renderToStream` from
+`@tarsier/server-renderer`, load `.trm` content with `@tarsier/content`, and return the HTML from a
+route or fallback handler. See [Content & CMS](/advanced/content) and
+[File types](/guide/file-types).

@@ -5,8 +5,8 @@ title: Ecosystem modules
 # Ecosystem modules
 
 Optional first-party modules complete the framework beyond the core stack. Every module is a small,
-independent ESM package — install only what the application uses. All of them are **Phase 5–6
-placeholders** today: every runtime export throws "not implemented".
+independent ESM package — install only what the application uses. All modules are implemented and
+covered by tests; packages remain `0.0.0` and are not yet published to npm.
 
 See the [Capability map](/guide/capabilities) for the full inventory of exports and phases.
 
@@ -15,9 +15,11 @@ See the [Capability map](/guide/capabilities) for the full inventory of exports 
 ### `@tarsier/auth`
 
 Sessions, password hashing, and OAuth providers. Storage is injected through `SessionStore`, so no
-database driver is bundled. Planned exports: `createAuth`, `defineOAuthProvider`, plus `Session`,
-`SessionStore`, `PasswordHasher`, `OAuthProvider` types. Platform-neutral; cookie/CSRF helpers will
-integrate with `@tarsier/server` middleware.
+database driver is bundled. `createAuth` manages session login/lookup/logout and expiry, delegates
+password hashing to an injected `PasswordHasher` (with a platform-neutral Web Crypto PBKDF2-SHA256
+default), and `defineOAuthProvider` builds authorization URLs with state and PKCE S256 parameters
+and exchanges codes for tokens using injected or global `fetch`. Cookie/CSRF helpers can be added as
+server middleware wrappers.
 
 ### `@tarsier/store`
 
@@ -29,8 +31,8 @@ boilerplate — derived values use `createMemo`; create stores per request durin
 
 Reactive realtime clients backed by `@tarsier/reactivity` status accessors:
 `createRealtimeClient({ url })` for channel-based WebSocket messaging with reconnects, and
-`createEventStream({ url })` for Server-Sent Events. Platform-neutral types; runtime bindings are
-resolved once implemented.
+`createEventStream({ url })` for Server-Sent Events (including multi-line data and `Last-Event-ID`).
+Both keep platform-neutral types with injectable runtime bindings for tests/SSR.
 
 ### `@tarsier/config`
 
@@ -43,8 +45,8 @@ package never reads `process.env` directly and never leaks private keys to the c
 ### `@tarsier/ui`
 
 Headless, unstyled, accessible primitives: `Dialog`, `Menu`, `Tabs`, `Tooltip`, and `Switch`. They
-ship behavior and ARIA/keyboard wiring, not visuals — style them with your CSS or `.trs` `@style`.
-Built for direct DOM updates through `@tarsier/runtime-dom`.
+ship behavior, ARIA attributes, and keyboard wiring, not visuals — style them with your CSS or
+`.trs` `@style`. Built for direct DOM updates through `@tarsier/runtime-dom`.
 
 ### `@tarsier/motion`
 
@@ -55,14 +57,15 @@ transition finishes. CSS-first (no JavaScript animation loop by default) and res
 ### `@tarsier/image`
 
 `Image` renders responsive, layout-shift-safe images (required `alt`, intrinsic dimensions, lazy by
-default, `priority` opt-in). `optimizeImage` generates content-hashed AVIF/WebP/legacy variants at
-build time — no runtime image service or CDN required.
+default, `priority` opt-in). `optimizeImage` plans content-hashed AVIF/WebP/legacy variants at build
+time — no runtime image service or CDN required.
 
 ### `@tarsier/pwa`
 
-`defineManifest` for the Web App Manifest, `generateServiceWorker` for precaching/runtime caching
-at build time, and `registerServiceWorker` for browser registration (SSR-safe no-op). Offline and
-navigation fallbacks are configurable.
+`defineManifest` validates and normalizes the Web App Manifest, `generateServiceWorker` creates
+precaching/runtime caching source with cache-first, network-first, and stale-while-revalidate rules
+plus offline/navigation fallbacks, and `registerServiceWorker` registers it in browsers (SSR-safe
+no-op) and returns an unregister/cleanup function.
 
 ### `@tarsier/adapters`
 
@@ -77,23 +80,24 @@ The package has no root entry point, so Node code never bundles Fetch-specific p
 
 Editor-tooling facade (`createLanguageServer`) for `.trs`, `.trx`, `.trm`, and `.trc` files and
 Tarsier.js projects: diagnostics from `@tarsier/compiler`, completions, go-to-definition, and
-document symbols. An LSP transport and the LSP client will wrap this facade once the format is
-stable.
+document symbols. An LSP transport and the LSP client are still planned.
 
-The declarative VS Code extension in `editors/vscode` is already in place for the basics. It
-registers all four Tarsier file types — `.trs` (`tarsier`), `.trx` (`tarsier-tsx`), `.trm`
-(`tarsier-markdown`), and `.trc` (`tarsier-config`) — and gives each the **Tarsier logo as its file
-icon** via `contributes.languages[].icon`, plus a **Tarsier Icons** file icon theme for themes that
-don't fall back to language icons. Each type has its own grammar: `source.tarsier` (`.trs` layout,
-`@style` directive, Tarsier imports; embeds TSX + CSS), `source.trx` (Tarsier modules; embeds
-TSX), `source.trm` (Tarsier Markdown: YAML frontmatter + Markdown), and `source.trc` (Tarsier
-config; embeds TS). `tarsier.injection` adds Tarsier import scopes to `source.ts`/`source.tsx` so
-plain TypeScript/TSX files keep their built-in syntax. It contains no runtime code yet — see
-`editors/vscode/README.md` for install steps.
+The declarative VS Code extension in `editors/vscode` registers all four Tarsier file types — `.trs`
+(`tarsier`), `.trx` (`tarsier-tsx`), `.trm` (`tarsier-markdown`), and `.trc` (`tarsier-config`) —
+and gives each its **own Tarsier family logo as its file icon** via `contributes.languages[].icon`
+(`.trs` amber `<>`, `.trx` sky-blue `{}`, `.trm` mint `#`, `.trc` violet sliders), plus a
+**Tarsier Icons** file icon theme mapping each extension to its own logo for themes that don't fall
+back to language icons. Each type has its own grammar: `source.tarsier` (`.trs` layout and `@style`
+directive; embeds TSX + CSS), `source.trx` (Tarsier modules; embeds TSX), `source.trm` (Tarsier
+Markdown: YAML frontmatter + Markdown), and `source.trc` (Tarsier config; embeds TS). Import and
+re-export specifiers get Tarsier scopes from `tarsier.injection` and `tarsier.export-injection`,
+which are injected into `source.ts`, `source.tsx`, `source.tarsier`, `source.trx`, and
+`source.trc` — so plain TypeScript/TSX files keep their built-in syntax. The extension itself
+contains no runtime code (no LSP client yet) — see `editors/vscode/README.md` for install steps.
 
 ## Content search (inside `@tarsier/content`)
 
-`buildSearchIndex(content, options)` builds a deterministic full-text index over loaded Markdown
-entries (title, headings, tags, body) with `search(query, limit)` returning ranked
-`SearchResult`s and excerpts. It is designed to run at build time and be queried in the browser.
-See [Content & CMS](/advanced/content).
+`await buildSearchIndex(content, options)` builds a deterministic full-text index over loaded
+Markdown entries (title, headings, tags, body) with `search(query, limit)` returning ranked
+`SearchResult`s and excerpts; `restoreSearchIndex()` restores a serialized index synchronously. It
+can run at build time and be queried in the browser. See [Content & CMS](/advanced/content).

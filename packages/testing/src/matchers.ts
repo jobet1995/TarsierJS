@@ -1,8 +1,8 @@
-// Custom test matchers placeholder.
+// Custom matcher type declarations.
 //
-// TODO(Phase 3): register these matchers with Vitest's `expect.extend` once the
-// runtime can produce mountable DOM output. Vitest is intentionally not
-// imported yet, so this package carries no unused peer dependency.
+// Vitest is intentionally not imported so this package carries no runtime or
+// peer dependency on it; the interface describes matchers for consumers that
+// register them with `expect.extend`.
 
 /**
  * Custom matcher names Tarsier.js plans to add to Vitest's `expect`.

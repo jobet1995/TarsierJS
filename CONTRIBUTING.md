@@ -6,9 +6,9 @@ forms, i18n, document head management, server API routes, auth, stores, realtime
 UI, motion, images, PWA, host adapters, editor tooling, CLI, devtools, testing, and server-side
 rendering with hydration.
 
-The project is in its initial scaffolding phase: the monorepo structure, configuration, and
-placeholder modules are in place, and the next step is implementing the Phase 1 foundation
-packages. Contributions that follow the rules below are welcome.
+All six development phases are implemented in this workspace and covered by unit, integration, and
+type tests. Packages remain at version `0.0.0` and are not published yet. Contributions that follow
+the rules below are welcome.
 
 By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
@@ -16,7 +16,9 @@ By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md
 
 - Node.js `^22.22.0 || ^24.0.0 || >=26.0.0`
 - npm `>=10.9.3`
-- Use **npm** only. Do not add pnpm, Yarn, or Bun lockfiles, and do not add Docker configuration.
+- Use **npm** only for this repository (one `package-lock.json`). Do not add pnpm, Yarn, or Bun
+  lockfiles, and do not add Docker configuration. Published `@tarsier/*` packages remain installable
+  with npm, pnpm, Yarn, Bun, and Deno (`npm:` specifiers).
 
 ## Getting started
 
@@ -33,9 +35,9 @@ npm run format:check
 into `node_modules/@tarsier/*`; internal dependencies use the `"*"` range, which npm resolves to the
 local workspace package.
 
-## Development priorities
+## Package layers
 
-Do not start later-phase features before the foundation exists:
+The packages are organised into six implemented layers:
 
 1. **Phase 1 — Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
 2. **Phase 2 — Compilation:** `@tarsier/compiler`
@@ -47,6 +49,9 @@ Do not start later-phase features before the foundation exists:
    `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`
 6. **Phase 6 — Ecosystem & platform:** `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`,
    `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`
+
+Keep the dependency direction from the [README](./README.md) architecture graph: lower layers must
+never import higher-level packages.
 
 ## Repository conventions
 
@@ -63,15 +68,15 @@ Do not start later-phase features before the foundation exists:
 - Do not use `any` in public APIs. Use `unknown` when the type is not known.
 - Keep comments useful: a short file-level comment explaining each module's responsibility.
 
-### Placeholders must fail loudly
+### Unimplemented paths must fail loudly
 
-- Unimplemented functions throw an `Error` whose message names the package and function, for
-  example `@tarsier/reactivity: createSignal() is not implemented yet.`
-- Never return fake data, silently do nothing, or claim success when a feature is not implemented.
-- Tests for scaffold behaviour assert that placeholders throw; planned behaviour is recorded with
-  `it.todo(...)` until it is implemented.
+- Do not return fake data, silently do nothing, or claim success when behaviour is not implemented.
+- Document planned work explicitly (in package READMEs, docs pages, and the root README) and use
+  `it.todo(...)` for unimplemented test plans instead of pretending a feature works.
+- Errors from public APIs should include the package and operation, for example
+  `@tarsier/forms: unknown field "email".`
 - Scripts in `scripts/` throw until they do real work. Release automation stays disabled until the
-  packages are publishable.
+  packages are publishable, and packages remain at `0.0.0` until the first release.
 
 ### Architecture rules
 
@@ -111,8 +116,10 @@ Do not start later-phase features before the foundation exists:
 - Runtime entry points are `@tarsier/core/jsx-runtime` and `@tarsier/core/jsx-dev-runtime`.
 - The `JSX` namespace is module-scoped and exported from the runtime modules. Do not add `any` to
   public JSX types.
-- Do not claim JSX expressions are reactive until the compiler and runtime implement and test that
-  behaviour.
+- With `@tarsier/compiler/vite`, dynamic intrinsic attributes and children in `.trs`, `.trx`, and
+  `.tsx` files compile into fine-grained reactive thunks. Dynamic component props and child
+  components re-render their subtree. Keep this distinction accurate in docs and tests — plain JSX
+  without the compiler re-renders components but does not auto-wrap expressions in thunks.
 
 ### Single-file components
 
@@ -125,8 +132,8 @@ Do not start later-phase features before the foundation exists:
   everything after it is CSS.
 - Use `.trs` when a component benefits from co-located scoped styles (PascalCase filenames, for
   example `Counter.trs`) and `.tsx` for plain JSX components.
-- Do not claim `.trs` support until `parseSfc`/`compileSfc` and the Vite plugin are implemented
-  and tested.
+- `.trs` compilation lives in `@tarsier/compiler` (`parseSfc`/`compileSfc`) and the Vite plugin.
+  Add tests for parser, scoped CSS, reactive transform, and Vite integration changes.
 
 ### Tests and type tests
 
@@ -140,8 +147,9 @@ Do not start later-phase features before the foundation exists:
 - `npm test` builds packages first because integration and type tests import the built `dist/`
   entry points. No real network calls or repository writes in tests: stub `fetch` and use temporary
   directories for filesystem tests.
-- Add tests with every behaviour change. Replace `it.todo` entries with real assertions as features
-  land, and keep the negative placeholder tests only while a placeholder still exists.
+- Add tests with every behaviour change, following the plans in `tests/e2e/README.md` and
+  `tests/benchmarks/README.md` when those suites are added. Use `it.todo` only for genuinely
+  unimplemented planned behaviour.
 
 ### Formatting and linting
 
@@ -160,19 +168,19 @@ change a package in a way that should affect its released version, add a changes
 npm run changeset
 ```
 
-Packages are currently `0.0.0` placeholders and the release workflow is disabled; changesets are
-still recorded so the first real release has accurate notes. Private examples are not published.
+Packages are currently `0.0.0` and unpublished, and the release workflow is disabled; changesets are
+still recorded so the first release has accurate notes. Private examples are not published.
 
 ## Pull request checklist
 
-- [ ] The change belongs to the current phase priority (or fixes scaffolding/tooling).
+- [ ] The change respects the package dependency graph and architecture rules.
 - [ ] `npm run build`, `npm run typecheck`, `npm test`, `npm run lint`, and `npm run format:check`
       pass.
 - [ ] No dependency cycles or architecture-rule violations were introduced.
-- [ ] Unimplemented paths throw clear errors; no fake success behaviour was added.
+- [ ] Unimplemented paths fail clearly; no fake success behaviour was added.
 - [ ] Public API types contain no `any`.
-- [ ] Documentation (package README, docs page) is updated and does not describe unimplemented
-      features as working.
+- [ ] Documentation (package README, docs page) is updated and does not describe planned work as
+      implemented.
 - [ ] A changeset was added when a publishable package changed.
 
 ## Reporting issues

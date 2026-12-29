@@ -1,0 +1,54 @@
+export interface StatCardProps {
+  readonly label: string;
+  readonly value: () => string;
+  readonly tone?: 'amber' | 'sky' | 'mint' | 'violet';
+}
+
+export default function StatCard(props: StatCardProps) {
+  return (
+    <article class={`card ${props.tone ?? 'amber'}`}>
+      <h2>{props.label}</h2>
+      <output data-testid={`stat-${props.label.toLowerCase().replace(/\s+/g, '-')}`}>
+        {props.value()}
+      </output>
+    </article>
+  );
+}
+
+@style
+.card {
+  padding: 1rem 1.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.card output {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0b1220;
+}
+
+.card.amber {
+  border-top: 4px solid #f59e0b;
+}
+
+.card.sky {
+  border-top: 4px solid #38bdf8;
+}
+
+.card.mint {
+  border-top: 4px solid #34d399;
+}
+
+.card.violet {
+  border-top: 4px solid #a78bfa;
+}

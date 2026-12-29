@@ -5,67 +5,61 @@ title: Guide
 # Tarsier.js Guide
 
 Tarsier.js is a TypeScript-first **full-stack framework** inspired by the Philippine tarsier: small,
-alert, and quick to react. It is designed to cover the whole application stack:
+alert, and quick to react. It covers the whole application stack:
 
-- **Browser UI:** fine-grained reactivity and direct DOM rendering. Instead of diffing a virtual
-  DOM tree, each DOM binding is meant to subscribe to the exact state it reads so only affected
-  nodes update.
-- **Compilation:** JSX and TypeScript transforms built on the TypeScript compiler API, with a Vite
-  plugin.
+- **Browser UI:** fine-grained reactivity and direct DOM rendering. Bindings subscribe to the exact
+  signals they read and update only the affected nodes, without a virtual DOM.
+- **Compilation:** JSX and TypeScript transforms built on the TypeScript compiler API, reactive
+  JSX bindings for `.trs`/`.trx`/`.tsx`, and a Vite plugin.
 - **Routing:** client-side routing with route matching, guards, history integration, and navigation
   components.
-- **Content (CMS):** CMS-like content collections built from Markdown files with frontmatter,
-  schemas, and typed queries.
+- **Content (CMS):** CMS-like content collections built from `.trm`/Markdown files with frontmatter,
+  schemas, typed queries, Markdown compilation, and a search index.
 - **Data:** typed clients for REST endpoints and GraphQL APIs with a shared request cache.
-- **Forms & i18n:** typed form state with validation, and reactive message catalogs with
+- **Forms & i18n:** typed form state with sync/async validation, and reactive message catalogs with
   interpolation.
 - **Head & SEO:** document head descriptor management with server-side rendering support.
-- **Server API:** platform-neutral REST routes, GraphQL endpoint handling, and middleware.
+- **Server API:** platform-neutral REST routes, GraphQL endpoint handling, middleware, and Node/Fetch
+  host adapters.
 - **Ecosystem modules:** authentication, global stores, realtime, typed config, headless UI
   primitives, motion, images, PWA, host adapters, and a language-server foundation.
-- **Tooling:** a project CLI, devtools, and testing utilities.
+- **Tooling:** a project CLI, devtools, testing utilities, and a declarative VS Code extension.
 - **Server:** platform-neutral server-side rendering (string and streaming) with hydration.
-
-Every layer is scaffolded as placeholders today; nothing is implemented yet.
-
-::: warning Not implemented yet
-This guide describes the intended project and the current scaffold. No runtime, compiler, router,
-content, data, forms, i18n, head, server, auth, store, realtime, config, UI, motion, image, PWA,
-adapters, language server, SSR, devtools, or CLI functionality exists yet — in the browser or on
-the server.
-:::
 
 ## Project status
 
-| Area              | Package                    | Phase | Status             |
-| ----------------- | -------------------------- | ----- | ------------------ |
-| Reactivity        | `@tarsier/reactivity`      | 1     | Placeholder throws |
-| Core APIs and JSX | `@tarsier/core`            | 1     | Placeholder throws |
-| Browser renderer  | `@tarsier/runtime-dom`     | 1     | Placeholder throws |
-| Compiler          | `@tarsier/compiler`        | 2     | Placeholder throws |
-| Testing utilities | `@tarsier/testing`         | 3     | Placeholder throws |
-| Router            | `@tarsier/router`          | 3     | Placeholder throws |
-| CLI               | `@tarsier/cli`             | 3     | Placeholder binary |
-| Devtools          | `@tarsier/devtools`        | 3     | Placeholder throws |
-| Server renderer   | `@tarsier/server-renderer` | 4     | Placeholder throws |
-| Content (CMS)     | `@tarsier/content`         | 4     | Placeholder throws |
-| Data (REST & GQL) | `@tarsier/data`            | 4     | Placeholder throws |
-| Forms             | `@tarsier/forms`           | 5     | Placeholder throws |
-| i18n              | `@tarsier/i18n`            | 5     | Placeholder throws |
-| Head & SEO        | `@tarsier/head`            | 5     | Placeholder throws |
-| Server API routes | `@tarsier/server`          | 5     | Placeholder throws |
-| Auth              | `@tarsier/auth`            | 5     | Placeholder throws |
-| Store             | `@tarsier/store`           | 5     | Placeholder throws |
-| Realtime          | `@tarsier/realtime`        | 5     | Placeholder throws |
-| Config            | `@tarsier/config`          | 5     | Placeholder throws |
-| UI primitives     | `@tarsier/ui`              | 6     | Placeholder throws |
-| Motion            | `@tarsier/motion`          | 6     | Placeholder throws |
-| Image             | `@tarsier/image`           | 6     | Placeholder throws |
-| PWA               | `@tarsier/pwa`             | 6     | Placeholder throws |
-| Host adapters     | `@tarsier/adapters`        | 6     | Placeholder throws |
-| Language server   | `@tarsier/language-server` | 6     | Placeholder throws |
+All six phases are implemented and covered by automated tests. Packages remain `0.0.0` and are not
+yet published to npm.
 
-## Development priorities
+| Area                  | Package                    | Phase | Status      |
+| --------------------- | -------------------------- | ----- | ----------- |
+| Reactivity            | `@tarsier/reactivity`      | 1     | Implemented |
+| Core APIs and JSX     | `@tarsier/core`            | 1     | Implemented |
+| Browser renderer      | `@tarsier/runtime-dom`     | 1     | Implemented |
+| Compiler              | `@tarsier/compiler`        | 2     | Implemented |
+| Testing utilities     | `@tarsier/testing`         | 3     | Implemented |
+| Router                | `@tarsier/router`          | 3     | Implemented |
+| CLI                   | `@tarsier/cli`             | 3     | Implemented |
+| Devtools              | `@tarsier/devtools`        | 3     | Implemented |
+| Server renderer       | `@tarsier/server-renderer` | 4     | Implemented |
+| Content (CMS)         | `@tarsier/content`         | 4     | Implemented |
+| Data (REST & GraphQL) | `@tarsier/data`            | 4     | Implemented |
+| Forms                 | `@tarsier/forms`           | 5     | Implemented |
+| i18n                  | `@tarsier/i18n`            | 5     | Implemented |
+| Head & SEO            | `@tarsier/head`            | 5     | Implemented |
+| Server API routes     | `@tarsier/server`          | 5     | Implemented |
+| Auth                  | `@tarsier/auth`            | 5     | Implemented |
+| Store                 | `@tarsier/store`           | 5     | Implemented |
+| Realtime              | `@tarsier/realtime`        | 5     | Implemented |
+| Config                | `@tarsier/config`          | 5     | Implemented |
+| UI primitives         | `@tarsier/ui`              | 6     | Implemented |
+| Motion                | `@tarsier/motion`          | 6     | Implemented |
+| Image                 | `@tarsier/image`           | 6     | Implemented |
+| PWA                   | `@tarsier/pwa`             | 6     | Implemented |
+| Host adapters         | `@tarsier/adapters`        | 6     | Implemented |
+| Language server       | `@tarsier/language-server` | 6     | Implemented |
+
+## Phase overview
 
 1. **Phase 1 — Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
 2. **Phase 2 — Compilation:** `@tarsier/compiler`
@@ -82,4 +76,7 @@ the server.
 
 - [Installation](/guide/installation)
 - [Quick start](/guide/quick-start)
+- [File types](/guide/file-types)
 - [Project structure](/guide/project-structure)
+- [Capability map](/guide/capabilities)
+- [Testing](/guide/testing)

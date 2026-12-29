@@ -1,0 +1,16 @@
+export default function Home() {
+  return (
+    <section class="page">
+      <h2>Home</h2>
+      <p>This page is rendered by the router when the current path is `/`.</p>
+    </section>
+  );
+}
+
+@style
+.page {
+  padding: 1rem 1.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+}

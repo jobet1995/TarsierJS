@@ -1,5 +1,3 @@
-// Internal effect scheduler placeholder.
-// TODO(Phase 1): implement deterministic effect scheduling, deduplication, and
-// flushing. `batch()` is the only scheduler-facing public API at this stage;
-// nothing from this module is exported from the package entry point yet.
+﻿// Reserved module for internal scheduler helpers.
+// Batch scheduling is implemented in the reactive engine and `batch.ts`.
 export {};

@@ -24,7 +24,7 @@ export interface PasswordHasher {
 /** Options for `createAuth`. */
 export interface AuthOptions {
   readonly sessions: SessionStore;
-  /** Defaults to a platform-neutral scrypt-based hasher once implemented. */
+  /** Defaults to a platform-neutral Web Crypto PBKDF2-SHA256 hasher. */
   readonly hasher?: PasswordHasher;
   /** Session lifetime in seconds. */
   readonly sessionMaxAgeSeconds?: number;

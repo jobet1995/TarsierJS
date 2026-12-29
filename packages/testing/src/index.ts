@@ -1,8 +1,6 @@
 // Public entry point for @tarsier/testing.
 //
-// Phase 3 priority: implement component and application testing helpers.
-// Every runtime export below is a placeholder that throws a "not implemented"
-// error.
+// Component and application testing helpers for Happy DOM environments.
 export { render } from './render.js';
 export type { RenderOptions, RenderResult } from './render.js';
 export { cleanup } from './cleanup.js';

@@ -1,18 +1,95 @@
-// CMS example shell.
-// TODO(Phase 4): load the Markdown collections in `content/` with
-// `@tarsier/content`, query them with `getCollection`, and combine them with
-// live REST or GraphQL data loaded through `@tarsier/data`.
+// CMS example: `.trm` collections parsed, validated, compiled, and searched
+// with @tarsier/content, then rendered through fine-grained Tarsier bindings.
 import type { JSX } from '@tarsier/core/jsx-runtime';
+import { createMemo, createSignal } from '@tarsier/reactivity';
+import MarkdownBody from './components/MarkdownBody.trs';
+import PostCard from './components/PostCard.trs';
+import { aboutPage, authorName, posts, searchPosts } from './content';
 
 export function App(): JSX.Element {
+  const [selectedSlug, setSelectedSlug] = createSignal(posts[0]?.slug ?? '');
+  const [query, setQuery] = createSignal('');
+
+  const selectedPost = createMemo(
+    () => posts.find((post) => post.slug === selectedSlug()) ?? posts[0] ?? null,
+  );
+  const results = createMemo(() => {
+    const trimmed = query().trim();
+    return trimmed.length === 0 ? [] : searchPosts(trimmed, 5);
+  });
+  const searching = (): boolean => query().trim().length > 0;
+
+  const openPost = (slug: string): void => {
+    setSelectedSlug(slug);
+    setQuery('');
+  };
+
   return (
-    <main>
-      <h1>CMS Example</h1>
-      <p>See changes. React instantly.</p>
-      <p>
-        TODO: this example will render Markdown posts and pages from the content folder and enrich
-        them with REST and GraphQL data.
-      </p>
+    <main class="cms">
+      <header class="cms__header">
+        <p class="cms__eyebrow">CMS example</p>
+        <h1>Content collections from .trm files</h1>
+        <p>
+          Parsed with <code>@tarsier/content</code>, compiled from Markdown, and searched through a
+          build-time index.
+        </p>
+        <label class="search">
+          <span>Search posts</span>
+          <input
+            type="search"
+            placeholder="Try “reactivity” or “components”"
+            value={query()}
+            onInput={(event) => setQuery((event.target as HTMLInputElement).value)}
+          />
+        </label>
+        {searching() ? (
+          <div class="search-results">
+            <p class="search-results__count">
+              {results().length === 0
+                ? 'No matching posts.'
+                : `${results().length} matching post(s)`}
+            </p>
+            <ul>
+              {results().map((result) => (
+                <li>
+                  <button type="button" onClick={() => openPost(result.document.slug)}>
+                    <strong>{result.document.title}</strong>
+                    <span>{result.excerpt}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </header>
+
+      <div class="cms__layout">
+        <section class="cms__list" aria-label="Posts">
+          <h2>Posts</h2>
+          {posts.map((post) => (
+            <PostCard post={post} author={authorName(post.data.author)} onOpen={openPost} />
+          ))}
+        </section>
+
+        <article class="cms__post">
+          {selectedPost() !== null ? (
+            <>
+              <p class="cms__post-meta">
+                {selectedPost()?.data.date} · {authorName(selectedPost()?.data.author ?? '')}
+              </p>
+              <MarkdownBody html={selectedPost()?.html ?? ''} />
+            </>
+          ) : (
+            <p>No published posts yet.</p>
+          )}
+        </article>
+      </div>
+
+      {aboutPage !== null ? (
+        <footer class="cms__about">
+          <MarkdownBody html={aboutPage.html} />
+        </footer>
+      ) : null}
     </main>
   );
 }

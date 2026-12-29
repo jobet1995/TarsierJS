@@ -13,8 +13,8 @@ export interface ConfigDefinition<TConfig extends object> {
 
 /** Typed configuration handle. */
 export interface RuntimeConfig<TConfig extends object> {
-  /** Returns the validated configuration. */
-  get(): TConfig;
+  /** Returns the validated configuration for `env` (or the configured env). */
+  get(env?: EnvRecord): TConfig;
   /** Returns only keys whose names start with the public prefix. */
   getPublic(env?: EnvRecord): Partial<TConfig>;
 }

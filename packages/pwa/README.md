@@ -1,52 +1,72 @@
 # @tarsier/pwa
 
-> Web app manifest, service worker generation, and offline support for Tarsier.js applications.
+> Web App Manifest validation, service worker generation, and browser registration for Tarsier.js.
 
-**Status:** scaffolding only (Phase 6 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `manifest/` — `defineManifest` and Web App Manifest types
-- `service-worker/` — `generateServiceWorker` and precache/runtime-caching options
-- `register/` — `registerServiceWorker` (browser registration)
+| Export                  | Description                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| `defineManifest`        | Validates and normalizes a Web App Manifest descriptor                       |
+| `generateServiceWorker` | Generates deterministic service worker source with precaching and strategies |
+| `registerServiceWorker` | Registers the worker in browsers (SSR-safe no-op) and returns a disposer     |
+
+Types: `WebManifest`, `ManifestIcon`, `ManifestDisplay`, `ServiceWorkerOptions`, `CachingStrategy`,
+`RuntimeCachingRule`, `RegisterServiceWorkerOptions`.
+
+## Usage
 
 ```ts
 import { defineManifest, generateServiceWorker, registerServiceWorker } from '@tarsier/pwa';
 
-// Planned usage — every function currently throws "not implemented".
 const manifest = defineManifest({
-  name: 'Tarsier.js',
+  name: 'Tarsier App',
   shortName: 'Tarsier',
   startUrl: '/',
   display: 'standalone',
-  icons: [{ src: '/logo.svg', sizes: 'any', type: 'image/svg+xml' }],
+  themeColor: '#0f172a',
+  icons: [
+    { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
 });
 
-const workerSource = await generateServiceWorker({ offlineUrl: '/offline' });
-await registerServiceWorker({ scriptUrl: '/sw.js' });
+const workerSource = await generateServiceWorker({
+  globPatterns: ['**/*.{js,css,html}'],
+  navigateFallback: '/index.html',
+  offlineUrl: '/offline.html',
+  runtimeCaching: [
+    { pattern: '/api/', strategy: 'network-first', maxAgeSeconds: 300 },
+    { pattern: '/images/', strategy: 'stale-while-revalidate' },
+  ],
+});
+
+const unregister = await registerServiceWorker({ scriptUrl: '/sw.js', scope: '/' });
 ```
 
-## Existing exports
+## Behaviour
 
-| Export                  | Kind     | Current state        |
-| ----------------------- | -------- | -------------------- |
-| `defineManifest`        | function | Placeholder (throws) |
-| `generateServiceWorker` | function | Placeholder (throws) |
-| `registerServiceWorker` | function | Placeholder (throws) |
-
-## Design notes
-
-- Service worker generation runs at **build time** (CLI/Vite integration); registration is a browser
-  helper that must no-op during SSR and unsupported browsers.
-- Precaching, versioned caches, runtime caching rules (`cache-first`, `network-first`,
-  `stale-while-revalidate`), and offline navigation fallbacks are planned.
-- This is a browser-facing package (`DOM` library for registration types); manifest and service
-  worker generation do not rely on browser globals.
+- **`defineManifest`:** requires non-empty `name`, `shortName`/`short_name`,
+  `startUrl`/`start_url`, `display` (`fullscreen`, `standalone`, `minimal-ui`, `browser`), and a
+  non-empty `icons` array where each icon has `src` and valid `sizes` (`"any"` or
+  `<width>x<height>` entries). Optional `description`, `backgroundColor`/`background_color`, and
+  `themeColor`/`theme_color` are trimmed. Input is never mutated.
+- **`generateServiceWorker`:** returns source code for a service worker that versions caches with a
+  hash of the normalized options, precaches `/` plus static `globPatterns`, literal patterns,
+  `navigateFallback`, and `offlineUrl`, removes stale caches on activation, handles navigation
+  offline fallbacks, and applies runtime caching rules (`cache-first`, `network-first`,
+  `stale-while-revalidate`, optional `maxAgeSeconds`). It is deterministic — write the returned
+  string to your `sw.js` at build time or serve it from a dev endpoint.
+- **`registerServiceWorker`:** returns `Promise<() => void>`. In browsers with Service Worker
+  support it registers `scriptUrl` (default `/sw.js`) at `scope` (default `/`), dispatches a
+  `tarsier:sw-update` window event when a new worker installs while controlled, and returns an
+  idempotent disposer that removes listeners and unregisters. During SSR or without support it
+  resolves to a no-op disposer.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
@@ -56,4 +76,4 @@ npm test
 
 ## Dependencies
 
-- No runtime dependencies yet.
+No runtime dependencies.

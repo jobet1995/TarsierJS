@@ -21,21 +21,22 @@ complete application stack without copying the programming model of any other fr
 | **Platform-neutral core + thin adapters** | Core, compiler, content, data, forms, i18n, head, server, store, realtime, and auth logic avoid DOM/Node globals. Host-specific code lives in adapters (`@tarsier/runtime-dom`, `@tarsier/adapters/node`, `@tarsier/adapters/fetch`).    |
 | **Complete, but modular**                 | Every capability is its own small ESM package. Start with `@tarsier/reactivity` + `@tarsier/core` + `@tarsier/runtime-dom` and add routing, content, forms, auth, UI, PWA, and so on only when needed. Only the foundation is mandatory. |
 | **No hidden magic**                       | No decorators, no code-generation macros, no implicit file-system routing, no implicit env loading, and no `any` in public APIs. Files and functions do what their names say.                                                            |
-| **Honest by construction**                | Unimplemented APIs throw descriptive errors instead of returning fake data; documentation marks planned features as planned; tests either prove behaviour or are explicit `it.todo` plans.                                               |
+| **Honest by construction**                | APIs do not return fake data, documentation distinguishes implemented features from planned ones, and tests prove behavior rather than only asserting scaffolding.                                                                       |
 
 ## Compared with typical framework models
 
-| Concern               | Typical virtual-DOM frameworks  | Template-based SFC frameworks          | Tarsier.js                                                                                                                             |
-| --------------------- | ------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Update model          | Re-render + diff a VDOM tree    | Compiled template + reactivity         | Fine-grained signals + direct DOM bindings                                                                                             |
-| Markup                | JSX in `.jsx` / `.tsx`          | HTML-like template with directives     | JSX everywhere, including inside `.trs`                                                                                                |
-| Single-file component | Usually not provided            | `<template>` + `<script>` + `<style>`  | `.trs`: TS + JSX module, optional trailing `@style`                                                                                    |
-| Props                 | Runtime prop objects or macros  | `defineProps`-style macros             | Typed function parameters                                                                                                              |
-| Content               | Separate CMS or plugin          | Content module or external integration | Built-in Markdown collections + typed queries + search                                                                                 |
-| Data                  | Fetch/query library of choice   | `$fetch` / GraphQL modules             | Typed REST + GraphQL clients with shared request cache                                                                                 |
-| Server                | API routes tied to a host       | Server routes tied to a plugin         | Platform-neutral `@tarsier/server` + tiny Node/Fetch adapters                                                                          |
-| Extras                | Add-on libraries                | Provider ecosystem                     | Optional official modules: forms, i18n, head, auth, store, realtime, config, UI, motion, image, PWA, search, adapters, language server |
-| Styling               | CSS-in-JS or separate CSS files | Scoped `<style>` blocks                | Optional `@style` section in `.trs`, scoped by default                                                                                 |
+| Concern               | Typical virtual-DOM frameworks   | Template-based SFC frameworks                               | Tarsier.js                                                                                                                             |
+| --------------------- | -------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Update model          | Re-render + diff a VDOM tree     | Compiled template + reactivity                              | Fine-grained signals + direct DOM bindings                                                                                             |
+| Markup                | JSX in `.jsx` / `.tsx`           | HTML-like template with directives                          | JSX everywhere, including inside `.trs`                                                                                                |
+| Framework files       | Standard `.tsx` / `.jsx` / `.ts` | `.vue` components for Vue; standard `.ts` / `.js` otherwise | Tarsier family: `.trs` components, `.trx` modules, `.trm` content, `.trc` config                                                       |
+| Single-file component | Usually not provided             | `<template>` + `<script>` + `<style>`                       | `.trs`: TS + JSX module, optional trailing `@style`                                                                                    |
+| Props                 | Runtime prop objects or macros   | `defineProps`-style macros                                  | Typed function parameters                                                                                                              |
+| Content               | Separate CMS or plugin           | Content module or external integration                      | Built-in Markdown collections + typed queries + search                                                                                 |
+| Data                  | Fetch/query library of choice    | `$fetch` / GraphQL modules                                  | Typed REST + GraphQL clients with shared request cache                                                                                 |
+| Server                | API routes tied to a host        | Server routes tied to a plugin                              | Platform-neutral `@tarsier/server` + tiny Node/Fetch adapters                                                                          |
+| Extras                | Add-on libraries                 | Provider ecosystem                                          | Optional official modules: forms, i18n, head, auth, store, realtime, config, UI, motion, image, PWA, search, adapters, language server |
+| Styling               | CSS-in-JS or separate CSS files  | Scoped `<style>` blocks                                     | Optional `@style` section in `.trs`, scoped by default                                                                                 |
 
 ## Non-goals and boundaries
 
@@ -50,7 +51,7 @@ complete application stack without copying the programming model of any other fr
 
 ## Current reality
 
-All packages are still `0.0.0` scaffolds: runtime exports throw "not implemented" and the
-documentation labels every planned feature. This page describes the target design that the
-implementation must follow. See the [Capability map](/guide/capabilities) for the complete feature
-inventory.
+All six phases are implemented and covered by automated tests. Packages remain version `0.0.0` and
+are not yet published to npm; planned follow-ups include the LSP client, end-to-end/browser
+benchmarks, and direct `tarsier.config.trc` loading in the CLI. See the
+[Capability map](/guide/capabilities) for the complete feature inventory.

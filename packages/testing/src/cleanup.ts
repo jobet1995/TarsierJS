@@ -1,12 +1,63 @@
-// Cleanup helper placeholder.
-// TODO(Phase 3): keep a registry of trees mounted through `render` and unmount
-// all of them when `cleanup` runs.
+// Mount registry and cleanup for test renders.
+
+interface RenderRecord {
+  readonly container: Element;
+  readonly isDefault: boolean;
+  dispose(): void;
+}
+
+const records: RenderRecord[] = [];
+
+/** Registers a mounted render tree. Internal to @tarsier/testing. */
+export function registerRender(record: RenderRecord): void {
+  records.push(record);
+}
+
+/** Removes a render tree from the active registry. Internal to @tarsier/testing. */
+export function unregisterRender(record: RenderRecord): void {
+  const index = records.lastIndexOf(record);
+  if (index !== -1) records.splice(index, 1);
+}
+
+/** Returns the container for the most recent active render. Internal to @tarsier/testing. */
+export function getActiveContainer(): Element | null {
+  const record = records[records.length - 1];
+  return record === undefined ? null : record.container;
+}
 
 /**
- * Unmounts every tree rendered through `render` in the current test file.
+ * Unmounts every tree rendered through `render` in the current test file and
+ * removes default containers created by `render`.
  *
- * @throws Error until the Phase 3 testing utilities are implemented.
+ * Safe to call when nothing has been rendered.
  */
 export function cleanup(): void {
-  throw new Error('@tarsier/testing: cleanup() is not implemented yet.');
+  const pending = records.splice(0, records.length);
+  let firstError: unknown;
+  let hasError = false;
+
+  for (let index = pending.length - 1; index >= 0; index -= 1) {
+    const record = pending[index];
+    if (record === undefined) continue;
+    try {
+      record.dispose();
+    } catch (error) {
+      if (!hasError) {
+        hasError = true;
+        firstError = error;
+      }
+    }
+    if (record.isDefault && record.container.parentNode !== null) {
+      try {
+        record.container.parentNode.removeChild(record.container);
+      } catch (error) {
+        if (!hasError) {
+          hasError = true;
+          firstError = error;
+        }
+      }
+    }
+  }
+
+  if (hasError) throw firstError;
 }

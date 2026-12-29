@@ -40,8 +40,8 @@
           ".trs"
         ],
         "icon": {
-          "light": "./icons/tarsier.png",
-          "dark": "./icons/tarsier.png"
+          "light": "./icons/trs.png",
+          "dark": "./icons/trs.png"
         },
         "configuration": "./language-configuration.json"
       },
@@ -56,8 +56,8 @@
           ".trx"
         ],
         "icon": {
-          "light": "./icons/tarsier.png",
-          "dark": "./icons/tarsier.png"
+          "light": "./icons/trx.png",
+          "dark": "./icons/trx.png"
         },
         "configuration": "./language-configuration.json"
       },
@@ -72,8 +72,8 @@
           ".trm"
         ],
         "icon": {
-          "light": "./icons/tarsier.png",
-          "dark": "./icons/tarsier.png"
+          "light": "./icons/trm.png",
+          "dark": "./icons/trm.png"
         }
       },
       {
@@ -86,8 +86,8 @@
           ".trc"
         ],
         "icon": {
-          "light": "./icons/tarsier.png",
-          "dark": "./icons/tarsier.png"
+          "light": "./icons/trc.png",
+          "dark": "./icons/trc.png"
         },
         "configuration": "./language-configuration.json"
       }
@@ -118,7 +118,21 @@
         "path": "./syntaxes/tarsier.injection.tmLanguage.json",
         "injectTo": [
           "source.ts",
-          "source.tsx"
+          "source.tsx",
+          "source.tarsier",
+          "source.trx",
+          "source.trc"
+        ]
+      },
+      {
+        "scopeName": "tarsier.export-injection",
+        "path": "./syntaxes/tarsier-export-injection.tmLanguage.json",
+        "injectTo": [
+          "source.ts",
+          "source.tsx",
+          "source.tarsier",
+          "source.trx",
+          "source.trc"
         ]
       }
     ],

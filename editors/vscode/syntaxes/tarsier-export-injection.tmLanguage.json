@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Tarsier.js re-exports in TypeScript",
+  "scopeName": "tarsier.export-injection",
+  "injectionSelector": "L:meta.export -comment -string",
+  "patterns": [{ "include": "#tarsier-exports" }],
+  "repository": {
+    "tarsier-exports": {
+      "patterns": [
+        {
+          "name": "meta.export.tarsier",
+          "match": "(\\bfrom\\s+)(['\"])(@tarsier/[\\w@./-]+)(['\"])",
+          "captures": {
+            "1": { "name": "keyword.control.from.tarsier" },
+            "2": { "name": "punctuation.definition.string.begin.tarsier" },
+            "3": { "name": "string.quoted.tarsier support.module.tarsier" },
+            "4": { "name": "punctuation.definition.string.end.tarsier" }
+          }
+        },
+        {
+          "name": "meta.export.tarsier",
+          "match": "(\\bfrom\\s+)(['\"])([^'\"\\s]+\\.(?:trs|trx))(['\"])",
+          "captures": {
+            "1": { "name": "keyword.control.from.tarsier" },
+            "2": { "name": "punctuation.definition.string.begin.tarsier" },
+            "3": { "name": "string.quoted.tarsier support.module.tarsier-file" },
+            "4": { "name": "punctuation.definition.string.end.tarsier" }
+          }
+        }
+      ]
+    }
+  }
+}

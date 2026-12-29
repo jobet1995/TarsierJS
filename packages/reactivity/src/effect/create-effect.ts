@@ -1,15 +1,14 @@
-// Placeholder for reactive effects.
-// TODO(Phase 1): implement effects that subscribe to every signal read during
-// their synchronous execution and re-run through the scheduler.
+// Reactive effects: run immediately, track reads, and re-run when dependencies change.
+import { createEffectInternal } from '../internal/engine.js';
 import type { EffectCallback, EffectOptions } from './effect-types.js';
 
 /**
  * Registers a reactive effect.
  *
- * @throws Error until the Phase 1 reactive engine is implemented.
+ * The effect runs immediately and re-runs when any signal or memo read during
+ * its execution changes. Cleanups are run before each re-run and when the
+ * owning scope is disposed.
  */
 export function createEffect(effect: EffectCallback, options?: EffectOptions): void {
-  void effect;
-  void options;
-  throw new Error('@tarsier/reactivity: createEffect() is not implemented yet.');
+  createEffectInternal(effect, options);
 }

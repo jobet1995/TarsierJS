@@ -1,14 +1,60 @@
-// Todo example shell.
-// TODO(Phase 1): manage a reactive todo list and update only the affected
-// list items once the runtime exists.
+// Todo example: a reactive list backed by fine-grained signals.
 import type { JSX } from '@tarsier/core/jsx-runtime';
+import { createSignal } from '@tarsier/reactivity';
+import TodoItem, { type Todo } from './components/TodoItem.trs';
 
 export function App(): JSX.Element {
+  const [todos, setTodos] = createSignal<Todo[]>([
+    { id: '1', title: 'Explore Tarsier.js', done: true },
+    { id: '2', title: 'Build something reactive', done: false },
+  ]);
+  const [draft, setDraft] = createSignal('');
+
+  const remaining = (): number => todos().filter((todo) => !todo.done).length;
+
+  const addTodo = (): void => {
+    const title = draft().trim();
+    if (title.length === 0) return;
+    setTodos((current) => [
+      ...current,
+      { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, title, done: false },
+    ]);
+    setDraft('');
+  };
+
+  const toggleTodo = (id: string): void => {
+    setTodos((current) =>
+      current.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo)),
+    );
+  };
+
+  const removeTodo = (id: string): void => {
+    setTodos((current) => current.filter((todo) => todo.id !== id));
+  };
+
   return (
     <main>
       <h1>Todo</h1>
       <p>See changes. React instantly.</p>
-      <p>TODO: this example will manage a reactive todo list once the runtime exists.</p>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          addTodo();
+        }}
+      >
+        <input
+          value={draft()}
+          placeholder="Add a task"
+          onInput={(event) => setDraft((event.target as HTMLInputElement).value)}
+        />
+        <button type="submit">Add</button>
+      </form>
+      <p>{remaining()} remaining</p>
+      <ul>
+        {todos().map((todo) => (
+          <TodoItem todo={todo} onToggle={toggleTodo} onRemove={removeTodo} />
+        ))}
+      </ul>
     </main>
   );
 }

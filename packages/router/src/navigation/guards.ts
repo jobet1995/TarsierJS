@@ -1,4 +1,4 @@
-// Navigation guard types and runner placeholder.
+// Navigation guard types and runner.
 import type { RouteMatch } from '../routes/route-types.js';
 
 /** Result returned by a navigation guard. Return `false` to cancel navigation. */
@@ -10,15 +10,18 @@ export type NavigationGuard = (to: RouteMatch, from: RouteMatch | null) => Navig
 /**
  * Runs every guard in order and resolves to whether navigation may continue.
  *
- * @throws Error until the Phase 3 router is implemented.
+ * Guards are awaited sequentially. Returning `false` (synchronously or from a
+ * promise) stops the chain and cancels navigation; `true` and `undefined`
+ * allow it to continue.
  */
-export function runGuards(
+export async function runGuards(
   guards: readonly NavigationGuard[],
   to: RouteMatch,
   from: RouteMatch | null,
 ): Promise<boolean> {
-  void guards;
-  void to;
-  void from;
-  throw new Error('@tarsier/router: navigation guards are not implemented yet.');
+  for (const guard of guards) {
+    const result = await guard(to, from);
+    if (result === false) return false;
+  }
+  return true;
 }

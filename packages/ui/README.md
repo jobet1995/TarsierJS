@@ -2,34 +2,68 @@
 
 > Headless, unstyled, accessible UI primitives built for Tarsier.js direct DOM rendering.
 
-**Status:** scaffolding only (Phase 6 priority). Every component is a typed placeholder that throws
-when rendered.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
 ## Primitives
 
-| Component | Props type     | Current state        |
-| --------- | -------------- | -------------------- |
-| `Dialog`  | `DialogProps`  | Placeholder (throws) |
-| `Menu`    | `MenuProps`    | Placeholder (throws) |
-| `Tabs`    | `TabsProps`    | Placeholder (throws) |
-| `Tooltip` | `TooltipProps` | Placeholder (throws) |
-| `Switch`  | `SwitchProps`  | Placeholder (throws) |
+| Component | Props type     | Behaviour                                                                                        |
+| --------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| `Dialog`  | `DialogProps`  | `role="dialog"`, `aria-modal`, focus management, Escape-to-close, Tab trapping, focus restore    |
+| `Menu`    | `MenuProps`    | Headless menu with ARIA roles, focus handling, and keyboard navigation                           |
+| `Tabs`    | `TabsProps`    | Controlled tabs (`value`/`onValueChange`) with ARIA tab/tabpanel wiring and arrow-key activation |
+| `Tooltip` | `TooltipProps` | Hover/focus tooltip wiring with `role="tooltip"` and `aria-describedby`                          |
+| `Switch`  | `SwitchProps`  | `button[role="switch"]` with `aria-checked`, click and Space/Enter toggling                      |
+
+Props types are exported from the package root: `DialogProps` (`open`, `onOpenChange`, `labelledBy`,
+`describedBy`, `children`), `MenuProps` (`open`, `onOpenChange`, `children`), `TabsProps` (`value`,
+`onValueChange`, `children`), `TooltipProps` (`content`, `children`), and `SwitchProps` (`checked`,
+`onCheckedChange`, `disabled`, `labelledBy`).
+
+## Usage
+
+```tsx
+import { Dialog, Switch, Tabs } from '@tarsier/ui';
+import { createSignal } from '@tarsier/reactivity';
+
+function Settings() {
+  const [open, setOpen] = createSignal(false);
+  const [enabled, setEnabled] = createSignal(false);
+  const [tab, setTab] = createSignal('general');
+
+  return (
+    <main>
+      <button type="button" onClick={() => setOpen(true)}>
+        Open settings
+      </button>
+      <Switch checked={enabled()} onCheckedChange={setEnabled} labelledBy="notifications-label" />
+      <Tabs value={tab()} onValueChange={setTab}>
+        <button role="tab" id="general-tab" aria-controls="general-panel">
+          General
+        </button>
+        <section role="tabpanel" id="general-panel" aria-labelledby="general-tab">
+          ...
+        </section>
+      </Tabs>
+      <Dialog open={open()} onOpenChange={setOpen} labelledBy="settings-title">
+        <h2 id="settings-title">Settings</h2>
+      </Dialog>
+    </main>
+  );
+}
+```
 
 ## Design notes
 
-- **Headless and unstyled:** Tarsier.js ships behavior and accessibility wiring, not a visual design
-  system. You style with your own CSS or `@style` sections in `.trs` single-file components.
+- **Headless and unstyled:** Tarsier.js ships behaviour and accessibility wiring, not a visual design
+  system. Style with your own CSS or `@style` sections in `.trs` single-file components.
 - **No wrapper components or macros:** primitives accept plain typed props and return
   `ComponentReturn`, so they work in `.tsx` and `.trs` files alike.
-- **Fine-grained DOM updates:** focus, ARIA attributes, and open/checked state are intended to be
-  updated through `@tarsier/reactivity` bindings without re-rendering subtrees.
-- **Accessibility is the contract:** WAI-ARIA patterns, keyboard interaction, and focus management
-  are the core of each primitive and must be covered by tests (Happy DOM plus browser E2E).
-- Future primitives (Popover, Select, Accordion, Field) are tracked in the capabilities map.
+- **Accessibility is the contract:** ARIA attributes, keyboard interaction, and focus management are
+  implemented and covered by unit and integration tests.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

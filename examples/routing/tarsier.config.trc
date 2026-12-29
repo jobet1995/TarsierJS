@@ -1,5 +1,5 @@
-// Tarsier.js project configuration placeholder (.trc uses TypeScript syntax).
-// Loaded by @tarsier/cli once the config loader is implemented.
+﻿// Tarsier.js project configuration (.trc uses TypeScript syntax).
+// Direct .trc loading in @tarsier/cli is planned; this file documents the intended config.
 export default {
   app: {
     entry: 'src/main.trx',

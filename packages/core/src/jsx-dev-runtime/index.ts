@@ -1,15 +1,12 @@
 // Development JSX runtime entry point for Tarsier.js (`jsx: "react-jsxdev"`).
+import { createElementDescriptor } from '../internal/elements.js';
 import type { JSXElementType } from '../jsx-runtime/jsx.js';
 import type { TarsierElement } from '../types/component.js';
 
 export { Fragment } from '../jsx-runtime/fragment.js';
 export type { JSX } from '../jsx-runtime/index.js';
 
-/**
- * Development JSX factory.
- *
- * @throws Error until the Phase 1 renderer is implemented.
- */
+/** Development JSX factory. */
 export function jsxDEV(
   type: JSXElementType,
   props: unknown,
@@ -18,11 +15,8 @@ export function jsxDEV(
   source?: unknown,
   self?: unknown,
 ): TarsierElement {
-  void type;
-  void props;
-  void key;
   void isStaticChildren;
   void source;
   void self;
-  throw new Error('@tarsier/core: the JSX development runtime is not implemented yet.');
+  return createElementDescriptor(type, props, key);
 }

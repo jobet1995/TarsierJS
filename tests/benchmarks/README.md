@@ -1,7 +1,8 @@
 # Benchmarks
 
-No benchmarks exist yet. The reactive engine, compiler, and DOM renderer are placeholders, so any
-numbers at this stage would be meaningless.
+No benchmark results are checked in yet. The reactive engine, compiler, and DOM renderer are
+implemented, but no reproducible benchmark runner has been configured, so performance is documented
+as a design property rather than a measured claim.
 
 ## Planned benchmarks
 
@@ -13,6 +14,6 @@ numbers at this stage would be meaningless.
 ## TODO
 
 - [ ] Choose a benchmark runner (not installed or configured yet).
-- [ ] Add signal and scheduler benchmarks alongside `@tarsier/reactivity` (Phase 1).
-- [ ] Add DOM update benchmarks alongside `@tarsier/runtime-dom` (Phase 1).
+- [ ] Add signal and scheduler benchmarks alongside `@tarsier/reactivity`.
+- [ ] Add DOM update benchmarks alongside `@tarsier/runtime-dom`.
 - [ ] Add a root script and CI job once benchmarks produce stable results.

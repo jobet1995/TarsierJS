@@ -27,6 +27,19 @@ export interface SearchResult {
   readonly excerpt: string;
 }
 
+/** One serialized document record (document plus extracted headings). */
+export interface SerializedSearchDocument {
+  readonly document: SearchDocument;
+  readonly headings: readonly string[];
+}
+
+/** JSON-serializable snapshot of a search index for static builds. */
+export interface SerializedSearchIndex {
+  readonly version: 1;
+  readonly includeBody: boolean;
+  readonly documents: readonly SerializedSearchDocument[];
+}
+
 /** Searchable index over loaded content. */
 export interface SearchIndex {
   readonly size: number;
@@ -34,4 +47,8 @@ export interface SearchIndex {
   search(query: string, limit?: number): readonly SearchResult[];
   /** Returns every indexed document. */
   documents(): readonly SearchDocument[];
+  /** Serializes the index to JSON for static builds. */
+  serialize(): string;
+  /** Plain snapshot used by `JSON.stringify(index)`. */
+  toJSON(): SerializedSearchIndex;
 }

@@ -1,29 +1,58 @@
 # @tarsier/router
 
-> Client-side routing for Tarsier.js applications.
+> Client-side routing with reactive route state, nested matching, guards, history integration, and
+> `Link` / `RouterView` components.
 
-**Status:** scaffolding only (Phase 3 priority). Every export is a typed placeholder that throws a
-"not implemented" error. No routing behaviour exists yet.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `routes/` — route records, `defineRoutes`, and `matchRoute`
-- `router/` — `createRouter` and router instance types
-- `navigation/` — `navigate`, history adapter, and navigation guards
-- `components/` — `Link` and `RouterView` component placeholders
-- `utilities/` — path and query-string parsing placeholders
+| Export                                      | Description                                                                   |
+| ------------------------------------------- | ----------------------------------------------------------------------------- |
+| `defineRoutes(routes)`                      | Declares and validates a route table                                          |
+| `matchRoute(routes, location, options?)`    | Matches a location; returns a `RouteMatch` or `null`                          |
+| `createRouter(options)`                     | Creates a router backed by a reactive `current()` signal                      |
+| `navigate(router, to)`                      | Programmatic navigation                                                       |
+| `createHistoryAdapter(options?)`            | Browser history adapter, or in-memory history outside the browser             |
+| `runGuards(guards, to, from)`               | Runs navigation guards sequentially (sync or async)                           |
+| `Link`                                      | Renders an `<a>` that intercepts plain left clicks for client-side navigation |
+| `RouterView`                                | Renders the matched route component with params/query/path/route props        |
+| `parsePath`, `parseQuery`, `stringifyQuery` | Path split and query string helpers                                           |
 
-## Dependency rules
+Types: `Router`, `RouterOptions`, `RouteRecord`, `RouteLocation`, `RouteMatch`, `QueryParams`,
+`NavigationGuard`, `NavigationGuardResult`, `HistoryAdapter`, `HistoryOptions`, `LinkProps`,
+`MatchOptions`, `ParsedPath`.
 
-- Depends on `@tarsier/core` and `@tarsier/runtime-dom` (browser routing is a runtime-dom concern).
-- Must not be imported by `@tarsier/core`, `@tarsier/reactivity`, or `@tarsier/server-renderer`.
+## Usage
 
-The current source files only use types from `@tarsier/core` and the JSX runtime; browser history
-integration and DOM rendering arrive in Phase 3.
+```tsx
+import { createRouter, defineRoutes, Link, RouterView } from '@tarsier/router';
+import Home from './pages/Home.trs';
+import Post from './pages/Post.trs';
+
+const router = createRouter({
+  routes: defineRoutes([
+    { path: '/', name: 'home', component: Home },
+    { path: '/posts/:slug', name: 'post', component: Post },
+    { path: '/home', redirect: '/' },
+  ]),
+});
+await router.navigate('/posts/hello-tarsier');
+```
+
+- Route paths support static segments, `:param` segments, nested `children`, redirects, and
+  specificity-based ranking.
+- `RouterView` reads the active router's reactive `current()` signal. The most recently created
+  active router is used by `Link` and `RouterView`; call `router.dispose()` when done.
+- `Link` ignores modified clicks (Ctrl/Meta/Shift/Alt) and non-primary buttons.
+- Guards run in order; returning `false` cancels navigation. Last-navigation-wins cancellation
+  prevents stale async navigations from overwriting newer ones.
+
+See the runnable `examples/routing` workspace application for a complete example.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

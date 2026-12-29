@@ -5,29 +5,44 @@ everything is contributed through `package.json` and static assets.
 
 ## Framework file types
 
-| Extension | Language id        | Grammar          | Icon    | Purpose                                                                               |
-| --------- | ------------------ | ---------------- | ------- | ------------------------------------------------------------------------------------- |
-| `.trs`    | `tarsier`          | `source.tarsier` | Tarsier | Code-first single-file components (TypeScript + JSX, optional `@style` section)       |
-| `.trx`    | `tarsier-tsx`      | `source.trx`     | Tarsier | App-level TypeScript + JSX modules (`app.trx`, `main.trx`, plain JSX modules)         |
-| `.trm`    | `tarsier-markdown` | `source.trm`     | Tarsier | Tarsier Markdown content files (YAML frontmatter + Markdown, used by CMS collections) |
-| `.trc`    | `tarsier-config`   | `source.trc`     | Tarsier | Tarsier project config (`tarsier.config.trc`, TypeScript module)                      |
+| Extension | Language id        | Grammar          | Logo                                                                 | Purpose                                                                               |
+| --------- | ------------------ | ---------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `.trs`    | `tarsier`          | `source.tarsier` | <img src="./icons/trs.svg" width="36" height="36" alt=".trs logo" /> | Code-first single-file components (TypeScript + JSX, optional `@style` section)       |
+| `.trx`    | `tarsier-tsx`      | `source.trx`     | <img src="./icons/trx.svg" width="36" height="36" alt=".trx logo" /> | App-level TypeScript + JSX modules (`app.trx`, `main.trx`, plain JSX modules)         |
+| `.trm`    | `tarsier-markdown` | `source.trm`     | <img src="./icons/trm.svg" width="36" height="36" alt=".trm logo" /> | Tarsier Markdown content files (YAML frontmatter + Markdown, used by CMS collections) |
+| `.trc`    | `tarsier-config`   | `source.trc`     | <img src="./icons/trc.svg" width="36" height="36" alt=".trc logo" /> | Tarsier project config (`tarsier.config.trc`, TypeScript module)                      |
 
-All four extensions show the **Tarsier logo** as their file icon
-(`contributes.languages[].icon` → `icons/tarsier.png`, light + dark). The bundled **Tarsier Icons**
-file icon theme maps all four extensions and language ids to `icons/tarsier.svg`.
+Each extension has its own logo in the same Tarsier family — the tarsier mascot on a midnight navy
+badge with a distinct accent colour, glyph, and ribbon:
+
+- **`.trs` — amber `<>`:** Tarsier component (`icons/trs.svg`, `trs.png`, `trs.ico`).
+- **`.trx` — sky blue `{}`:** Tarsier module (`icons/trx.svg`, `trx.png`, `trx.ico`).
+- **`.trm` — mint `#`:** Tarsier Markdown content (`icons/trm.svg`, `trm.png`, `trm.ico`).
+- **`.trc` — violet sliders:** Tarsier config (`icons/trc.svg`, `trc.png`, `trc.ico`).
+
+All four logos are used both as language icons (`contributes.languages[].icon`, 64×64 PNG light +
+dark) and in the bundled **Tarsier Icons** file icon theme (`icons/{trs,trx,trm,trc}.svg`)
+so each extension keeps its own logo even in themes that fall back to language icons.
+`icons/tarsier.svg`, `tarsier.png`, and `tarsier.ico` remain the primary Tarsier.js brand assets.
 
 ## Grammars: Tarsier syntax + TypeScript syntax
 
-| Grammar             | Files                        | What it does                                                                                                                                                                                              |
-| ------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `source.tarsier`    | `.trs`                       | Own grammar for the `.trs` layout: `@style` / `@style global` directives and Tarsier imports (`@tarsier/*`, `*.trs` / `*.trx`). Embeds `source.tsx` for the code section and `source.css` after `@style`. |
-| `source.trx`        | `.trx`                       | Own grammar for Tarsier modules: Tarsier import scopes + embedded `source.tsx`.                                                                                                                           |
-| `source.trm`        | `.trm`                       | Own grammar for Tarsier Markdown: YAML frontmatter (`source.yaml`) + VS Code's Markdown grammar (`text.html.markdown`).                                                                                   |
-| `source.trc`        | `.trc`                       | Own grammar for Tarsier config: Tarsier import scopes + embedded `source.ts`.                                                                                                                             |
-| `tarsier.injection` | injected into `.ts` / `.tsx` | Injected into `source.ts` and `source.tsx` via `injectTo` (`injectionSelector: "L:source -comment -string"`), so plain TypeScript/TSX files keep their built-in syntax and gain Tarsier import scopes.    |
+| Grammar                    | Files                                                   | What it does                                                                                                                                                                                                                                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source.tarsier`           | `.trs`                                                  | Own grammar for the `.trs` layout: the `@style` / `@style global` directive (`meta.style-section.tarsier`, `keyword.control.directive.tarsier`, `storage.modifier.tarsier`). Embeds `source.tsx` for the code section and `source.css` after `@style`.                                                                                                        |
+| `source.trx`               | `.trx`                                                  | Own grammar for Tarsier modules; embeds `source.tsx`.                                                                                                                                                                                                                                                                                                         |
+| `source.trm`               | `.trm`                                                  | Own grammar for Tarsier Markdown: YAML frontmatter (`meta.frontmatter.trm`, `source.yaml`) + VS Code's Markdown grammar (`text.html.markdown`).                                                                                                                                                                                                               |
+| `source.trc`               | `.trc`                                                  | Own grammar for Tarsier config; embeds `source.ts`.                                                                                                                                                                                                                                                                                                           |
+| `tarsier.injection`        | import strings in `.ts`, `.tsx`, `.trs`, `.trx`, `.trc` | Import injection (`injectionSelector: "L:meta.import string.quoted"`): scopes module specifiers in `import ... from '...'`, side-effect `import '...'`, and `import type ...` with `meta.import.tarsier`, `string.quoted.tarsier`, `support.module.tarsier` / `support.module.tarsier-file`.                                                                  |
+| `tarsier.export-injection` | `export ... from` in the same files                     | Re-export injection (`injectionSelector: "L:meta.export -comment -string"`): scopes module specifiers after `from` in `export ... from '...'` (`meta.export.tarsier`, `keyword.control.from.tarsier`, `string.quoted.tarsier`, `support.module.tarsier` / `support.module.tarsier-file`) without touching exported string values, comments, or plain strings. |
+
+Both injection grammars are contributed with `injectTo` targeting `source.ts`, `source.tsx`,
+`source.tarsier`, `source.trx`, and `source.trc`. Plain TypeScript/TSX files keep their built-in
+grammar and only gain Tarsier scopes on import/re-export specifiers; `.trs`, `.trx`, and `.trc` reuse
+the same injections instead of duplicating import regexes.
 
 Import scopes: `support.module.tarsier` for `@tarsier/*` packages and `support.module.tarsier-file`
-for `*.trs` / `*.trx` imports. Regular `.ts` / `.tsx` syntax is never replaced.
+for `*.trs` / `*.trx` module specifiers. Regular `.ts` / `.tsx` syntax is never replaced.
 
 ## Installing locally
 
@@ -54,8 +69,9 @@ extension. With some themes you may need to pick the bundled theme:
 
 **Preferences: File Icon Theme → Tarsier Icons**
 
-That theme maps `.trs`, `.trx`, `.trm`, and `.trc` (and their language ids) to the Tarsier logo.
-Generic files and folders use neutral icons; switch back to your normal theme whenever you like.
+That theme maps `.trs`, `.trx`, `.trm`, and `.trc` (and their language ids) to their own
+per-extension logos. Generic files and folders use neutral icons; switch back to your normal theme
+whenever you like.
 
 ## Scope and limitations
 
@@ -73,10 +89,13 @@ Generic files and folders use neutral icons; switch back to your normal theme wh
   `source.trc` to the built-in TypeScript grammar, and `source.tarsier` delegates `@style` content
   to the built-in CSS grammar, so highlighting depends on those built-in grammars (bundled with
   VS Code). `source.trm` delegates body content to `text.html.markdown` and frontmatter to
-  `source.yaml`. Regex-level grammar tests are planned.
+  `source.yaml`. The injection grammars rely on the built-in `meta.import` / `meta.export` scopes
+  produced by the TypeScript and TSX grammars. Automated grammar tests in the repository are
+  planned.
 - **Windows Explorer** (outside VS Code) file association and icon require an OS-level installer /
-  registry entry; this extension cannot change Explorer icons. `icons/tarsier.ico` is included as
-  the icon asset for that future installer.
+  registry entry; this extension cannot change Explorer icons. Per-extension `.ico` assets
+  (`icons/trs.ico`, `trx.ico`, `trm.ico`, `trc.ico`) and the primary `icons/tarsier.ico` are
+  included for that future installer.
 - `publisher` (`tarsierjs`) and version (`0.0.0`) are placeholders; the extension is not published to
   the VS Code Marketplace.
 
@@ -91,12 +110,15 @@ editors/vscode/
 │   ├── tarsier-tsx.tmLanguage.json         # source.trx — .trx
 │   ├── tarsier-markdown.tmLanguage.json    # source.trm — .trm
 │   ├── tarsier-config.tmLanguage.json      # source.trc — .trc
-│   └── tarsier.injection.tmLanguage.json   # tarsier.injection — TS/TSX imports
+│   ├── tarsier.injection.tmLanguage.json        # tarsier.injection — import specifiers
+│   └── tarsier-export-injection.tmLanguage.json # tarsier.export-injection — re-export specifiers
 ├── icon-theme.json                         # "Tarsier Icons" file icon theme
 ├── icons/
-│   ├── tarsier.png                         # 64×64 language/file icon (light + dark)
-│   ├── tarsier.svg                         # vector Tarsier logo (icon theme)
-│   ├── tarsier.ico                         # Windows icon for future Explorer association
+│   ├── trs.svg / trs.png / trs.ico         # .trs component logo (amber <>)
+│   ├── trx.svg / trx.png / trx.ico         # .trx module logo (sky blue {})
+│   ├── trm.svg / trm.png / trm.ico         # .trm Markdown logo (mint #)
+│   ├── trc.svg / trc.png / trc.ico         # .trc config logo (violet sliders)
+│   ├── tarsier.svg / tarsier.png / tarsier.ico  # primary Tarsier.js brand logo
 │   ├── file.svg                            # generic file icon for the Tarsier Icons theme
 │   ├── folder.svg
 │   └── folder-open.svg

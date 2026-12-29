@@ -1,50 +1,68 @@
 # @tarsier/data
 
-> Typed REST and GraphQL data clients with request caching for Tarsier.js applications.
+> Typed REST and GraphQL clients with a shared request cache for Tarsier.js applications.
 
-**Status:** scaffolding only (Phase 4 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `rest/` — typed REST client (`createRestClient`, `RestClient`, request/query types)
-- `graphql/` — typed GraphQL client (`createGraphQLClient`, `GraphQLClient`, error and variable
-  types)
-- `cache/` — shared request cache (`createRequestCache`) for deduplication and short-lived
-  responses
+| Export                | Description                                                                 |
+| --------------------- | --------------------------------------------------------------------------- |
+| `createRestClient`    | REST client with `request`, `get`, `post`, `put`, `patch`, and `delete`     |
+| `RestClientError`     | Error for non-2xx responses (`status`, `body`, `url`, `method`)             |
+| `createGraphQLClient` | GraphQL client with `query` and `mutate`                                    |
+| `GraphQLClientError`  | Error for HTTP/GraphQL failures (`errors`, `data`, `status`, `body`)        |
+| `createRequestCache`  | TTL cache with `get`, `set`, `delete`, `clear`, and deduplicating `request` |
+
+Types include `RestClient`, `RestClientOptions`, `RestRequestOptions`, `GraphQLClient`,
+`GraphQLClientOptions`, `GraphQLRequestOptions`, `RequestCache`, `RequestCacheOptions`, `FetchLike`,
+`FetchRequestInit`, `FetchResponse`, and `GraphQLError`.
+
+## Usage
 
 ```ts
 import { createGraphQLClient, createRequestCache, createRestClient } from '@tarsier/data';
 
-// Planned usage — all three functions currently throw "not implemented".
-const rest = createRestClient({ baseUrl: 'https://api.example.com' });
-const graphql = createGraphQLClient({ endpoint: 'https://api.example.com/graphql' });
 const cache = createRequestCache({ ttlMs: 5000 });
+
+const rest = createRestClient({
+  baseUrl: 'https://api.example.com',
+  headers: { Accept: 'application/json' },
+  cache,
+});
+
+const users = await rest.get<{ id: string; name: string }[]>('/users', {
+  query: { page: 1, active: true, tag: ['a', 'b'] },
+});
+await rest.post('/users', { name: 'Ada' });
+
+const graphql = createGraphQLClient({
+  endpoint: 'https://api.example.com/graphql',
+  headers: { Authorization: 'Bearer token' },
+  cache,
+});
+const data = await graphql.query<{ viewer: { name: string } }>('query Viewer { viewer { name } }');
 ```
 
-## Existing behaviour
+## Behaviour
 
-| Export                | Kind     | Current state        |
-| --------------------- | -------- | -------------------- |
-| `createRestClient`    | function | Placeholder (throws) |
-| `createGraphQLClient` | function | Placeholder (throws) |
-| `createRequestCache`  | function | Placeholder (throws) |
-
-Request, response, query, variable, error, client, and cache types are exported from the package
-root.
-
-## Design notes
-
-- The package is **platform-neutral**: its TypeScript project omits both `DOM` and Node types, and
-  implementations must use APIs available in browsers and modern Node.js runtimes (for example
-  `fetch` once implemented) without browser-only assumptions.
-- REST and GraphQL share the request cache so server rendering and hydration can reuse data later.
-- Reactive query wrappers belong in a later phase and will build on `@tarsier/reactivity` and
-  `@tarsier/server-renderer` once those packages exist; no workspace dependencies are declared yet.
+- **REST:** normalizes base/path slashes, merges query parameters (arrays repeat the key, nullish
+  values skipped, existing query/hash preserved), merges headers case-insensitively, sends strings
+  as-is and JSON-serializes other bodies with `Content-Type: application/json` when unset, parses
+  JSON or text responses, and returns `undefined` for empty responses. GET requests use the cache.
+- **GraphQL:** POSTs `{ query, variables?, operationName? }`, merges headers, caches queries
+  (mutations never cached), and throws `GraphQLClientError` for HTTP or GraphQL errors while
+  preserving partial `data`.
+- **Cache:** `ttlMs` must be a non-negative number (default: no expiry) and expiry uses
+  `Date.now()`. `request(key, loader)` returns cached values, deduplicates concurrent in-flight
+  loads, caches fulfilled values, and drops failed loads so callers can retry.
+- **Platform-neutral:** no DOM or Node types. Pass a `fetch` implementation or rely on
+  `globalThis.fetch`; the clients throw a descriptive error when neither is available.
+- **SSR:** share one cache per render pass to deduplicate requests and reuse data during hydration.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
@@ -54,4 +72,4 @@ npm test
 
 ## Dependencies
 
-- No runtime dependencies yet.
+No runtime dependencies.

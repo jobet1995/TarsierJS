@@ -1,8 +1,7 @@
 // Automatic JSX runtime entry point for Tarsier.js.
 //
 // With `jsxImportSource: "@tarsier/core"`, TypeScript resolves JSX types from
-// the module-scoped `JSX` namespace exported here. The runtime functions are
-// placeholders and throw until the Phase 1 renderer lands.
+// the module-scoped `JSX` namespace exported here.
 
 import type {
   AnyComponent,
@@ -10,8 +9,9 @@ import type {
   StyleValue,
   TarsierElement,
 } from '../types/component.js';
+import { Fragment } from './fragment.js';
 
-export { Fragment } from './fragment.js';
+export { Fragment };
 export { jsx, jsxs } from './jsx.js';
 
 /**
@@ -25,7 +25,7 @@ export declare namespace JSX {
   type Element = TarsierElement;
 
   /** Anything accepted in a JSX tag position. */
-  type ElementType = keyof IntrinsicElements | AnyComponent;
+  type ElementType = keyof IntrinsicElements | AnyComponent | typeof Fragment;
 
   /** Attributes accepted by every component. */
   interface IntrinsicAttributes {
@@ -40,12 +40,7 @@ export declare namespace JSX {
   /** Event handler prop shape used by intrinsic elements. */
   type EventHandler<TEvent extends Event = Event> = (event: TEvent) => void;
 
-  /**
-   * Attribute names accepted by every intrinsic element.
-   *
-   * TODO(Phase 1): align the event-handler prop names with the event binding
-   * model in `@tarsier/runtime-dom` once it is implemented.
-   */
+  /** Attribute names accepted by every intrinsic element. */
   interface BaseAttributes {
     key?: string | number | undefined;
     children?: ComponentChildren;

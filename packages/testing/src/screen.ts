@@ -1,5 +1,5 @@
-// Query helpers over the currently rendered test container.
-// TODO(Phase 3): back these queries with the most recent `render()` result.
+// Query helpers over the currently active test container.
+import { getActiveContainer } from './cleanup.js';
 
 /** Query helpers bound to the active test container. */
 export interface Screen {
@@ -13,26 +13,101 @@ export interface Screen {
   queryByRole(role: string): Element | null;
 }
 
-function notImplemented(method: string): never {
-  throw new Error(`@tarsier/testing: screen.${method}() is not implemented yet.`);
+function normalizeText(text: string): string {
+  return text.replace(/\s+/g, ' ').trim();
 }
 
-/**
- * Queries bound to the most recent `render()` result.
- *
- * Every method is a placeholder that throws until Phase 3.
- */
+function matchesText(element: Element, matcher: string | RegExp): boolean {
+  const text = normalizeText(element.textContent ?? '');
+  if (typeof matcher === 'string') {
+    return text === normalizeText(matcher);
+  }
+  matcher.lastIndex = 0;
+  const matched = matcher.test(text);
+  matcher.lastIndex = 0;
+  return matched;
+}
+
+function describeMatcher(matcher: string | RegExp): string {
+  return typeof matcher === 'string' ? JSON.stringify(matcher) : String(matcher);
+}
+
+function queryText(root: Element, matcher: string | RegExp): Element | null {
+  let best: Element | null = null;
+  let bestDepth = -1;
+
+  const visit = (element: Element, depth: number): void => {
+    if (matchesText(element, matcher) && depth > bestDepth) {
+      best = element;
+      bestDepth = depth;
+    }
+    const children = element.children;
+    for (let index = 0; index < children.length; index += 1) {
+      const child = children[index];
+      if (child !== undefined) visit(child, depth + 1);
+    }
+  };
+
+  visit(root, 0);
+  return best;
+}
+
+function queryRole(root: Element, role: string): Element | null {
+  const queue: Element[] = [root];
+  for (let index = 0; index < queue.length; index += 1) {
+    const element = queue[index];
+    if (element === undefined) continue;
+    if (element.getAttribute('role') === role) return element;
+    const children = element.children;
+    for (let childIndex = 0; childIndex < children.length; childIndex += 1) {
+      const child = children[childIndex];
+      if (child !== undefined) queue.push(child);
+    }
+  }
+  return null;
+}
+
+function requireContainer(method: string): Element {
+  const container = getActiveContainer();
+  if (container === null) {
+    throw new Error(
+      `@tarsier/testing: no active render found for screen.${method}(); call render() first.`,
+    );
+  }
+  return container;
+}
+
+/** Queries bound to the most recent `render()` result. */
 export const screen: Screen = {
-  getByText(): Element {
-    return notImplemented('getByText');
+  getByText(text: string | RegExp): Element {
+    const container = requireContainer('getByText');
+    const match = queryText(container, text);
+    if (match === null) {
+      throw new Error(
+        `@tarsier/testing: unable to find an element with text ${describeMatcher(text)}.`,
+      );
+    }
+    return match;
   },
-  queryByText(): Element | null {
-    return notImplemented('queryByText');
+
+  queryByText(text: string | RegExp): Element | null {
+    const container = getActiveContainer();
+    if (container === null) return null;
+    return queryText(container, text);
   },
-  getByRole(): Element {
-    return notImplemented('getByRole');
+
+  getByRole(role: string): Element {
+    const container = requireContainer('getByRole');
+    const match = queryRole(container, role);
+    if (match === null) {
+      throw new Error(`@tarsier/testing: unable to find an element with role "${role}".`);
+    }
+    return match;
   },
-  queryByRole(): Element | null {
-    return notImplemented('queryByRole');
+
+  queryByRole(role: string): Element | null {
+    const container = getActiveContainer();
+    if (container === null) return null;
+    return queryRole(container, role);
   },
 };

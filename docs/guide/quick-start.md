@@ -4,47 +4,111 @@ title: Quick start
 
 # Quick start
 
-::: warning No runnable quick start yet
-Tarsier.js is a full-stack framework, but no layer can run yet. `createApp()` in `@tarsier/core`,
-`createRenderer()` in `@tarsier/runtime-dom`, and the JSX factories in `@tarsier/core/jsx-runtime`
-all throw "not implemented" errors, and every other package (router, content, data, forms, i18n,
-head, server, auth, store, realtime, config, UI, motion, image, PWA, adapters, language server, and
-CLI) does the same. The examples in `examples/` are placeholders and fail at startup by design.
-:::
+Tarsier.js is implemented and the workspace examples are runnable locally. Packages are still
+version `0.0.0` and are not yet published to npm, so the fastest way to try the framework is to run
+one of the bundled examples.
 
-## What exists today
+## Start the project
 
-- A strict TypeScript monorepo with twenty-five ESM packages and project references.
-- Tarsier file types for framework files — `.trs` components, `.trx` modules, `.trm` Markdown
-  content, and `.trc` config — plus a declarative VS Code extension with icons and grammars for all
-  four. See [File types](/guide/file-types).
-- An automatic JSX runtime surface (`jsxImportSource: "@tarsier/core"`) with typed intrinsic
-  elements. The factories are placeholders.
-- Placeholder APIs across the complete stack: reactivity, routing, CMS-like Markdown content and
-  search, REST and GraphQL data, API routes, forms, i18n, document head management, auth, stores,
-  realtime, config, UI primitives, motion, images, PWA, host adapters, language server, SSR,
-  testing, devtools, and the CLI. See the [Capability map](/guide/capabilities).
+From the repository root, install dependencies once and start the project with a single command:
 
-## Planned workflow
+```sh
+# From the repository root (npm is the repository's development package manager)
+npm install
+npm start
+```
 
-The intended bootstrap composes `@tarsier/core` with the browser adapter from
-`@tarsier/runtime-dom`. The snippet below mirrors the placeholder `src/main.trx` files in the
-examples and **currently throws** when executed:
+`npm start` runs `prestart` (which builds all workspace packages) and then starts the `counter`
+example with Vite. Open the URL Vite prints in a browser. Pass Vite flags after `--`, for example
+`npm start -- --port 3000`.
+
+Other runnable examples:
+
+- `examples/todo` — reactive list with local components and scoped styles
+- `examples/forms` — typed form state, validation, and submission
+- `examples/context` — context provider with a reactive theme accessor
+- `examples/dashboard` — signals, memos, batching, and metric cards
+- `examples/routing` — client-side routing with `<Link>` and `<RouterView>`
+- `examples/cms` — `.trm` content collections, Markdown compilation, and search
+
+Once packages are built, start any other example from the root with
+`npm start --workspace @tarsier-examples/<name>`, or run `npm start` (alias for `npm run dev`)
+inside an example directory. Each example also supports `npm run build` (production bundle via
+Vite) and `npm run preview`.
+
+## Minimal application
+
+A Tarsier.js browser app composes `@tarsier/core` with the browser renderer from
+`@tarsier/runtime-dom`, and uses `@tarsier/compiler/vite` to compile `.trs`, `.trx`, and `.tsx`
+files.
+
+`src/components/Counter.trs`:
 
 ```tsx
-// Planned composition — not functional yet.
-import { createApp } from '@tarsier/core';
-import { createRenderer } from '@tarsier/runtime-dom';
-import { App } from './app.trx';
+import { createSignal } from '@tarsier/reactivity';
 
-const container = document.getElementById('root');
-if (container !== null) {
-  createApp(App, { renderer: createRenderer(), container }).mount();
+export default function Counter() {
+  const [count, setCount] = createSignal(0);
+
+  return (
+    <button type="button" onClick={() => setCount((value) => value + 1)}>
+      Count: {count()}
+    </button>
+  );
+}
+
+@style
+button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
 }
 ```
 
-## TODO
+`src/main.trx`:
 
-- [ ] Implement `@tarsier/reactivity`, `@tarsier/core`, and `@tarsier/runtime-dom` (Phase 1).
-- [ ] Replace this page with a runnable counter walkthrough.
-- [ ] Verify the walkthrough in CI against a built example.
+```tsx
+import { createApp } from '@tarsier/core';
+import { createRenderer } from '@tarsier/runtime-dom';
+import Counter from './components/Counter.trs';
+
+const container = document.getElementById('root');
+if (container !== null) {
+  createApp(Counter, { renderer: createRenderer(), container }).mount();
+}
+```
+
+`vite.config.ts`:
+
+```ts
+import { tarsierCompilerPlugin } from '@tarsier/compiler/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [tarsierCompilerPlugin()],
+});
+```
+
+The shared TypeScript configuration uses the automatic JSX runtime with
+`"jsx": "react-jsx"` and `"jsxImportSource": "@tarsier/core"`.
+
+## What happens in a component
+
+- `createSignal` returns a `[read, write]` pair. The component renders once; the compiler wraps
+  dynamic expressions such as `{count()}` in fine-grained bindings that update only the affected
+  DOM node.
+- Event handlers (`onClick`, `onInput`, `onSubmit`, …) are attached directly to DOM elements.
+- A `.trs` `@style` section is scoped by default using `data-tarsier-scope`; `@style global` emits
+  global CSS.
+- `onMount` runs after the first DOM insertion and `onCleanup` runs before re-renders and on
+  unmount. Component-local cleanup is owned by the reactive root.
+
+## Next steps
+
+- [File types](/guide/file-types)
+- [Single-file components](/fundamentals/single-file-components)
+- [Signals](/reactivity/signals), [effects](/reactivity/effects), [memos](/reactivity/memos), and
+  [batching](/reactivity/batching)
+- [Context](/advanced/context)
+- [Routing](/api/router), [Content & CMS](/advanced/content), and [Data](/advanced/data)
+- [Capability map](/guide/capabilities)

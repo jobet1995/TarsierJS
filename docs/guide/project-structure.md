@@ -9,15 +9,18 @@ framework code is written in TypeScript and distributed as ESM packages with dec
 
 ```text
 tarsierjs/
-├── packages/          # Twenty-five @tarsier/* ESM packages
-├── examples/          # Seven standalone example applications (placeholders)
+├── packages/          # Twenty-five @tarsier/* ESM packages (all phases implemented)
+├── examples/          # Seven runnable example applications
 ├── editors/vscode/    # Declarative VS Code extension (icons + grammars for Tarsier file types)
 ├── docs/              # VitePress documentation (this site)
-├── tests/             # Integration, type, fixture, e2e, and benchmark placeholders
-├── scripts/           # Build/release orchestration placeholders
+├── tests/             # Integration, type tests, fixtures, and e2e/benchmark directories
+├── scripts/           # Build/release orchestration placeholders (not yet wired)
 ├── .changeset/        # Changesets configuration
 └── .github/workflows/ # CI, test, build, and release (disabled) workflows
 ```
+
+All six phases are implemented. The examples are runnable with `npm run dev`/`npm run build`
+after building the workspace packages; packages remain `0.0.0` and are not yet published to npm.
 
 ## Tarsier file types
 
@@ -105,7 +108,7 @@ applications. See the [Capability map](/guide/capabilities) for every package an
 @tarsier/cli             ──► development/build tooling
 ```
 
-Rules enforced by review (and planned for `scripts/verify-packages.ts`):
+Architecture rules (planned to be automated by `scripts/verify-packages.ts`):
 
 - `@tarsier/reactivity` owns the only ownership and cleanup implementation; core only re-exports it.
 - `@tarsier/core` never imports `@tarsier/runtime-dom`; the renderer adapter boundary lives in
@@ -127,3 +130,4 @@ Rules enforced by review (and planned for `scripts/verify-packages.ts`):
 - [ ] Implement `scripts/verify-packages.ts` to check exports, manifests, and the dependency graph
       automatically.
 - [ ] Generate this package table from package manifests if it starts drifting.
+- [ ] Wire `tarsier.config.trc` loading into `@tarsier/cli` (the file is scaffolded today).

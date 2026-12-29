@@ -1,24 +1,31 @@
-// Hydration entry point placeholder.
-// TODO(Phase 4): attach the client runtime to server-rendered markup through a
-// platform-neutral target interface, reporting mismatches via `HydrationOptions`.
+// Platform-neutral hydration entry point.
 import type { AnyComponent } from '@tarsier/core';
 import type { HydrationHandle, HydrationOptions } from './hydration-types.js';
 
+const HYDRATE_HOOK = Symbol.for('tarsier.hydrate');
+
+interface HydrateHook {
+  (component: AnyComponent, container: unknown, options?: HydrationOptions): HydrationHandle;
+}
+
+function isHydrateHook(value: unknown): value is HydrateHook {
+  return typeof value === 'function';
+}
+
 /**
- * Hydrates server-rendered markup inside `container`.
- *
- * `container` is typed as `unknown` so this package stays platform-neutral; a
- * platform adapter is expected to validate it.
- *
- * @throws Error until Phase 4 is implemented.
+ * Hydrates server-rendered markup inside `container` using the client runtime
+ * registered by `@tarsier/runtime-dom`.
  */
 export function hydrate(
   component: AnyComponent,
   container: unknown,
   options?: HydrationOptions,
 ): HydrationHandle {
-  void component;
-  void container;
-  void options;
-  throw new Error('@tarsier/server-renderer: hydrate() is not implemented yet.');
+  const hook = (globalThis as unknown as Record<symbol, unknown>)[HYDRATE_HOOK];
+  if (!isHydrateHook(hook)) {
+    throw new Error(
+      '@tarsier/server-renderer: hydrate() requires @tarsier/runtime-dom to be loaded in the client runtime.',
+    );
+  }
+  return hook(component, container, options);
 }

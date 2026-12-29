@@ -1,7 +1,7 @@
 // Public entry point for @tarsier/router.
 //
-// Phase 3 priority: implement client-side routing. Every export below is a
-// placeholder that throws a "not implemented" error.
+// Client-side routing: route matching, reactive router state, guards, history
+// integration, and the <Link> / <RouterView> components.
 export { defineRoutes } from './routes/define-routes.js';
 export { matchRoute } from './routes/match-route.js';
 export { createRouter } from './router/create-router.js';

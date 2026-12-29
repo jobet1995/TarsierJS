@@ -14,9 +14,9 @@ file in `.changeset/`.
 
 ## Current status
 
-Tarsier.js is in its initial scaffolding phase. All packages are `0.0.0` placeholders and no
-publishing pipeline is active yet. Release automation in `.github/workflows/release.yml` is
-intentionally disabled until the Phase 1 packages are implemented.
+All six development phases are implemented in this workspace. Packages remain at version `0.0.0`
+and are not published yet, and release automation in `.github/workflows/release.yml` is
+intentionally disabled until the first release is prepared.
 
 See the [Changesets documentation](https://github.com/changesets/changesets/blob/main/docs/intro-to-using-changesets.md)
 for details on how changesets are consumed.

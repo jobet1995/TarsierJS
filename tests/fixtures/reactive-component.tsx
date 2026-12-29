@@ -1,12 +1,20 @@
-// Fixture for future fine-grained reactivity integration tests.
-// TODO(Phase 1): replace the static output with a signal-backed value once
-// @tarsier/reactivity and @tarsier/runtime-dom are implemented.
+// Signal-backed fixture component used by reactive integration tests.
+import type { Component } from '@tarsier/core';
 import type { JSX } from '@tarsier/core/jsx-runtime';
+import { createSignal } from '@tarsier/reactivity';
 
-export function ReactiveCounter(): JSX.Element {
-  return (
-    <output data-testid="count" data-placeholder="true">
-      0
-    </output>
-  );
+export function createReactiveCounter(): Component {
+  const [count, setCount] = createSignal(0);
+
+  return function ReactiveCounter(): JSX.Element {
+    return (
+      <div class="counter-widget">
+        <button type="button" onClick={() => setCount((value) => value + 1)}>
+          Increment
+        </button>
+        <output data-testid="count">{count()}</output>
+        <span data-testid="static">unaffected</span>
+      </div>
+    );
+  };
 }

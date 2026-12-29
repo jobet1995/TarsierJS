@@ -1,48 +1,62 @@
 # @tarsier/language-server
 
-> Language-server and editor-tooling foundation for `.trs` single-file components and Tarsier.js
-> projects.
+> Editor-tooling facade for `.trs`, `.trx`, `.trc`, `.tsx`, `.ts`, and Markdown documents in
+> Tarsier.js projects.
 
-**Status:** scaffolding only (Phase 6 priority). `createLanguageServer()` is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm). The facade is done; an LSP
+stdio/JSON-RPC transport and VS Code client are still planned.
 
-## Responsibility
+## Exports
 
-- `server/` — `createLanguageServer` and `LanguageServer`, `LanguageServerOptions`, `TextDocument`
-  types
+- `createLanguageServer(options?)` — creates a transport-agnostic editor-tooling facade.
+
+Types: `LanguageServer`, `LanguageServerOptions`, `TextDocument`, `Position`, `Range`,
+`CompletionItem`, `DocumentSymbol`, `Location` (plus `CompilerDiagnostic` from
+`@tarsier/compiler` is used in return types).
+
+## Usage
 
 ```ts
 import { createLanguageServer } from '@tarsier/language-server';
 
-// Planned usage — currently throws "not implemented".
 const server = createLanguageServer({ workspaceRoot: process.cwd() });
-const diagnostics = server.diagnose({
+
+server.openDocument({
   uri: 'file:///app/src/Counter.trs',
   languageId: 'tarsier',
-  text: '...',
+  text: source,
 });
+
+const diagnostics = server.getDiagnostics('file:///app/src/Counter.trs');
+const completions = server.complete('file:///app/src/Counter.trs', { line: 3, character: 8 });
+const symbols = server.documentSymbols('file:///app/src/Counter.trs');
+const definition = server.definition('file:///app/src/Counter.trs', { line: 5, character: 12 });
+server.closeDocument('file:///app/src/Counter.trs');
+server.dispose();
 ```
 
-## Existing behaviour
+## Behaviour
 
-| Export                 | Kind     | Current state        |
-| ---------------------- | -------- | -------------------- |
-| `createLanguageServer` | function | Placeholder (throws) |
-
-## Design notes
-
-- The facade is intentionally transport-agnostic: an LSP transport layer (JSON-RPC over stdio) will
-  wrap `LanguageServer` once the analysis features exist.
-- `.trs` documents are split into TypeScript + JSX code and an optional `@style` section; diagnostics
-  will reuse `@tarsier/compiler` (including its `CompilerDiagnostic` type) instead of reimplementing
-  TypeScript checking.
-- A VS Code extension (syntax highlighting, language configuration, LSP client) will live in a
-  separate editor package, not in this runtime package.
-- Platform-neutral: no `DOM` or Node types in the package project.
+- **Document lifecycle:** `openDocument`/`open`, `changeDocument`/`change` (accepts either a full
+  `TextDocument` or `(uri, text)`), `closeDocument`/`close`, `getDocument`, and `dispose`. Open
+  documents cache diagnostics until changed or closed.
+- **Diagnostics:** compiler-backed for `.trs` (SFC parsing plus compile diagnostics), `.trx`/`.tsx`/
+  `.ts` via TypeScript parse diagnostics, `.trc` as TypeScript, and Markdown. Accepts a
+  `TextDocument` or an open document URI.
+- **Completions:** `@tarsier/*` imports, `.trs` `@style`/`@style global` sections, CSS properties,
+  JSX tags/components, and JSX attributes. Accepts a document or open URI plus a zero-based
+  `Position`.
+- **Document symbols:** components, functions, consts, variables, interfaces, types, classes, and
+  `@style` sections with ranges and nested children.
+- **Go-to-definition:** local declarations, local component/import bindings, and relative module
+  specifiers, returning a `Location` or `null`.
+- **Transport-agnostic:** no DOM or Node types in the public API. A future LSP transport wraps this
+  facade and maps results to protocol responses. The declarative VS Code extension in
+  `editors/vscode` currently provides icons and grammars only; wiring an LSP client is planned.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
@@ -52,5 +66,4 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/compiler` (type-only dependency for `CompilerDiagnostic` today; diagnostics pipeline
-  later)
+- `@tarsier/compiler`

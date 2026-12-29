@@ -1,16 +1,27 @@
-// Reactive `show` directive placeholder.
-// TODO(Phase 1): toggle visibility in place without recreating DOM nodes.
+// Reactive `show` directive.
+import { createEffect, createRoot } from '@tarsier/reactivity';
 
 /** Reactive visibility source for the `show` directive. */
 export type VisibilitySource = () => boolean;
 
 /**
- * Binds an element's visibility to a reactive source and returns a disposer.
- *
- * @throws Error until the Phase 1 renderer is implemented.
+ * Binds an element's visibility to a reactive source. Toggles inline display
+ * in place without recreating the element and returns a disposer.
  */
 export function applyShow(element: HTMLElement, visible: VisibilitySource): () => void {
-  void element;
-  void visible;
-  throw new Error('@tarsier/runtime-dom: the show directive is not implemented yet.');
+  const originalDisplay = element.style.display;
+  const dispose = createRoot((disposeRoot) => {
+    createEffect(() => {
+      element.style.display = visible() ? originalDisplay : 'none';
+    });
+    return disposeRoot;
+  });
+
+  let active = true;
+  return () => {
+    if (!active) return;
+    active = false;
+    dispose();
+    element.style.display = originalDisplay;
+  };
 }

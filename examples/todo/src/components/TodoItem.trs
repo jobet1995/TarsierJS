@@ -7,9 +7,9 @@ export interface Todo {
 export interface TodoItemProps {
   readonly todo: Todo;
   readonly onToggle: (id: string) => void;
+  readonly onRemove: (id: string) => void;
 }
 
-// Placeholder single-file component — not compiled yet (Phase 2).
 export default function TodoItem(props: TodoItemProps) {
   return (
     <li class={props.todo.done ? 'todo-item done' : 'todo-item'}>
@@ -21,16 +21,40 @@ export default function TodoItem(props: TodoItemProps) {
         />
         <span>{props.todo.title}</span>
       </label>
+      <button type="button" class="remove" onClick={() => props.onRemove(props.todo.id)}>
+        Remove
+      </button>
     </li>
   );
 }
 
 @style
 .todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   list-style: none;
+  padding: 0.35rem 0;
+}
+
+.todo-item label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .todo-item.done span {
   text-decoration: line-through;
   opacity: 0.6;
+}
+
+.todo-item .remove {
+  font: inherit;
+  color: #b91c1c;
+  background: transparent;
+  border: 1px solid #fca5a5;
+  border-radius: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
 }

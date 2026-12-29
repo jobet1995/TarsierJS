@@ -1,14 +1,25 @@
-// Context example shell.
-// TODO(Phase 1): share theme state through `createContext` and `useContext`
-// once context is implemented.
+// Context example: provide a reactive theme accessor through context.
 import type { JSX } from '@tarsier/core/jsx-runtime';
+import { createSignal } from '@tarsier/reactivity';
+import ThemedPanel from './components/ThemedPanel.trs';
+import { ThemeContext, type ThemeName } from './theme';
 
 export function App(): JSX.Element {
+  const [theme, setTheme] = createSignal<ThemeName>('light');
+
   return (
     <main>
       <h1>Context</h1>
       <p>See changes. React instantly.</p>
-      <p>TODO: this example will share theme state through createContext and useContext.</p>
+      <ThemeContext.Provider value={theme}>
+        <ThemedPanel />
+      </ThemeContext.Provider>
+      <button
+        type="button"
+        onClick={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
+      >
+        Toggle theme
+      </button>
     </main>
   );
 }

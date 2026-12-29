@@ -1,23 +1,43 @@
-// Query string helpers placeholder.
-// TODO(Phase 3): implement query parsing and serialisation with encoding.
+// Query string helpers with percent-encoding support.
 import type { QueryParams } from '../routes/route-types.js';
+
+function decodeComponent(value: string): string {
+  const withSpaces = value.replace(/\+/g, ' ');
+  try {
+    return decodeURIComponent(withSpaces);
+  } catch {
+    return withSpaces;
+  }
+}
 
 /**
  * Parses a query string (with or without a leading `?`).
- *
- * @throws Error until the Phase 3 router is implemented.
  */
 export function parseQuery(search: string): QueryParams {
-  void search;
-  throw new Error('@tarsier/router: parseQuery() is not implemented yet.');
+  const query: Record<string, string> = {};
+  const source = search.startsWith('?') ? search.slice(1) : search;
+  if (source.length === 0) return query;
+
+  for (const part of source.split('&')) {
+    if (part.length === 0) continue;
+    const equalsIndex = part.indexOf('=');
+    const rawKey = equalsIndex === -1 ? part : part.slice(0, equalsIndex);
+    const rawValue = equalsIndex === -1 ? '' : part.slice(equalsIndex + 1);
+    const key = decodeComponent(rawKey);
+    query[key] = decodeComponent(rawValue);
+  }
+
+  return query;
 }
 
 /**
  * Serialises query parameters into a query string without a leading `?`.
- *
- * @throws Error until the Phase 3 router is implemented.
  */
 export function stringifyQuery(query: QueryParams): string {
-  void query;
-  throw new Error('@tarsier/router: stringifyQuery() is not implemented yet.');
+  const parts: string[] = [];
+  for (const [key, value] of Object.entries(query)) {
+    if (value === undefined || value === null) continue;
+    parts.push(`${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`);
+  }
+  return parts.join('&');
 }

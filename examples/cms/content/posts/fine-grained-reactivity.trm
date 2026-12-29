@@ -1,23 +1,23 @@
 ---
 title: Fine-grained reactivity without a virtual DOM
-description: How Tarsier.js plans to update only the DOM nodes affected by state changes.
-date: 2026-12-29
+description: How Tarsier.js updates only the DOM nodes affected by state changes.
+date: 2026-12-28
 author: jobet
 tags:
   - reactivity
   - architecture
-draft: true
+draft: false
 ---
 
 # Fine-grained reactivity without a virtual DOM
 
-Tarsier.js is designed around fine-grained reactivity and direct DOM rendering. Instead of diffing
-a virtual DOM tree, each DOM binding is meant to subscribe to the exact reactive state it reads.
+Tarsier.js is built around fine-grained reactivity and direct DOM rendering. Instead of diffing a
+virtual DOM tree, each DOM binding subscribes to the exact reactive state it reads.
 
-## Planned behaviour
+## How an update flows
 
 1. A binding reads a signal and records the dependency.
 2. The signal changes and schedules only the affected observers.
 3. The affected DOM node updates in place; sibling nodes are untouched.
 
-> Reactive primitives and the DOM renderer are Phase 1 placeholders today.
+Batch several writes together with `batch()` so dependent effects run once with the final values.

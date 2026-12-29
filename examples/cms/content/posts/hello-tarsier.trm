@@ -6,23 +6,24 @@ author: jobet
 tags:
   - announcement
   - tarsierjs
-draft: true
+draft: false
 ---
 
 # Hello, Tarsier.js
 
-This is placeholder content for the CMS example. It shows the planned CMS-like structure: one
-folder per collection, one Markdown file per entry, and typed frontmatter at the top of each file.
+Tarsier.js is a TypeScript-first full-stack framework built around fine-grained reactivity,
+direct DOM updates, and code-first `.trs` single-file components.
 
-> Nothing renders this file yet. `@tarsier/content` is a Phase 4 placeholder.
+## What makes it different
 
-## What this example will show
+- Signals and ownership are the single reactive model across the framework.
+- Components are TypeScript + JSX; there is no separate template language.
+- Content is a first-class, file-based Markdown collection layer.
 
-- Loading the `posts` collection from Markdown files
-- Querying entries by typed frontmatter
-- Rendering Markdown bodies through Tarsier.js components
+> See changes. React instantly.
 
 ```ts
-// Planned API shape — currently throws "not implemented".
-const posts = getCollection(content, 'posts');
+import { createSignal } from '@tarsier/reactivity';
+
+const [count, setCount] = createSignal(0);
 ```

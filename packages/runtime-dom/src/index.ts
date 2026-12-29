@@ -1,8 +1,7 @@
 // Public entry point for @tarsier/runtime-dom.
 //
-// Phase 1 priority: replace the placeholder throws with a direct DOM renderer
-// that subscribes to fine-grained reactive bindings and updates only the
-// affected nodes.
+// Direct DOM renderer that subscribes to fine-grained reactive bindings and
+// updates only the affected nodes.
 export { createRenderer } from './renderer/create-renderer.js';
 export { mount } from './renderer/mount.js';
 export { unmount } from './renderer/unmount.js';

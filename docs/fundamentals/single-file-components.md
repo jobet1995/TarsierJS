@@ -4,11 +4,11 @@ title: Single-file components
 
 # Single-file components (`.trs`)
 
-::: warning Status: format defined, not implemented (Phase 2)
+::: tip Status: implemented
 `.trs` — short for Tarsier — is Tarsier.js's own single-file component extension: code-first,
-minimal, and deliberately **not** a Vue-style template/script/style split. `parseSfc()` and `compileSfc()` in
-`@tarsier/compiler` are placeholders that throw "not implemented", the Vite plugin does not handle
-`.trs` imports yet, and the sample files in `examples/` are not compiled.
+minimal, and deliberately **not** a Vue-style template/script/style split. `parseSfc()` and
+`compileSfc()` in `@tarsier/compiler` compile `.trs` files, and the Vite plugin handles `.trs`
+imports (including virtual CSS imports) in development and builds.
 :::
 
 Tarsier.js keeps single-file components simple: **one file, one component function, one optional
@@ -72,9 +72,9 @@ Everything before `@style` is a normal TypeScript module with JSX. Everything af
    lists are ordinary JavaScript expressions and array methods.
 4. **One optional `@style` section.** It must be the last thing in the file, start at column 0 on
    its own line, and appear at most once.
-5. **Scoped styles by default.** An `@style` section applies only to the component's own elements
-   (the compiler will add a generated scope attribute to the markup and rewrite selectors). Use
-   `@style global` when styles must apply document-wide.
+5. **Scoped styles by default.** An `@style` section applies only to the component's own elements:
+   the compiler adds a `data-tarsier-scope` attribute to intrinsic JSX elements and rewrites CSS
+   selectors to match it. Use `@style global` when styles must apply document-wide.
 
 ```text
 @style global
@@ -98,32 +98,43 @@ A file has zero or one `@style` section: either `@style` (scoped) or `@style glo
 Tarsier borrows the _idea_ of co-locating a component's styles with its code, then removes
 everything else that a single-file format usually adds.
 
-## Existing API surface
+## API surface
 
-| Export                         | Kind     | Current state        |
-| ------------------------------ | -------- | -------------------- |
-| `parseSfc(source, fileName?)`  | function | Placeholder (throws) |
-| `compileSfc(source, options?)` | function | Placeholder (throws) |
+| Export                         | Kind     | Summary                                                                                                                     |
+| ------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `parseSfc(source, fileName?)`  | function | Splits the optional trailing `@style` section and returns `SfcDescriptor` (`fileName`, `code`, `style`).                    |
+| `compileSfc(source, options?)` | function | Compiles the component module, optional CSS, descriptor, and source map into `SfcCompileResult`. Requires a default export. |
 
 Types exported from `@tarsier/compiler`: `SfcDescriptor` (`code`, `style`, `fileName`),
 `SfcStyleBlock` (`content`, `mode`, `loc`), `SfcStyleMode` (`"scoped" | "global"`),
 `SfcSourceLocation`, `SfcCompileOptions`, and `SfcCompileResult` (`code`, `css`, `descriptor`,
 `map?`).
 
-## Planned compilation
+## How compilation works
 
 1. `parseSfc(source, fileName?)` splits the optional trailing `@style` section from the TypeScript +
-   JSX module, returning `{ code, style }` with source offsets.
-2. The TypeScript compiler API erases types and compiles JSX with the automatic runtime; the default
-   export is validated as the component.
-3. The `@style` section is processed as CSS. For scoped styles, selectors are rewritten with a
-   generated scope id; `@style global` is emitted unchanged.
-4. `compileSfc(source, options?)` returns the component module (`code`) and the CSS (`css`).
-5. The Vite plugin (`@tarsier/compiler/vite`) compiles `.trs` imports into component modules.
+   JSX module. The marker line must start at column 0 and be exactly `@style` or `@style global`;
+   indented markers, other text, and multiple markers throw errors. It returns `{ fileName, code,
+style }` with source offsets for the CSS content.
+2. `compileSfc(source, options?)` validates that the module has a default export.
+3. The TypeScript compiler API erases types and compiles JSX with the automatic runtime
+   (`jsxImportSource` defaults to `@tarsier/core`; `dev: true` emits `jsxDEV`). Dynamic expressions in
+   intrinsic JSX are wrapped in reactive thunks so the DOM renderer can update them individually.
+4. For scoped styles, intrinsic JSX elements receive `data-tarsier-scope="<scopeId>"` and selectors
+   are rewritten to `[data-tarsier-scope="<scopeId>"]` (before pseudo-elements). Nested at-rules such
+   as `@media`, `@supports`, `@container`, `@layer`, `@document`, `@scope`, and `@starting-style` are
+   rewritten recursively; `@keyframes` and other non-nested at-rules are left untouched. `@style
+global` is emitted unchanged.
+5. `compileSfc` returns `{ code, css, descriptor, map? }`: the compiled ESM module, CSS or `null`,
+   the parsed descriptor, and the parsed source map.
+6. The Vite plugin (`@tarsier/compiler/vite`) compiles `.trs` imports through `compileSfc`, appends a
+   virtual `?tarsier-style.css` import when CSS is present, and serves that CSS from memory. It also
+   compiles `.trx`, `.tsx`, and `.trc` modules. See the [Compiler API](/api/compiler) for options and
+   details.
 
 ## Sample files
 
-Uncompiled placeholder `.trs` components live in the examples:
+Sample `.trs` components live in the examples and are compiled by the Vite plugin:
 
 - `examples/counter/src/components/Counter.trs`
 - `examples/todo/src/components/TodoItem.trs`
@@ -141,38 +152,32 @@ See [File types](/guide/file-types) for the full extension family and its toolin
 
 `editors/vscode` contains a declarative VS Code extension for all four Tarsier file types:
 
-- **Tarsier file icon:** `.trs` (and `.trx`, `.trm`, `.trc`) are registered with their own language
-  ids and the **Tarsier logo** as their default file icon (`contributes.languages[].icon`).
-- **Tarsier Icons theme:** a bundled file icon theme mapping all four extensions to the Tarsier logo
-  for icon themes that don't fall back to language icons (Preferences: File Icon Theme → Tarsier
-  Icons).
+- **Per-extension Tarsier logos:** `.trs` (amber `<>`), `.trx` (sky-blue `{}`), `.trm` (mint `#`),
+  and `.trc` (violet sliders) are registered with their own language ids and logos as their default
+  file icons (`contributes.languages[].icon` → `trs.png`, `trx.png`, `trm.png`, `trc.png`).
+- **Tarsier Icons theme:** a bundled file icon theme mapping each of the four extensions to its own
+  SVG logo (`trs.svg`, `trx.svg`, `trm.svg`, `trc.svg`) for icon themes that don't fall back to
+  language icons (Preferences: File Icon Theme → Tarsier Icons).
 - **Own syntax grammars:** `source.tarsier` owns the `.trs` layout (`@style` / `@style global`
-  directives and Tarsier imports) while embedding TypeScript/TSX for the code section and CSS after
-  `@style`. `source.trx` handles `.trx` modules, `source.trm` handles `.trm` Markdown (YAML
-  frontmatter + Markdown), and `source.trc` handles `.trc` config. The `tarsier.injection` grammar
-  layers Tarsier import scopes (`@tarsier/*`, `*.trs`/`*.trx`) onto `.ts`/`.tsx` files without
-  replacing VS Code's built-in TypeScript syntax. Language configuration covers brackets, comments,
-  and folding.
+  directives) while embedding TypeScript/TSX for the code section and CSS after `@style`.
+  `source.trx` handles `.trx` modules (embedded TSX), `source.trm` handles `.trm` Markdown (YAML
+  frontmatter + Markdown), and `source.trc` handles `.trc` config (embedded TypeScript). The
+  `tarsier.injection` and `tarsier.export-injection` grammars layer Tarsier scopes onto import and
+  re-export specifiers (`@tarsier/*`, `*.trs`/`*.trx`) across `.ts`, `.tsx`, `.trs`, `.trx`, and
+  `.trc` without replacing VS Code's built-in TypeScript/TSX syntax. Language configuration covers
+  brackets, comments, and folding.
 - **Try it:** Extensions view → `...` → **Install Extension from Location…** → select
   `editors/vscode` (or open `editors/vscode` in VS Code and press F5).
 
-It contains no runtime code: diagnostics and completions will come from `@tarsier/language-server`
-once implemented. Windows Explorer file association needs an OS-level installer;
-`editors/vscode/icons/tarsier.ico` is included for that purpose.
+The extension is declarative (icons, grammars, and language configuration) and contains no runtime
+code. Windows Explorer file association needs an OS-level installer; per-extension `.ico` assets
+(`trs.ico`, `trx.ico`, `trm.ico`, `trc.ico`) and the primary `tarsier.ico` are included for that
+purpose.
 
-## Open design questions
+## Current limits and notes
 
-- How scoped CSS is rewritten (attribute selectors vs. another strategy) and whether CSS modules
-  should be supported.
-- Whether TypeScript tooling resolves `.trs` imports through generated virtual modules, an
-  editor language server, or both.
-- Whether non-component exports from a `.trs` file (types, constants) should be encouraged or
-  kept minimal; the default export is always the component.
-
-## TODO
-
-- [ ] Implement `parseSfc` and `compileSfc` (Phase 2).
-- [ ] Add `.trs` transform support to the Vite plugin.
-- [ ] Decide the scoped-style rewriting strategy.
-- [ ] Scaffold editor support (for example a VS Code extension with syntax highlighting and a
-      language server) once the format is stable.
+- Scoped styles use `data-tarsier-scope` attribute selectors; CSS modules are not implemented.
+- The compiler requires a default export; additional named exports (types, constants) are passed
+  through.
+- TypeScript tooling for `.trs` imports is provided by the Vite compiler plugin; the VS Code
+  extension remains syntax and icon support.

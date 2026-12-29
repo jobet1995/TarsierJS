@@ -22,7 +22,7 @@ export type {
 } from './types/component.js';
 
 export { createContext, useContext } from './context/create-context.js';
-export type { Context } from './context/context-types.js';
+export type { Context, ContextProviderProps } from './context/context-types.js';
 
 export { onMount } from './lifecycle/on-mount.js';
 export { onCleanup } from './lifecycle/on-cleanup.js';

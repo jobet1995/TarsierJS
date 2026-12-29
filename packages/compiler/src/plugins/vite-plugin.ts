@@ -1,8 +1,8 @@
-// Vite plugin placeholder for Tarsier.js compilation.
-// TODO(Phase 2): implement the transform hooks using the compiler pipeline in
-// this package: compile `.trs` single-file component imports with
-// `compileSfc` and JSX in `.tsx` files using the JSX transform.
+// Vite plugin for Tarsier.js compilation.
+import path from 'node:path';
 import type { Plugin } from 'vite';
+import { compileModuleText } from '../internal/ts-utils.js';
+import { compileSfc } from '../sfc/compile-sfc.js';
 
 /** Options for the Tarsier.js Vite plugin. */
 export interface TarsierPluginOptions {
@@ -12,15 +12,88 @@ export interface TarsierPluginOptions {
   readonly development?: boolean;
 }
 
-/**
- * Creates the Tarsier.js Vite plugin.
- *
- * @throws Error until the Phase 2 compiler is implemented. Every example's
- * `vite.config.ts` calls this function, so Vite stops with this message.
- */
+interface RawSourceMap {
+  version: number;
+  sources: string[];
+  names: string[];
+  mappings: string;
+  file?: string;
+  sourceRoot?: string;
+  sourcesContent?: (string | null)[];
+}
+
+const STYLE_SUFFIX = '?tarsier-style.css';
+const JSX_EXTENSIONS = new Set(['.trs', '.trx', '.tsx', '.trc']);
+
+function parseMap(mapText: string | undefined): RawSourceMap | null {
+  if (mapText === undefined) return null;
+  try {
+    return JSON.parse(mapText) as RawSourceMap;
+  } catch {
+    return null;
+  }
+}
+
+/** Creates the Tarsier.js Vite plugin. */
 export function tarsierCompilerPlugin(options?: TarsierPluginOptions): Plugin {
-  void options;
-  throw new Error('@tarsier/compiler: the Vite plugin is not implemented yet.');
+  const styles = new Map<string, string>();
+  let development = options?.development ?? false;
+  const jsxImportSource = options?.jsxImportSource ?? '@tarsier/core';
+
+  return {
+    name: 'tarsier',
+    enforce: 'pre',
+
+    configResolved(config) {
+      if (options?.development === undefined) {
+        development = config.command === 'serve';
+      }
+    },
+
+    resolveId(source) {
+      if (source.endsWith(STYLE_SUFFIX)) return source;
+      return null;
+    },
+
+    load(id) {
+      if (id.endsWith(STYLE_SUFFIX)) {
+        const base = id.slice(0, -STYLE_SUFFIX.length);
+        return styles.get(base) ?? null;
+      }
+      return null;
+    },
+
+    transform(code, id) {
+      if (id.includes('\0') || id.includes('?')) return null;
+      if (id.includes('/node_modules/') || id.includes('\\node_modules\\')) return null;
+
+      const extension = path.extname(id).toLowerCase();
+      if (!JSX_EXTENSIONS.has(extension)) return null;
+
+      if (extension === '.trs') {
+        const result = compileSfc(code, {
+          fileName: id,
+          dev: development,
+          jsxImportSource,
+        });
+        let output = result.code;
+        if (result.css !== null) {
+          styles.set(id, result.css);
+          output += `\nimport ${JSON.stringify(`${id}${STYLE_SUFFIX}`)};\n`;
+        }
+        const map = result.map === undefined ? null : (result.map as unknown as RawSourceMap);
+        return { code: output, map };
+      }
+
+      const result = compileModuleText(code, id, {
+        jsxImportSource,
+        development,
+        sourceMap: true,
+        reactive: extension !== '.trc',
+      });
+      return { code: result.code, map: parseMap(result.mapText) };
+    },
+  };
 }
 
 export default tarsierCompilerPlugin;

@@ -3,16 +3,41 @@
 import { describe, expect, it } from 'vitest';
 import { onCleanup as reactivityOnCleanup } from '@tarsier/reactivity';
 import { onCleanup, onMount } from '../src/index.js';
+import { createComponentScope, runWithComponentScope } from '../src/internal/component-context.js';
 
 describe('lifecycle', () => {
-  it.todo('runs onMount callbacks after the component is attached to the DOM');
-  it.todo('runs onCleanup callbacks before re-rendering and on unmount');
-
   it('re-exports onCleanup from @tarsier/reactivity without a second implementation', () => {
     expect(onCleanup).toBe(reactivityOnCleanup);
   });
 
-  it('fails loudly while onMount is still a placeholder', () => {
-    expect(() => onMount(() => undefined)).toThrowError(/onMount\(\) is not implemented/i);
+  it('registers onMount callbacks during a component render', () => {
+    const scope = createComponentScope();
+    const calls: string[] = [];
+
+    runWithComponentScope(scope, () => {
+      onMount(() => calls.push('mounted'));
+    });
+
+    expect(calls).toEqual([]);
+    expect(scope.mountHooks).toHaveLength(1);
+
+    scope.mounted = true;
+    for (const hook of scope.mountHooks.splice(0)) hook();
+    expect(calls).toEqual(['mounted']);
+  });
+
+  it('ignores onMount after the component has mounted', () => {
+    const scope = createComponentScope();
+    scope.mounted = true;
+
+    runWithComponentScope(scope, () => {
+      onMount(() => undefined);
+    });
+
+    expect(scope.mountHooks).toHaveLength(0);
+  });
+
+  it('throws when onMount is called outside component rendering', () => {
+    expect(() => onMount(() => undefined)).toThrowError(/during component rendering/i);
   });
 });

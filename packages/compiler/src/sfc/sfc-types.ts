@@ -51,6 +51,8 @@ export interface SfcCompileOptions {
   readonly dev?: boolean;
   /** Scope id for scoped styles. Generated when omitted. */
   readonly scopeId?: string;
+  /** JSX import source. Defaults to "@tarsier/core". */
+  readonly jsxImportSource?: string;
 }
 
 /** Result of compiling a `.trs` file into a component module and CSS. */

@@ -1,26 +1,52 @@
-import { describe, expect, it } from 'vitest';
-import { createApp } from '@tarsier/core';
+import { createApp, onCleanup, onMount } from '@tarsier/core';
+import type { JSX } from '@tarsier/core/jsx-runtime';
+import { createSignal } from '@tarsier/reactivity';
 import { createRenderer } from '@tarsier/runtime-dom';
-import { Greeting } from '../fixtures/basic-component';
+import { describe, expect, it } from 'vitest';
 
 describe('application lifecycle (integration)', () => {
-  it.todo('mounts an application through a renderer adapter');
-  it.todo('runs onMount callbacks after the first render');
-  it.todo('disposes effects and cleanups on unmount');
+  it('mounts through createApp, runs lifecycle hooks, and disposes on unmount', () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const [count, setCount] = createSignal(0);
+    const events: string[] = [];
 
-  it('resolves the renderer adapter boundary from both workspace packages', () => {
-    expect(typeof createApp).toBe('function');
-    expect(typeof createRenderer).toBe('function');
-    expect(() => createRenderer()).toThrowError(/createRenderer\(\) is not implemented/i);
-  });
+    function Root(): JSX.Element {
+      const value = count();
+      events.push(`render:${value}`);
+      onMount(() => {
+        events.push(`mount:${container.querySelector('output')?.textContent ?? 'missing'}`);
+      });
+      onCleanup(() => {
+        events.push(`cleanup:${value}`);
+      });
+      return (
+        <div>
+          <output data-testid="count">{value}</output>
+        </div>
+      );
+    }
 
-  it('reports that createApp is not implemented yet', () => {
-    const renderer = {
-      mount: () => ({ unmount: () => undefined }),
-    };
+    const app = createApp(Root, { renderer: createRenderer(), container });
+    app.mount();
 
-    expect(() =>
-      createApp(Greeting, { renderer, container: document.createElement('div') }),
-    ).toThrowError(/createApp\(\) is not implemented/i);
+    expect(container.querySelector('output')?.textContent).toBe('0');
+    expect(events).toEqual(['render:0', 'mount:0']);
+
+    setCount(1);
+    expect(container.querySelector('output')?.textContent).toBe('1');
+    expect(events).toEqual(['render:0', 'mount:0', 'cleanup:0', 'render:1']);
+
+    app.unmount();
+    expect(container.innerHTML).toBe('');
+    expect(events).toEqual(['render:0', 'mount:0', 'cleanup:0', 'render:1', 'cleanup:1']);
+
+    setCount(2);
+    expect(events).toHaveLength(5);
+
+    expect(() => app.mount()).not.toThrow();
+    app.unmount();
+    expect(() => app.unmount()).not.toThrow();
+    container.remove();
   });
 });

@@ -1,46 +1,65 @@
 # @tarsier/head
 
-> SSR-ready document head and SEO metadata management for Tarsier.js applications.
+> Platform-neutral document head and SEO metadata management for Tarsier.js.
 
-**Status:** scaffolding only (Phase 5 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `head/` — `createHead` (`HeadManager`) for title, meta, link, script, style, and base entries;
-  `renderHead` for server-side HTML output
+| Export       | Description                                                             |
+| ------------ | ----------------------------------------------------------------------- |
+| `createHead` | Creates a head manager with optional `titleTemplate` and `defaultTitle` |
+| `renderHead` | Renders a `ResolvedHead` as escaped HTML tags for SSR                   |
+
+Types: `HeadEntry`, `HeadManager`, `HeadOptions`, `HeadTagName`, `ResolvedHead`.
+
+## Usage
 
 ```ts
-import { renderHead, createHead } from '@tarsier/head';
+import { createHead, renderHead } from '@tarsier/head';
 
-// Planned usage — every function currently throws "not implemented".
-const head = createHead({ titleTemplate: '%s · Tarsier.js', defaultTitle: 'Tarsier.js' });
-head.set({ tag: 'meta', key: 'description', attrs: { name: 'description', content: '...' } });
-const html = renderHead(head.resolve());
+const head = createHead({
+  titleTemplate: '%s · Tarsier.js',
+  defaultTitle: 'Tarsier.js',
+});
+
+head.set({ tag: 'title', text: 'Home' });
+head.set({
+  tag: 'meta',
+  key: 'description',
+  attrs: { name: 'description', content: 'See changes. React instantly.' },
+});
+head.set({
+  tag: 'link',
+  key: 'canonical',
+  attrs: { rel: 'canonical', href: 'https://tarsier.dev/' },
+});
+
+const resolved = head.resolve();
+const html = renderHead(resolved);
+// <title>Home · Tarsier.js</title>
+// <meta name="description" content="See changes. React instantly.">
+// <link rel="canonical" href="https://tarsier.dev/">
 ```
 
-## Existing behaviour
+## Behaviour
 
-| Export       | Kind     | Current state        |
-| ------------ | -------- | -------------------- |
-| `createHead` | function | Placeholder (throws) |
-| `renderHead` | function | Placeholder (throws) |
-
-`HeadEntry`, `HeadManager`, `HeadOptions`, `HeadTagName`, and `ResolvedHead` types are exported
-from the package root.
-
-## Design notes
-
-- The package works on **descriptors** (plain objects), never on browser globals, so the same head
-  entries can be collected during server rendering and reconciled during hydration.
-- Title templates, deduplication by `key`, deterministic ordering, and HTML escaping are planned.
-- Integration points: `@tarsier/server-renderer` (collect and stream head tags, hydrate without
-  duplicates), `@tarsier/content` (SEO fields from frontmatter), and `@tarsier/router` (per-route
-  head entries).
+- Supported tags: `title`, `meta`, `link`, `script`, `style`, and `base`.
+- Keyed entries replace an existing entry with the same `key` in place (keeping its original
+  position) or append when new; unkeyed entries append in call order.
+- `remove(key)` removes entries with that key; `clear()` empties the manager.
+- `resolve()` extracts `title` entries into the resolved `title` field (the last title wins),
+  applies `titleTemplate` by replacing every `%s`, or falls back to `defaultTitle` when no title
+  entry exists. Remaining entries resolve in insertion order.
+- `renderHead` outputs the title first (when non-null), then entries separated by newlines.
+  Attributes and text are HTML-escaped; `meta`, `link`, and `base` are emitted as void tags; invalid
+  attribute names are skipped. Output is deterministic.
+- Never touches `document`, so it works safely during server rendering; embed
+  `renderHead(head.resolve())` in the document `<head>`.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
@@ -50,4 +69,4 @@ npm test
 
 ## Dependencies
 
-- No runtime dependencies yet.
+No runtime dependencies.

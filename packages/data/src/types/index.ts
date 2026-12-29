@@ -17,3 +17,9 @@ export type {
   RestMethodOptions,
   RestRequestOptions,
 } from '../rest/rest-types.js';
+export type {
+  FetchLike,
+  FetchRequestInit,
+  FetchResponse,
+  FetchResponseHeaders,
+} from '../shared/fetch-types.js';

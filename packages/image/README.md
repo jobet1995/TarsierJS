@@ -1,41 +1,73 @@
 # @tarsier/image
 
-> Responsive Image component and build-time image optimization for Tarsier.js.
+> Responsive, layout-shift-safe images and deterministic build-time image optimization planning
+> for Tarsier.js.
 
-**Status:** scaffolding only (Phase 6 priority). Both runtime exports are typed placeholders that
-throw a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `image/` — `Image` component plus `optimizeImage` and image option/result types
+| Export          | Description                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| `Image`         | Renders a responsive `<img>` with required `alt`, intrinsic dimensions, and lazy loading  |
+| `optimizeImage` | Plans content-hashed AVIF/WebP/legacy variants and a `srcset`; registers them for `Image` |
 
-```text
-<Image src="/images/hero.png" alt="Tarsier at dusk" width={1200} height={630} priority />
+Types: `ImageProps`, `ImageFormat` (`'avif' | 'webp' | 'png' | 'jpg'`), `ImageOptimizerOptions`,
+`ImageTransformResult`.
+
+## Usage
+
+```ts
+import { optimizeImage } from '@tarsier/image';
+
+const result = await optimizeImage('/images/hero-1200x630.png', {
+  formats: ['avif', 'webp', 'png'],
+  widths: [320, 640, 960],
+  quality: 80,
+});
+// result: { src, srcset, width, height }
 ```
 
-## Existing exports
+```tsx
+import { Image } from '@tarsier/image';
 
-| Export          | Kind      | Current state        |
-| --------------- | --------- | -------------------- |
-| `Image`         | component | Throws when rendered |
-| `optimizeImage` | function  | Placeholder (throws) |
+export function Hero() {
+  return (
+    <Image
+      src="/images/hero-1200x630.png"
+      alt="Tarsier on a branch"
+      width={1200}
+      height={630}
+      sizes="(max-width: 768px) 100vw, 640px"
+      priority
+    />
+  );
+}
+```
 
-Types: `ImageProps`, `ImageFormat`, `ImageOptimizerOptions`, `ImageTransformResult`.
+## Behaviour
 
-## Design notes
-
-- **Build-time, not a runtime service:** `optimizeImage` is intended for the build pipeline (via a
-  Vite plugin) to emit content-hashed AVIF/WebP/legacy variants; the `Image` component consumes the
-  generated manifest. No third-party image CDN is required.
-- `alt` is required, width/height prevent layout shift, and `loading` defaults to `lazy` with an
-  explicit `priority` opt-in for above-the-fold images.
-- Fine-grained updates: changing `src`/`sizes` updates only the affected attributes through
-  `@tarsier/runtime-dom`.
-- Choice of encoder backend is an open decision and will be documented when implemented.
+- **`Image`:**
+  - `alt` is required (may be empty for decorative images); `src` must be non-empty.
+  - `width`/`height` must be positive finite numbers when provided and prevent layout shift; they
+    fall back to planned dimensions from `optimizeImage` when available.
+  - Loading defaults to `"lazy"` and decoding to `"async"`; `priority` sets `loading="eager"` and
+    `fetchpriority="high"`. Supports `sizes`, `loading`, `decoding`, and `class`.
+  - When `optimizeImage()` has planned variants for `src`, the hashed manifest `src`, `srcset`,
+    and fallback dimensions are applied automatically.
+- **`optimizeImage`:**
+  - Defaults: formats `['avif', 'webp', original]`, widths `[320, 640, 960, 1280, 1920]`, quality
+    `80`.
+  - Validates formats, positive integer widths, and quality (1–100); produces deterministic
+    content-hashed URLs and `srcset` entries, inferring aspect ratio from `WxH` in the source path
+    or `?w=&h=` query parameters when present.
+  - **Planning only:** actual AVIF/WebP encoding requires an external encoder; this package does
+    not bundle a native image encoder or CDN service.
+- Platform-neutral component built on `@tarsier/core`; works in `.tsx`, `.trs`, and SSR.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

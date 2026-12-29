@@ -10,99 +10,74 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 
 ### Added
 
-- Initial npm workspaces monorepo: `packages/*` and `examples/*`, ESM packages, strict shared
-  TypeScript configuration, and project references across all twenty-five packages.
-- Twenty-five `@tarsier/*` packages with placeholder source modules, typed stub exports, tests, and
-  package READMEs: `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`,
-  `@tarsier/compiler`, `@tarsier/router`, `@tarsier/content`, `@tarsier/data`, `@tarsier/forms`,
-  `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`,
-  `@tarsier/realtime`, `@tarsier/config`, `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`,
-  `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`, `@tarsier/server-renderer`,
-  `@tarsier/cli`, `@tarsier/devtools`, and `@tarsier/testing`.
-- Automatic JSX runtime type surface for `@tarsier/core/jsx-runtime` and
-  `@tarsier/core/jsx-dev-runtime`, with a module-scoped `JSX` namespace and typed HTML/SVG intrinsic
-  elements.
-- Renderer adapter boundary (`RendererAdapter`, `AppOptions`) keeping `@tarsier/core` platform
-  neutral and free of runtime-dom imports.
-- VitePress documentation site with guide, fundamentals, reactivity, advanced, and API placeholder
-  pages.
-- Root test structure: integration tests, TypeScript type tests, fixtures, and E2E/benchmark README
-  placeholders.
-- Tooling configuration: ESLint flat config, Prettier, EditorConfig, Vitest + Happy DOM, Changesets,
-  and GitHub Actions workflows (`ci.yml`, `test.yml`, `build.yml`, disabled `release.yml`).
-- Seven placeholder example applications: `counter`, `todo`, `forms`, `context`, `routing`,
-  `dashboard`, and `cms`.
-- Tarsier.js logo: a hand-authored SVG tarsier emblem (`docs/public/logo.svg`) wired into the
-  VitePress nav bar and favicon and shown in the root README.
-- `.trs` single-file component format: code-first and deliberately simpler than Vue SFCs — a
-  TypeScript + JSX module whose default export is the component, with one optional trailing `@style`
-  section (scoped by default; `@style global` opts out), and no `<template>`/`<script>` blocks,
-  compiler macros, or directives. Includes `parseSfc`/`compileSfc` placeholders and SFC types in
-  `@tarsier/compiler`, sample `.trs` files in the counter, todo, and cms examples, and the
-  Single-file components documentation page.
-- Phase 5 application features as placeholder packages: `@tarsier/forms` (typed form state and
-  validators), `@tarsier/i18n` (reactive locales, message catalogs, interpolation), `@tarsier/head`
-  (SSR-ready document head descriptors and rendering), `@tarsier/server` (platform-neutral REST
-  routes, GraphQL endpoint handler, middleware, and server runtime), `@tarsier/auth` (sessions,
-  password hashing, OAuth providers), `@tarsier/store` (named reactive stores), `@tarsier/realtime`
-  (WebSocket and Server-Sent Events clients), and `@tarsier/config` (typed environment
-  configuration). Added the Forms & validation, Internationalization, Head & SEO, and Server & API
-  routes documentation and API pages.
-- Phase 6 ecosystem and platform modules as placeholder packages: `@tarsier/ui` (headless
-  accessible primitives), `@tarsier/motion` (`Presence` transitions), `@tarsier/image` (responsive
-  images and build-time optimization), `@tarsier/pwa` (manifest, service worker, registration),
-  `@tarsier/adapters` (Node and Fetch host adapters as subpaths), and `@tarsier/language-server`
-  (editor tooling foundation). Added the Ecosystem modules page.
-- Content search API in `@tarsier/content`: `buildSearchIndex` with `SearchIndex`,
-  `SearchDocument`, `SearchResult`, and `SearchOptions` types.
-- Design principles (differentiation manifesto) and the complete capability map documentation pages,
-  linked from the README and sidebar.
-- Tarsier file types for framework files, documented on the new File types guide page:
-  - `.trs` — Tarsier component (TypeScript + JSX, optional trailing `@style` section).
-  - `.trx` — Tarsier module for app entries (`src/main.trx`), app shells (`src/app.trx`), and shared
-    JSX modules.
-  - `.trm` — Tarsier Markdown content for CMS collections (`content/**/*.trm`; `.md` remains
-    accepted).
-  - `.trc` — Tarsier project config (`tarsier.config.trc`).
-    All seven examples now use `.trx` app modules, `tarsier.config.trc`, and `.trm` content files.
-    Framework package source stays `.ts`, and plain `.ts`/`.tsx`/`.md` files remain supported.
-- Declarative VS Code extension in `editors/vscode`: registers all four Tarsier file types —
-  `.trs` (`tarsier`), `.trx` (`tarsier-tsx`), `.trm` (`tarsier-markdown`), and `.trc`
-  (`tarsier-config`) — with the Tarsier logo as their file icon (`contributes.languages[].icon` +
-  `icons/tarsier.png`), a "Tarsier Icons" file icon theme mapping all four extensions, language
-  configuration, and `tarsier.svg` / `tarsier.ico` assets. No runtime code or LSP client yet.
-- Tarsier's own TextMate grammars in `editors/vscode/syntaxes/`:
-  - `source.tarsier` (`tarsier.tmLanguage.json`) owns the `.trs` layout — `@style` / `@style global`
-    directives and Tarsier imports — while embedding TSX syntax (`source.tsx`) for code and CSS
-    syntax (`source.css`) after `@style`.
-  - `source.trx` for `.trx` modules (Tarsier imports + embedded `source.tsx`), `source.trm` for
-    `.trm` Markdown (YAML frontmatter + embedded `text.html.markdown`), and `source.trc` for `.trc`
-    config (Tarsier imports + embedded `source.ts`).
-  - `tarsier.injection` is injected into `source.ts` / `source.tsx` via `injectTo`, layering
-    Tarsier import scopes (`@tarsier/*`, `*.trs`, `*.trx`) onto TypeScript/TSX files without
-    replacing their built-in syntax. Import scopes: `support.module.tarsier` and
-    `support.module.tarsier-file`.
-- Full-stack content and data layers: `@tarsier/content` (CMS-like Markdown collections,
-  frontmatter, typed queries), `@tarsier/data` (REST and GraphQL clients with a shared request
-  cache), the `examples/cms` `.trm` Markdown content tree (`posts`, `pages`, `authors`), and the
-  Content & CMS / REST & GraphQL guide and API pages.
+- **Phase 1 — Foundation:** `@tarsier/reactivity` (signals, effects, eager memos, ownership,
+  batching, cleanup, `untrack`), `@tarsier/core` (JSX runtime and descriptors, components, context,
+  `onMount`/`onCleanup`, app boundary), and `@tarsier/runtime-dom` (anchor-based direct DOM renderer,
+  attributes, events, directives, refs, fine-grained dynamic bindings, hydration hook).
+- **Phase 2 — Compilation:** `@tarsier/compiler` with TypeScript compiler API parsing, JSX/TS
+  transforms, `.trs` SFC parsing and compilation, scoped CSS via `data-tarsier-scope`, reactive
+  thunk transform, static/dynamic JSX analysis, code generation with inline source maps,
+  diagnostics, and the `@tarsier/compiler/vite` plugin for `.trs`, `.trx`, `.tsx`, and `.trc`.
+- **Phase 3 — Developer experience:** `@tarsier/router` (routes, nested matching, params, redirects,
+  guards, history adapter, `Link`, `RouterView`), `@tarsier/testing` (`render`, `cleanup`, `screen`,
+  events, matcher types), `@tarsier/cli` (`create`, `dev`, `build`, `preview`, `check`, `generate`,
+  project templates and generators), and `@tarsier/devtools` (inspector, component tree, signal
+  inspector, timeline, performance monitor, bridge).
+- **Phase 4 — Server rendering, content, and data:** `@tarsier/server-renderer` (`renderToString`,
+  `renderToStream`, `escapeHtml`, `serializeState`, `hydrate` with mismatch reporting and recovery),
+  `@tarsier/content` (collections of `.trm`/`.md` files, YAML frontmatter parser, GFM Markdown
+  compiler, filesystem loader, typed queries, deterministic search index with serialization), and
+  `@tarsier/data` (REST and GraphQL clients, shared TTL request cache with in-flight deduplication,
+  platform-neutral fetch contract, structured client errors).
+- **Phase 5 — Application features:** `@tarsier/forms` (reactive form controller, dirty/touched
+  tracking, sync/async validators, built-in validators), `@tarsier/i18n` (reactive locale signal,
+  fallback lookup, interpolation, plural/select formatting), `@tarsier/head` (keyed head entries,
+  title templates, escaped SSR rendering), `@tarsier/server` (REST router, GraphQL handler,
+  middleware composition, request dispatch), `@tarsier/auth` (sessions, PBKDF2-SHA256 hasher,
+  OAuth with state and PKCE S256), `@tarsier/store` (named reactive stores with subscriptions),
+  `@tarsier/realtime` (reactive WebSocket and SSE clients with reconnects), and `@tarsier/config`
+  (typed env parsing with public-prefix filtering and no ambient `process.env` access).
+- **Phase 6 — Ecosystem and platform:** `@tarsier/ui` (accessible headless `Dialog`, `Menu`, `Tabs`,
+  `Tooltip`, `Switch`), `@tarsier/motion` (CSS-driven `Presence` with reduced-motion support),
+  `@tarsier/image` (`Image` plus deterministic build-time optimization planning), `@tarsier/pwa`
+  (manifest validation, service worker generation, browser registration), `@tarsier/adapters`
+  (`./node` and `./fetch` subpaths for `@tarsier/server`), and `@tarsier/language-server` (document
+  lifecycle, diagnostics, completions, symbols, definitions; LSP transport planned).
+- **Tarsier file types and editor support:** `.trs` components, `.trx` modules, `.trm` Markdown
+  content, and `.trc` config, each with its own Tarsier family logo (`.trs` amber `<>`, `.trx`
+  sky-blue `{}`, `.trm` mint `#`, `.trc` violet sliders) and `.ico` assets. The declarative VS Code
+  extension in `editors/vscode` registers all four languages, contributes the "Tarsier Icons" file
+  icon theme, ships its own TextMate grammars (`source.tarsier`, `source.trx`, `source.trm`,
+  `source.trc`), and injects Tarsier scopes for import/re-export specifiers into TS/TSX and Tarsier
+  grammars. A VS Code LSP client is still planned.
+- **Workspace examples:** runnable Vite applications `counter`, `todo`, `forms` (typed reactive
+  validation), `context`, `routing`, `dashboard`, and `cms` (raw `.trm` imports, parsing, Markdown
+  compilation, author lookup, and live search).
+- **One-command startup:** root `npm start` builds the workspace packages (via `prestart`) and
+  starts the `counter` example with Vite; other examples start from the root with
+  `npm start --workspace @tarsier-examples/<name>`. Every example exposes `start` as an alias for
+  `dev`, and projects scaffolded by `tarsier create` include a `start` script.
+- **Documentation:** VitePress site covering guide, fundamentals, reactivity, advanced guides, API
+  references for the core stack and major modules, and package READMEs for all 25 packages, with
+  remaining planned work labelled explicitly.
+- **Tooling and packaging:** npm workspaces monorepo with strict TypeScript project references, ESM
+  packages with conditional `exports`, per-extension logos and grammars, and documented installer
+  support for npm, pnpm, Yarn, Bun, and Deno (`npm:` specifiers). Every package is a standard ESM
+  package with no package-manager-specific shims.
 
 ### Changed
 
-- Testing layout: platform-neutral package test suites (reactivity, core, compiler, content, data,
-  router, server-renderer, CLI, devtools) now start with `// @vitest-environment node`; Happy DOM is
-  reserved for runtime-dom, testing-utility, and integration tests. Added the `docs/guide/testing.md`
-  strategy guide covering unit, type, fixture, integration, E2E, benchmark, and CI layers.
 - Upgraded documentation tooling from VitePress `1.6.4` to `2.0.0-alpha.21`, which uses the root
-  Vite 8.4.6 workspace dependency. This removes the vulnerable Vite 5 / `esbuild` chain
-  (`GHSA-67mh-4wv8-2f99`, `GHSA-p4f5-76q4-ffq7`, and related advisories) from the dependency tree;
-  `npm audit` now reports zero vulnerabilities. Removed the `allowScripts.esbuild` approval because
-  `esbuild` is no longer installed.
+  Vite 8.4.6 workspace dependency and removes the vulnerable Vite 5 / `esbuild` chain.
+- Unit, integration, and type tests cover the implemented framework behaviour across all packages.
 
 ### Notes
 
-- No framework functionality is implemented yet. Runtime exports throw "not implemented" errors and
-  packages remain at version `0.0.0` (unpublished).
-- Scripts in `scripts/` are placeholders that throw; release automation is disabled.
-- Unified the starter root `package.json` metadata and corrected its keyword list while preserving
-  the project author, license, and repository links.
+- Packages remain at version `0.0.0` and are not yet published to npm; the release workflow is
+  disabled with `if: ${{ false }}`.
+- Orchestration scripts in `scripts/` remain placeholders and throw; root scripts call `tsc -b`,
+  Vitest, ESLint, and Prettier directly.
+- Planned follow-ups: CLI loading of `tarsier.config.trc`, an LSP transport/client for
+  `@tarsier/language-server`, Playwright E2E and benchmark suites, coverage reporting, published
+  package smoke tests, Deno JSX configuration docs, and in-place server DOM reuse during hydration
+  (currently hydration compares markup, reports mismatches, and mounts client DOM after recovery).

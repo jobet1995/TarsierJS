@@ -1,5 +1,6 @@
 // Router instance types.
 import type { NavigationGuard } from '../navigation/guards.js';
+import type { HistoryAdapter } from '../navigation/history.js';
 import type { RouteLocation, RouteMatch, RouteRecord } from '../routes/route-types.js';
 
 /** Options for `createRouter`. */
@@ -10,6 +11,8 @@ export interface RouterOptions {
   readonly base?: string;
   /** Guards evaluated before each navigation. */
   readonly guards?: readonly NavigationGuard[];
+  /** Optional history adapter; defaults to browser history (or memory in Node). */
+  readonly history?: HistoryAdapter;
 }
 
 /** Client-side router instance. */

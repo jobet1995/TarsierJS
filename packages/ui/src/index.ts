@@ -1,7 +1,7 @@
 // Public entry point for @tarsier/ui.
 //
-// Phase 6 priority: implement headless, accessible UI primitives. Every
-// component below is a placeholder that throws when rendered.
+// Headless, unstyled, accessible UI primitives built for Tarsier.js direct DOM
+// rendering.
 export { Dialog } from './ui/dialog.js';
 export { Menu } from './ui/menu.js';
 export { Switch } from './ui/switch.js';

@@ -4,28 +4,39 @@ title: Components
 
 # Components
 
-::: warning Status: types only (Phase 1)
-Component types exist in `@tarsier/core`; there is no component runtime yet. Rendering a component
-requires the Phase 1 renderer.
-:::
+Components are plain functions that receive a props object and return a Tarsier element or `null`:
 
-A Tarsier.js component is intended to be a plain function that receives props and returns
-`JSX.Element | null`:
-
-```ts
-import type { Component } from '@tarsier/core';
+```tsx
+import type { JSX } from '@tarsier/core/jsx-runtime';
 
 interface GreetingProps {
   name: string;
 }
 
-const Greeting: Component<GreetingProps> = (props) => {
-  // Returning JSX requires the Phase 1 runtime; JSX factories currently throw.
-  return null;
-};
+function Greeting(props: GreetingProps): JSX.Element {
+  return <section class="greeting">Hello, {props.name}!</section>;
+}
 ```
 
-## What exists today
+Returning `null` renders nothing. Any other return value that is not a Tarsier element throws.
+Component names used in JSX start with an uppercase letter; lowercase tags are intrinsic DOM
+elements. There is no wrapper helper: any function `(props) => TarsierElement | null` is a valid
+component.
+
+## Rendering and re-rendering
+
+- **Props.** The renderer passes the JSX props object (with `key` removed) to the function. `children`
+  is a normal prop. See [Props](/fundamentals/props).
+- **Reactive scope.** A component instance owns a reactive scope and renders inside a reactive
+  effect. A re-render happens when its props or context change, or when a signal read directly in
+  the component function changes.
+- **Fine-grained updates.** Dynamic expressions compiled into thunks (`() => expression`) update
+  individual DOM attributes or children without re-running the component. See [JSX](/fundamentals/jsx).
+- **Children.** Component output can contain other components, fragments, arrays of children, and
+  primitive text values in order.
+- **Lifecycle.** Use `onMount` and `onCleanup`; see [Lifecycle](/fundamentals/lifecycle).
+
+## Types
 
 - `Component<P>` — function component type, defaulting to `EmptyProps`.
 - `AnyComponent` — any function component, used by APIs that accept a root component.
@@ -36,9 +47,23 @@ const Greeting: Component<GreetingProps> = (props) => {
 The canonical definitions live in `packages/core/src/types/component.ts`. They are deliberately
 DOM-free so `@tarsier/server-renderer` can import them.
 
-## TODO
+## Mounting an app
 
-- [ ] Decide whether components need a wrapper helper (for example `defineComponent`); none is
-      exported yet because plain functions already satisfy `Component`.
-- [ ] Define component identity, keyed lists, and re-render boundaries during Phase 1.
-- [ ] Document component composition with runnable examples once the runtime exists.
+Use `createApp` from `@tarsier/core` with a renderer adapter such as `createRenderer()` from
+`@tarsier/runtime-dom`:
+
+```ts
+import { createApp } from '@tarsier/core';
+import { createRenderer } from '@tarsier/runtime-dom';
+
+const app = createApp(App, {
+  renderer: createRenderer(),
+  container: document.getElementById('app')!,
+});
+
+app.mount();
+// app.unmount() removes the tree and disposes component owners
+```
+
+`mount()` throws if the app is already mounted; `unmount()` is idempotent and the app can be mounted
+again afterwards. See [Core API](/api/core) and [Custom renderers](/advanced/custom-renderers).

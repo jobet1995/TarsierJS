@@ -1,12 +1,9 @@
-// DOM event listener binding placeholder.
-// TODO(Phase 1): attach listeners, support handler arrays, and return a
-// disposer that removes them without affecting other listeners.
+// DOM event listener binding helper.
 import type { EventListenerValue } from './event-types.js';
 
 /**
- * Adds one or more event listeners and returns a disposer that removes them.
- *
- * @throws Error until the Phase 1 renderer is implemented.
+ * Adds one or more listeners and returns a disposer that removes only the
+ * listeners added by this call.
  */
 export function addEventListener<TEvent extends Event = Event>(
   target: EventTarget,
@@ -14,9 +11,25 @@ export function addEventListener<TEvent extends Event = Event>(
   listener: EventListenerValue<TEvent>,
   options?: AddEventListenerOptions | boolean,
 ): () => void {
-  void target;
-  void type;
-  void listener;
-  void options;
-  throw new Error('@tarsier/runtime-dom: addEventListener() is not implemented yet.');
+  const handlers: ((event: TEvent) => void)[] = [];
+  if (typeof listener === 'function') {
+    handlers.push(listener);
+  } else if (Array.isArray(listener)) {
+    for (const item of listener) {
+      if (typeof item === 'function') handlers.push(item);
+    }
+  }
+
+  for (const handler of handlers) {
+    target.addEventListener(type, handler as EventListener, options);
+  }
+
+  let active = true;
+  return () => {
+    if (!active) return;
+    active = false;
+    for (const handler of handlers) {
+      target.removeEventListener(type, handler as EventListener, options);
+    }
+  };
 }

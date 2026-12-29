@@ -1,86 +1,91 @@
 # @tarsier/content
 
-> CMS-like content collections, Markdown files, frontmatter parsing, and typed content queries for
-> Tarsier.js.
+> CMS-like Markdown collections (`.trm`), frontmatter parsing, Markdown compilation, and full-text
+> search for Tarsier.js.
 
-**Status:** scaffolding only (Phase 4 priority). Every runtime export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `collections/` — `defineCollection` and collection/entry/schema types
-- `frontmatter/` — split Markdown files into frontmatter data and body
-- `markdown/` — compile Markdown into renderable output with heading metadata
-- `loader/` — load configured collections from a content root of `.trm` (and `.md`) Markdown files
-- `query/` — typed access to loaded collections (`getCollection`)
-- `search/` — build-time full-text search index over loaded content (`buildSearchIndex`)
+| Export               | Description                                                                   |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `defineCollection`   | Declares a typed collection (`name`, relative `directory`, optional `schema`) |
+| `parseFrontmatter`   | Splits leading YAML frontmatter from the Markdown body                        |
+| `compileMarkdown`    | Compiles GFM Markdown to HTML with heading metadata                           |
+| `loadContent`        | Recursively loads `.trm`/`.md` entries from a content root (Node filesystem)  |
+| `getCollection`      | Returns typed entries for a loaded collection                                 |
+| `buildSearchIndex`   | Async: builds a deterministic search index (or restores serialized data)      |
+| `restoreSearchIndex` | Restores a search index from `serialize()`/`toJSON()` output                  |
 
-## Planned content structure
+Types include `CollectionDefinition`, `CollectionSchema`, `ContentEntry`, `FrontmatterData`,
+`ParsedFrontmatter`, `LoadContentOptions`, `LoadedCollection`, `LoadedContent`, `CompiledMarkdown`,
+`MarkdownHeading`, `MarkdownOptions`, `SearchDocument`, `SearchOptions`, `SearchResult`,
+`SearchIndex`, `SerializedSearchIndex`.
 
-Content is organised the way a CMS organises it: one directory per collection, one Tarsier Markdown
-(`.trm`) file per entry, and typed frontmatter at the top of each file. `.trm` files use standard
-Markdown syntax; plain `.md` files are also accepted by the loader.
-
-```text
-examples/cms/content/
-├── authors/
-│   └── jobet.trm
-├── pages/
-│   └── about.trm
-└── posts/
-    ├── fine-grained-reactivity.trm
-    └── hello-tarsier.trm
-```
+## Usage
 
 ```ts
 import { defineCollection, getCollection, loadContent } from '@tarsier/content';
 
-// Planned usage — every function currently throws "not implemented".
-const posts = defineCollection({
+interface PostData {
+  readonly title: string;
+  readonly tags: readonly string[];
+}
+
+const posts = defineCollection<PostData>({
   name: 'posts',
   directory: 'posts',
   schema: {
     parse(input) {
-      // Validate and narrow frontmatter to a typed shape.
-      return input as { title: string; description: string; date: string; tags: string[] };
+      const record = input as Record<string, unknown>;
+      return {
+        title: String(record['title'] ?? ''),
+        tags: Array.isArray(record['tags']) ? record['tags'].map(String) : [],
+      };
     },
   },
 });
 
-const content = await loadContent({
-  root: 'examples/cms/content',
-  collections: [posts],
-});
-
-const entries = getCollection(content, 'posts');
+const content = await loadContent({ root: 'content', collections: [posts] });
+const entries = getCollection<PostData>(content, 'posts');
 ```
 
-## Existing behaviour
+```ts
+import {
+  buildSearchIndex,
+  compileMarkdown,
+  parseFrontmatter,
+  restoreSearchIndex,
+} from '@tarsier/content';
 
-| Export             | Kind     | Current state        |
-| ------------------ | -------- | -------------------- |
-| `defineCollection` | function | Placeholder (throws) |
-| `parseFrontmatter` | function | Placeholder (throws) |
-| `compileMarkdown`  | function | Placeholder (throws) |
-| `loadContent`      | function | Placeholder (throws) |
-| `getCollection`    | function | Placeholder (throws) |
-| `buildSearchIndex` | function | Placeholder (throws) |
+const { data, body } = parseFrontmatter(source);
+const { html, headings } = compileMarkdown(body);
+const content = await loadContent({ root: 'content', collections: [posts] });
+const index = await buildSearchIndex(content, { collections: ['posts'] });
+const json = index.serialize();
+const hits = restoreSearchIndex(json).search('reactivity', 5);
+```
 
-Collection, entry, schema, frontmatter, Markdown, loader, and search types (`SearchIndex`,
-`SearchDocument`, `SearchResult`, `SearchOptions`) are exported from the package root.
+## Behaviour
 
-## Integration notes
-
-- This package reads Markdown from the filesystem at build/server time, so its TypeScript project
-  enables Node types and omits the `DOM` library.
-- Markdown/MDX compilation is expected to integrate with `@tarsier/compiler` eventually. No
-  workspace dependency is declared yet because the compiler has no Markdown/MDX pipeline.
-- Rendering content through Tarsier.js components and routing (`@tarsier/router`) or SSG/SSR
-  (`@tarsier/server-renderer`) is planned for Phase 4.
+- **Frontmatter:** optional leading `---` block with quoted strings, numbers, booleans,
+  `null`/`~`, dates as strings, block and inline lists, nested mappings, and comments. Malformed
+  blocks throw with line numbers; bodies are preserved byte-for-byte.
+- **Loading:** recursively reads `.trm` and `.md` files, ignores other files, derives lowercase
+  path-based slugs, sorts entries by id, and wraps schema/frontmatter errors with the file path.
+- **Markdown:** GFM by default (headings with deduplicated ids, emphasis, strikethrough, inline
+  code, fenced code blocks, links/images, autolinks, blockquotes, lists, tables, hard breaks).
+  Raw HTML is escaped unless `allowHtml: true`; `gfm: false` disables strikethrough/tables. No
+  MDX/JSX compilation is performed.
+- **Search:** indexes titles, headings, tags, and optionally bodies; options filter `collections`
+  and `includeBody`; results rank title matches above body matches, include excerpts, and support
+  `limit`. `search()` returns no results for empty/punctuation-only queries.
+- Browser-only applications can import `.trm` files with Vite `?raw` and use `parseFrontmatter`,
+  `compileMarkdown`, and `buildSearchIndex` directly (see `examples/cms`).
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build
@@ -90,4 +95,5 @@ npm test
 
 ## Dependencies
 
-- No runtime dependencies yet.
+No runtime dependencies. `loadContent` uses Node's `fs/promises` at build/server time; the rest of
+the package is platform-neutral.

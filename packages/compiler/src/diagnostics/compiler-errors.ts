@@ -1,6 +1,4 @@
-// Compiler diagnostic types and formatting placeholder.
-// TODO(Phase 2): map TypeScript diagnostics and Tarsier-specific errors into a
-// stable diagnostic format.
+// Compiler diagnostic types and formatting.
 
 /** Severity of a compiler diagnostic. */
 export type DiagnosticSeverity = 'error' | 'warning' | 'info';
@@ -15,12 +13,13 @@ export interface CompilerDiagnostic {
   readonly length?: number;
 }
 
-/**
- * Formats a diagnostic for terminal output.
- *
- * @throws Error until the Phase 2 compiler is implemented.
- */
+/** Formats a diagnostic for terminal output. */
 export function formatDiagnostic(diagnostic: CompilerDiagnostic): string {
-  void diagnostic;
-  throw new Error('@tarsier/compiler: formatDiagnostic() is not implemented yet.');
+  const location =
+    diagnostic.fileName !== undefined
+      ? ` at ${diagnostic.fileName}${diagnostic.start !== undefined ? `:${diagnostic.start}` : ''}${
+          diagnostic.length !== undefined ? `+${diagnostic.length}` : ''
+        }`
+      : '';
+  return `${diagnostic.severity} ${diagnostic.code}: ${diagnostic.message}${location}`;
 }

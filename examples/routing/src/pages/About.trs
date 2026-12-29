@@ -1,0 +1,19 @@
+export default function About() {
+  return (
+    <section class="page">
+      <h2>About</h2>
+      <p>
+        Client-side navigation updates the router state without a full page reload. Route params,
+        query parameters, and the matched route are passed to the page component.
+      </p>
+    </section>
+  );
+}
+
+@style
+.page {
+  padding: 1rem 1.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+}

@@ -1,18 +1,21 @@
-// TypeScript syntax transform placeholder.
-// TODO(Phase 2): delegate type erasure to the TypeScript compiler API
-// (`ts.transpileModule` or a `ts.TransformerFactory`) before JSX lowering.
-import type * as ts from 'typescript';
+// TypeScript-only syntax erasure using the TypeScript compiler API.
+import ts from 'typescript';
+import { parseTranspiled, transpileText } from '../internal/ts-utils.js';
 
 /**
- * Lowers TypeScript-only syntax in `sourceFile`.
- *
- * @throws Error until the Phase 2 compiler is implemented.
+ * Lowers TypeScript-only syntax in `sourceFile`, preserving JSX for later
+ * lowering.
  */
 export function transformTypeScript(
   sourceFile: ts.SourceFile,
   options?: ts.CompilerOptions,
 ): ts.SourceFile {
-  void sourceFile;
-  void options;
-  throw new Error('@tarsier/compiler: transformTypeScript() is not implemented yet.');
+  const compilerOptions: ts.CompilerOptions = {
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.ESNext,
+    jsx: ts.JsxEmit.Preserve,
+    ...options,
+  };
+  const result = transpileText(sourceFile.getFullText(), sourceFile.fileName, compilerOptions);
+  return parseTranspiled(sourceFile.fileName, result.code);
 }

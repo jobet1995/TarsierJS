@@ -4,18 +4,17 @@ title: Server API
 
 # `@tarsier/server` API
 
-::: warning Status: scaffolding (Phase 5)
-Every function below is a typed placeholder that throws "not implemented".
-:::
+Platform-neutral REST routes, GraphQL endpoint handling, middleware, and a normalized request/
+response server abstraction.
 
-## Planned exports
+## Exports
 
-| Export                 | Kind     | Current state        |
-| ---------------------- | -------- | -------------------- |
-| `createRestRouter`     | function | Placeholder (throws) |
-| `createGraphQLHandler` | function | Placeholder (throws) |
-| `composeMiddleware`    | function | Placeholder (throws) |
-| `createServer`         | function | Placeholder (throws) |
+| Export                 | Kind     | Description                                                                |
+| ---------------------- | -------- | -------------------------------------------------------------------------- |
+| `createRestRouter`     | function | Matches method/path routes with `:param` extraction and async handlers     |
+| `createGraphQLHandler` | function | Handles GET/POST GraphQL requests using a callable or `{ execute }` schema |
+| `composeMiddleware`    | function | Composes middleware around a handler in order with short-circuiting        |
+| `createServer`         | function | Dispatches middleware → REST routers → GraphQL handlers → fallback         |
 
 ## Types
 
@@ -27,6 +26,37 @@ Every function below is a typed placeholder that throws "not implemented".
 
 **Middleware & server:** `Middleware`, `ServerOptions`, `TarsierServer`
 
-## See also
+## Behaviour
 
-- [Server & API routes](/advanced/server)
+- `createRestRouter` returns `null` when no route matches the method and path so `createServer` can
+  try later routers or its fallback. `:param` segments are decoded.
+- `composeMiddleware([...], handler)` runs middleware in order; returning a response short-circuits.
+  Sync and async errors propagate.
+- `createGraphQLHandler` accepts a schema that is either a callable executor or an object with
+  `execute`. It parses `query`/`variables`/`operationName` from GET query parameters or a POST JSON
+  body, builds a per-request context, returns JSON, and maps malformed requests (`400`), unsupported
+  methods (`405`), missing schema (`501`), and execution errors (`500`). No GraphQL implementation is
+  bundled.
+- `createServer` resolves requests through middleware, REST routers, GraphQL handlers, and the
+  optional fallback. It returns a consistent `404` when nothing matches and a `500` for uncaught
+  errors.
+
+## Host adapters
+
+Use the sibling adapter packages to connect `createServer` to a real HTTP runtime:
+
+```ts
+import { createServer } from '@tarsier/server';
+import { toNodeHandler } from '@tarsier/adapters/node';
+// or: import { toFetchHandler } from '@tarsier/adapters/fetch';
+
+const server = createServer({
+  rest: [restRouter],
+  graphql: [graphqlHandler],
+  fallback: renderPage,
+});
+
+const handler = toNodeHandler(server);
+```
+
+See [Server & API routes](/advanced/server) for a complete usage example.

@@ -1,14 +1,15 @@
-// Server-side rendering placeholder.
-// TODO(Phase 4): render through platform-neutral interfaces and return an HTML
-// string without touching browser-only DOM APIs.
+// Platform-neutral server-side rendering to a string.
 import type { AnyComponent } from '@tarsier/core';
+import { createRoot } from '@tarsier/core';
+import { renderRootString } from './rendering.js';
 
-/**
- * Renders a root component to an HTML string.
- *
- * @throws Error until Phase 4 is implemented.
- */
+/** Renders a root component to an HTML string without browser-only APIs. */
 export function renderToString(component: AnyComponent): string {
-  void component;
-  throw new Error('@tarsier/server-renderer: renderToString() is not implemented yet.');
+  let html = '';
+  const dispose = createRoot((disposeRoot) => {
+    html = renderRootString(component);
+    return disposeRoot;
+  });
+  dispose();
+  return html;
 }

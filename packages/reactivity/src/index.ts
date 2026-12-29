@@ -1,8 +1,7 @@
 // Public entry point for @tarsier/reactivity.
 //
-// Phase 1 priority: replace the placeholder throws in these modules with the
-// real reactive engine. Ownership and cleanup implemented here are the single
-// source of truth for the whole framework.
+// Ownership and cleanup implemented here are the single source of truth for
+// the whole framework.
 export { createSignal } from './signal/create-signal.js';
 export { createEffect } from './effect/create-effect.js';
 export { createMemo } from './memo/create-memo.js';

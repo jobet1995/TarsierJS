@@ -1,4 +1,6 @@
 // Public types for the REST client.
+import type { RequestCache } from '../cache/request-cache.js';
+import type { FetchLike } from '../shared/fetch-types.js';
 
 /** Supported HTTP methods. */
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS';
@@ -15,6 +17,10 @@ export interface RestClientOptions {
   readonly baseUrl: string;
   /** Default headers merged into every request. */
   readonly headers?: Readonly<Record<string, string>>;
+  /** Fetch implementation; defaults to `globalThis.fetch` when available. */
+  readonly fetch?: FetchLike;
+  /** Optional shared request cache used for GET requests. */
+  readonly cache?: RequestCache;
 }
 
 /** Per-request options for a REST call. */

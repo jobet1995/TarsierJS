@@ -4,11 +4,8 @@ title: JSX
 
 # JSX
 
-::: warning Status: types only — not reactive (Phase 1/2)
-The automatic JSX runtime entry points exist and are fully typed, but `jsx`, `jsxs`, and `jsxDEV`
-throw "not implemented" errors. Ordinary JSX expressions are **not** automatically reactive; the
-compiler and runtime semantics that could make them fine-grained have not been implemented.
-:::
+Tarsier.js uses JSX with the automatic runtime. JSX compiles to element descriptors that
+`@tarsier/runtime-dom` renders directly to DOM nodes and `@tarsier/server-renderer` renders to HTML.
 
 ## Configuration
 
@@ -30,13 +27,38 @@ That resolves to two package subpaths:
 | `@tarsier/core/jsx-runtime`     | `jsx`, `jsxs`, `Fragment`, `JSX` namespace |
 | `@tarsier/core/jsx-dev-runtime` | `jsxDEV`, `Fragment`, `JSX` namespace      |
 
+`jsx(type, props, key?)` and `jsxs(type, props, key?)` create the same element descriptor object:
+`{ $$typeof: Symbol.for("tarsier.element"), type, props, key }`. `key` comes from the third argument
+or the `key` prop and is removed from `props`. `jsxDEV` accepts the development-runtime arguments and
+creates the same descriptor, ignoring its extra metadata. `Fragment` is
+`Symbol.for("tarsier.fragment")`; fragment descriptors carry their children and render them in order.
+
+## Rendering and reactivity
+
+- **Intrinsic elements** use lowercase tag names (`"button"`, `"div"`). The DOM renderer creates HTML
+  or SVG elements, applies attributes, classes, styles, events, and `ref`, and renders children.
+- **Components** use function values `(props) => TarsierElement | null`. Returning `null` renders
+  nothing.
+- **Empty children** (`null`, `undefined`, booleans) render nothing; strings and numbers render as
+  text.
+- **Component reactivity.** Component functions run inside a reactive effect. When props or context
+  change, or when a signal read in the component function changes, the component re-runs and
+  reconciles its output.
+- **Fine-grained thunks.** The Tarsier compiler (`compileSfc` and the Vite plugin for `.trs`, `.trx`,
+  and `.tsx`) wraps dynamic expressions in intrinsic JSX attributes and children as zero-argument
+  functions (`() => expression`). The DOM renderer binds each thunk with its own reactive effect, so
+  changing that value updates only the affected DOM node without re-running the component. Expressions
+  are classified conservatively; see the [Compiler API](/api/compiler). Without the thunk transform,
+  dynamic expressions are evaluated during component render and update through component
+  re-rendering.
+
 ## JSX inside `.trs` files
 
-JSX is the only markup syntax in Tarsier.js. It is used in `.tsx` components and at the top of
+JSX is the only markup syntax in Tarsier.js. It is used in `.tsx` and `.trx` files and at the top of
 `.trs` single-file components — TypeScript + JSX modules whose default export is the component,
 optionally followed by one `@style` section. There is no separate template language. See
-[Single-file components](/fundamentals/single-file-components) for the format and the (currently
-placeholder) compiler API.
+[Single-file components](/fundamentals/single-file-components) for the format and the compiler's
+SFC compilation rules.
 
 ## Scoped JSX namespace
 
@@ -60,10 +82,3 @@ It is a source-only bridge and is not emitted to `dist`; the shipped types are g
 `SVGElementTagNameMap`. Common tags (`a`, `button`, `form`, `img`, `input`, `label`, `select`,
 `textarea`, `video`, `svg`, and others) have dedicated attribute interfaces; the remaining HTML tags
 use `BaseAttributes` and SVG tags use `SVGAttributes`. There is no `any` in the public JSX types.
-
-## TODO
-
-- [ ] Implement the runtime factories and element representation (Phase 1).
-- [ ] Define compiler semantics for dynamic expressions and fragments (Phase 2).
-- [ ] Expand per-tag attribute types as the DOM prop model is implemented.
-- [ ] Document reactivity rules only after the compiler and runtime agree on them.

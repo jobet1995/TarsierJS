@@ -1,15 +1,48 @@
-// Headless `Switch` primitive placeholder.
-// TODO(Phase 6): implement role="switch", aria-checked, Space/Enter toggling,
-// and form integration with @tarsier/forms.
+// Headless `Switch` primitive.
 import type { ComponentReturn } from '@tarsier/core';
+import { jsx } from '@tarsier/core/jsx-runtime';
 import type { SwitchProps } from './ui-types.js';
+import { eventKey, type UiKeyboardEvent } from './dom.js';
 
 /**
  * Headless, unstyled switch primitive.
  *
- * @throws Error when rendered, until the Phase 6 UI primitives are implemented.
+ * Renders a native `button[role="switch"]` with `aria-checked`, supports
+ * Space/Enter toggling and click activation, and reports changes through
+ * `onCheckedChange`.
  */
 export function Switch(props: SwitchProps): ComponentReturn {
-  void props;
-  throw new Error('@tarsier/ui: Switch is not implemented yet.');
+  const disabled = props.disabled === true;
+  const checked = props.checked === true;
+
+  const requestToggle = (event?: UiKeyboardEvent): void => {
+    if (disabled) return;
+    if (event !== undefined) {
+      event.preventDefault();
+    }
+    const onCheckedChange = props.onCheckedChange;
+    if (onCheckedChange !== undefined) {
+      onCheckedChange(!checked);
+    }
+  };
+
+  return jsx('button', {
+    type: 'button',
+    role: 'switch',
+    'aria-checked': checked ? 'true' : 'false',
+    'aria-labelledby': props.labelledBy,
+    disabled,
+    'data-tarsier-switch': '',
+    'data-state': checked ? 'checked' : 'unchecked',
+    tabIndex: disabled ? -1 : 0,
+    onKeyDown: (event: UiKeyboardEvent): void => {
+      const key = eventKey(event);
+      if (key === ' ' || key === 'Spacebar' || key === 'Space' || key === 'Enter') {
+        requestToggle(event);
+      }
+    },
+    onClick: (): void => {
+      requestToggle();
+    },
+  });
 }

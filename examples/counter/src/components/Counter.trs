@@ -1,6 +1,5 @@
 import { createSignal } from '@tarsier/reactivity';
 
-// Placeholder single-file component — not compiled yet (Phase 2).
 export default function Counter() {
   const [count, setCount] = createSignal(0);
 

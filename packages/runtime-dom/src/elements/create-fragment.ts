@@ -1,7 +1,12 @@
-// DOM fragment creation placeholder.
-// TODO(Phase 1): create a document fragment that can hold a list of dynamic
-// children between stable anchor nodes.
+// DOM fragment creation helper.
+/** Creates a document fragment using the supplied document or the global document. */
 export function createFragment(document?: Document): DocumentFragment {
-  void document;
-  throw new Error('@tarsier/runtime-dom: createFragment() is not implemented yet.');
+  const doc =
+    document ??
+    (typeof globalThis.document !== 'undefined'
+      ? globalThis.document
+      : (() => {
+          throw new Error('@tarsier/runtime-dom: a Document is required for createFragment().');
+        })());
+  return doc.createDocumentFragment();
 }

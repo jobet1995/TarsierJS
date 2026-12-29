@@ -1,28 +1,67 @@
 # @tarsier/server-renderer
 
-> Platform-neutral server-side rendering and hydration support for Tarsier.js.
+> Platform-neutral server-side rendering, HTML escaping, state serialization, and hydration for
+> Tarsier.js.
 
-**Status:** scaffolding only (Phase 4 priority — intentionally left untouched while the foundation,
-compiler, and developer-experience packages are built). Every export is a typed placeholder that
-throws a "not implemented" error.
+**Status:** implemented (`0.0.0`, not yet published to npm).
 
-## Responsibility
+## Exports
 
-- `renderToString` / `renderToStream` — string and streaming SSR entry points
-- `escapeHtml` — HTML escaping helper
-- `serializeState` — embeddable state serialisation
-- `hydration/` — `hydrate` and hydration option/handle types
+| Export           | Description                                                                               |
+| ---------------- | ----------------------------------------------------------------------------------------- |
+| `renderToString` | Renders a component tree to an HTML string                                                |
+| `renderToStream` | Renders a component tree as an `AsyncIterable<string>` of HTML chunks                     |
+| `escapeHtml`     | Escapes `&`, `<`, `>`, `"`, and `'` for HTML text/attributes                              |
+| `serializeState` | Serializes JSON state safely for embedding in HTML (`<`, `>`, `&`, U+2028/U+2029 escaped) |
+| `hydrate`        | Validates server markup against the client render and mounts/unmounts the client tree     |
 
-## Platform neutrality
+Types: `HydrationMismatch`, `HydrationOptions` (`recover?`, `onMismatch?`), `HydrationHandle`.
 
-This package depends only on `@tarsier/core` and must never import `@tarsier/runtime-dom` or rely on
-browser-only DOM APIs. Its TypeScript configuration deliberately omits the `DOM` library, and
-`@tarsier/core`'s root entry point exports DOM-free types so SSR builds stay clean. Hydration targets
-are typed as `unknown` and will be validated by platform adapters once Phase 4 begins.
+## Usage
+
+```tsx
+import { renderToString, serializeState } from '@tarsier/server-renderer';
+import { App } from './app.trx';
+
+const html = renderToString(App);
+const page = `<!doctype html><html><body><div id="root">${html}</div>
+<script>window.__STATE__ = ${serializeState({ count: 1 })}</script></body></html>`;
+```
+
+Streaming:
+
+```ts
+import { renderToStream } from '@tarsier/server-renderer';
+
+for await (const chunk of renderToStream(App)) {
+  response.write(chunk);
+}
+```
+
+Hydration in the browser:
+
+```ts
+import { hydrate } from '@tarsier/server-renderer';
+
+const handle = hydrate(App, document.getElementById('root')!, {
+  onMismatch: (mismatch) => console.warn(mismatch.path, mismatch.expected, mismatch.actual),
+});
+```
+
+## Hydration semantics
+
+- The package itself never imports DOM libraries and is type-checked without the `DOM` lib.
+- `hydrate` delegates to the DOM renderer through the global hook `Symbol.for('tarsier.hydrate')`
+  registered by `@tarsier/runtime-dom`.
+- Server markup and client output are compared while ignoring empty text anchors. By default the
+  first mismatch is reported to `onMismatch` and throws. With `recover: true`, mismatches are
+  reported and a fresh client tree is mounted.
+- Hydration currently replaces the server DOM with the client-rendered tree after comparison; it
+  does not reuse existing server DOM nodes in place yet.
 
 ## Scripts
 
-Run these from the repository root:
+Run from the repository root:
 
 ```sh
 npm run build

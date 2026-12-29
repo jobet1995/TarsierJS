@@ -1,8 +1,12 @@
-// DOM text node creation placeholder.
-// TODO(Phase 1): create text nodes with the supplied document or global
-// `document`.
+// DOM text node creation helper.
+/** Creates a text node using the supplied document or the global document. */
 export function createTextNode(text: string, document?: Document): Text {
-  void text;
-  void document;
-  throw new Error('@tarsier/runtime-dom: createTextNode() is not implemented yet.');
+  const doc =
+    document ??
+    (typeof globalThis.document !== 'undefined'
+      ? globalThis.document
+      : (() => {
+          throw new Error('@tarsier/runtime-dom: a Document is required for createTextNode().');
+        })());
+  return doc.createTextNode(text);
 }
