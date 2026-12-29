@@ -30,6 +30,14 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 - Six placeholder example applications: `counter`, `todo`, `forms`, `context`, `routing`, and
   `dashboard`.
 
+### Changed
+
+- Upgraded documentation tooling from VitePress `1.6.4` to `2.0.0-alpha.21`, which uses the root
+  Vite 8.4.6 workspace dependency. This removes the vulnerable Vite 5 / `esbuild` chain
+  (`GHSA-67mh-4wv8-2f99`, `GHSA-p4f5-76q4-ffq7`, and related advisories) from the dependency tree;
+  `npm audit` now reports zero vulnerabilities. Removed the `allowScripts.esbuild` approval because
+  `esbuild` is no longer installed.
+
 ### Notes
 
 - No framework functionality is implemented yet. Runtime exports throw "not implemented" errors and

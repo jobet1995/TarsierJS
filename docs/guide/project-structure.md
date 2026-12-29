@@ -4,8 +4,8 @@ title: Project structure
 
 # Project structure
 
-Tarsier.js is an npm workspaces monorepo. All framework code is written in TypeScript and
-distributed as ESM packages with declaration files.
+Tarsier.js is a TypeScript-first full-stack framework organised as an npm workspaces monorepo. All
+framework code is written in TypeScript and distributed as ESM packages with declaration files.
 
 ```text
 tarsierjs/
@@ -31,6 +31,11 @@ tarsierjs/
 | `@tarsier/cli`             | Project scaffolding and dev commands                  | 3     |
 | `@tarsier/devtools`        | Inspection, timeline, and performance tooling         | 3     |
 | `@tarsier/server-renderer` | Platform-neutral SSR and hydration                    | 4     |
+
+The browser UI layer (`@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`) comes first,
+followed by compilation, developer tooling, and the server layer (`@tarsier/server-renderer`).
+Together they cover the full stack, from direct DOM rendering in the browser to server-side
+rendering and hydration.
 
 ## Dependency direction
 

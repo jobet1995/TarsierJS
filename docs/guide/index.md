@@ -4,14 +4,24 @@ title: Guide
 
 # Tarsier.js Guide
 
-Tarsier.js is a TypeScript-first JavaScript UI framework inspired by the Philippine tarsier: small,
-alert, and quick to react. Its design centres on fine-grained reactivity and direct DOM rendering.
-Instead of diffing a virtual DOM tree, Tarsier.js is intended to subscribe to the exact state read
-by each DOM binding and update only the affected nodes.
+Tarsier.js is a TypeScript-first **full-stack framework** inspired by the Philippine tarsier: small,
+alert, and quick to react. It is designed to cover the whole application stack:
+
+- **Browser UI:** fine-grained reactivity and direct DOM rendering. Instead of diffing a virtual
+  DOM tree, each DOM binding is meant to subscribe to the exact state it reads so only affected
+  nodes update.
+- **Compilation:** JSX and TypeScript transforms built on the TypeScript compiler API, with a Vite
+  plugin.
+- **Routing:** client-side routing with route matching, guards, history integration, and navigation
+  components.
+- **Tooling:** a project CLI, devtools, and testing utilities.
+- **Server:** platform-neutral server-side rendering (string and streaming) with hydration.
+
+Every layer is scaffolded as placeholders today; nothing is implemented yet.
 
 ::: warning Not implemented yet
 This guide describes the intended project and the current scaffold. No runtime, compiler, router,
-SSR, devtools, or CLI functionality exists yet.
+SSR, devtools, or CLI functionality exists yet — in the browser or on the server.
 :::
 
 ## Project status

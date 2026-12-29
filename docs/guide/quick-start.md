@@ -5,9 +5,10 @@ title: Quick start
 # Quick start
 
 ::: warning No runnable quick start yet
-Tarsier.js cannot render an application yet. `createApp()` in `@tarsier/core`, `createRenderer()` in
-`@tarsier/runtime-dom`, and the JSX factories in `@tarsier/core/jsx-runtime` all throw
-"not implemented" errors. The examples in `examples/` are placeholders and fail at startup by design.
+Tarsier.js is a full-stack framework, but no layer can run yet. `createApp()` in `@tarsier/core`,
+`createRenderer()` in `@tarsier/runtime-dom`, and the JSX factories in `@tarsier/core/jsx-runtime`
+all throw "not implemented" errors, and the router, CLI, and server renderer do the same. The
+examples in `examples/` are placeholders and fail at startup by design.
 :::
 
 ## What exists today

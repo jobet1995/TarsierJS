@@ -2,17 +2,29 @@
 
 **See changes. React instantly.**
 
-Tarsier.js is a TypeScript-first JavaScript UI framework inspired by the Philippine tarsier. It is
-designed around **fine-grained reactivity** and **direct DOM rendering**: instead of diffing a
-virtual DOM tree, Tarsier.js is meant to track the exact reactive state each DOM binding reads and
-update only the affected nodes.
+Tarsier.js is a TypeScript-first **full-stack framework** inspired by the Philippine tarsier. It is
+designed to cover the whole application stack:
+
+- **Browser UI:** **fine-grained reactivity** and **direct DOM rendering**. Instead of diffing a
+  virtual DOM tree, Tarsier.js is meant to track the exact reactive state each DOM binding reads
+  and update only the affected nodes.
+- **Compilation:** JSX and TypeScript transforms built on the TypeScript compiler API, exposed to
+  Vite through a plugin.
+- **Routing:** client-side routing with route matching, navigation guards, history integration, and
+  navigation components.
+- **Tooling:** project scaffolding and dev commands (`@tarsier/cli`), framework inspection
+  (`@tarsier/devtools`), and testing utilities (`@tarsier/testing`).
+- **Server:** platform-neutral server-side rendering (string and streaming) with hydration
+  (`@tarsier/server-renderer`), kept free of browser-only APIs.
 
 > ## ⚠️ Project status: initial scaffolding
 >
-> **No framework functionality is implemented yet.** This repository contains the monorepo folder
+> **No layer of the stack is implemented yet.** This repository contains the monorepo folder
 > structure, workspace manifests, strict TypeScript configuration, placeholder source modules,
 > placeholder tests, documentation pages, example shells, and tooling configuration.
 >
+> - The full stack — browser UI, compiler, router, CLI, devtools, testing, and SSR/hydration — is
+>   scaffolded as placeholders.
 > - Runtime exports are typed placeholders that **throw "not implemented" errors**.
 > - Example applications fail at startup by design (the compiler Vite plugin is a placeholder).
 > - Packages are `0.0.0` and are **not published** to npm.
@@ -66,7 +78,8 @@ tarsierjs/
 
 Each package has its own `package.json`, `tsconfig.json` (composite project), `README.md`, `src/`,
 and `tests/`. All packages are ESM (`"type": "module"`) and publish `dist/` with declaration files
-once built.
+once built. Together they cover the full stack: browser UI, compilation, routing, developer
+tooling, server rendering, and hydration.
 
 ## Dependency architecture
 
@@ -221,11 +234,14 @@ the foundation.
   `typescript-eslint@8.x` only accepts `>=4.8.4 <6.1.0`. Revisit the pin when the lint toolchain
   supports TypeScript 7. `@tarsier/compiler` also depends on `typescript` so the compiler API is
   available at runtime.
-- **Vite 8 and Vitest 5** power the examples and tests (VitePress bundles its own Vite 5 for the
-  docs site). Vitest's Oxc transformer is configured to use `@tarsier/core` as the JSX import
-  source for `.tsx` tests.
-- **npm install scripts:** npm 12 blocks dependency install scripts unless approved. `esbuild`
-  (used transitively by VitePress) is approved in the root `package.json` under `allowScripts`.
+- **Vite 8 and Vitest 5** power the examples, tests, and docs. VitePress is pinned to
+  `2.0.0-alpha.21`, which uses the same Vite 8.4.6 as the root workspace. VitePress 1.6.4 was
+  avoided because it pulls Vite 5 and vulnerable `esbuild` / `launch-editor` versions; revisit the
+  pin when VitePress 2 reaches stable. Vitest's Oxc transformer is configured to use
+  `@tarsier/core` as the JSX import source for `.tsx` tests.
+- **Install scripts:** the current dependency tree needs no install-script approvals. The previous
+  `allowScripts.esbuild` approval was removed once VitePress switched to Vite 8, which has no
+  `esbuild` dependency (and therefore no blocked install scripts on npm 12).
 - **Prettier + ESLint** own formatting and linting respectively; `eslint-config-prettier` disables
   conflicting rules.
 

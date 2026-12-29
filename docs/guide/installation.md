@@ -27,12 +27,17 @@ Requirements (enforced through `package.json` and `.npmrc`):
 
 ## Planned installation
 
-Once Phase 1 is implemented and the packages are published, browser applications will install the
-core and browser runtime packages:
+Once Phase 1 is implemented and the packages are published, applications will install the core and
+browser runtime packages. Later phases add the rest of the full-stack packages:
 
 ```sh
 # Planned — packages are not published yet.
 npm install @tarsier/core @tarsier/runtime-dom
+
+# Later phases (also unpublished):
+# npm install @tarsier/router           (Phase 3)
+# npm install @tarsier/server-renderer  (Phase 4)
+# npm install @tarsier/cli              (Phase 3)
 ```
 
 ## TODO

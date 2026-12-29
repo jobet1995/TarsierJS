@@ -63,7 +63,7 @@ const apiSidebar = [
 export default defineConfig({
   title: 'Tarsier.js',
   description:
-    'See changes. React instantly. A TypeScript-first UI framework built around fine-grained reactivity and direct DOM rendering.',
+    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, from browser UI to server-side rendering.',
   lang: 'en-US',
   cleanUrls: true,
   themeConfig: {

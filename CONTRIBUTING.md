@@ -1,9 +1,12 @@
 # Contributing to Tarsier.js
 
-Thanks for your interest in Tarsier.js! The project is in its initial scaffolding phase: the
-monorepo structure, configuration, and placeholder modules are in place, and the next step is
-implementing the Phase 1 foundation packages. Contributions that follow the rules below are
-welcome.
+Thanks for your interest in Tarsier.js! Tarsier.js is a TypeScript-first full-stack framework
+covering browser UI, JSX compilation, routing, CLI, devtools, testing, and server-side rendering
+with hydration.
+
+The project is in its initial scaffolding phase: the monorepo structure, configuration, and
+placeholder modules are in place, and the next step is implementing the Phase 1 foundation
+packages. Contributions that follow the rules below are welcome.
 
 By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
