@@ -42,6 +42,8 @@ const advancedSidebar = [
     text: 'Advanced',
     items: [
       { text: 'Context', link: '/advanced/context' },
+      { text: 'Content & CMS', link: '/advanced/content' },
+      { text: 'REST & GraphQL data', link: '/advanced/data' },
       { text: 'Custom renderers', link: '/advanced/custom-renderers' },
       { text: 'Performance', link: '/advanced/performance' },
     ],
@@ -56,6 +58,8 @@ const apiSidebar = [
       { text: 'Reactivity', link: '/api/reactivity' },
       { text: 'Router', link: '/api/router' },
       { text: 'Compiler', link: '/api/compiler' },
+      { text: 'Content', link: '/api/content' },
+      { text: 'Data', link: '/api/data' },
     ],
   },
 ];
@@ -63,7 +67,7 @@ const apiSidebar = [
 export default defineConfig({
   title: 'Tarsier.js',
   description:
-    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, from browser UI to server-side rendering.',
+    'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, with CMS-like Markdown content, REST and GraphQL data, and server-side rendering.',
   lang: 'en-US',
   cleanUrls: true,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],

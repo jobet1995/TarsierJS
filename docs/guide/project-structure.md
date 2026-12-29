@@ -9,8 +9,8 @@ framework code is written in TypeScript and distributed as ESM packages with dec
 
 ```text
 tarsierjs/
-├── packages/          # Nine @tarsier/* ESM packages
-├── examples/          # Six standalone example applications (placeholders)
+├── packages/          # Eleven @tarsier/* ESM packages
+├── examples/          # Seven standalone example applications (placeholders)
 ├── docs/              # VitePress documentation (this site)
 ├── tests/             # Integration, type, fixture, e2e, and benchmark placeholders
 ├── scripts/           # Build/release orchestration placeholders
@@ -31,11 +31,14 @@ tarsierjs/
 | `@tarsier/cli`             | Project scaffolding and dev commands                  | 3     |
 | `@tarsier/devtools`        | Inspection, timeline, and performance tooling         | 3     |
 | `@tarsier/server-renderer` | Platform-neutral SSR and hydration                    | 4     |
+| `@tarsier/content`         | CMS-like collections of Markdown files                | 4     |
+| `@tarsier/data`            | REST and GraphQL clients with request caching         | 4     |
 
 The browser UI layer (`@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`) comes first,
-followed by compilation, developer tooling, and the server layer (`@tarsier/server-renderer`).
-Together they cover the full stack, from direct DOM rendering in the browser to server-side
-rendering and hydration.
+followed by compilation, developer tooling, and the Phase 4 layers: server rendering
+(`@tarsier/server-renderer`), CMS-like Markdown content (`@tarsier/content`), and REST/GraphQL data
+(`@tarsier/data`). Together they cover the full stack, from direct DOM rendering in the browser to
+server-side rendering, hydration, and content-driven applications.
 
 ## Dependency direction
 
@@ -48,6 +51,8 @@ rendering and hydration.
 
 @tarsier/compiler ──► typescript (compiler API)
 @tarsier/router          ──► @tarsier/core, @tarsier/runtime-dom
+@tarsier/content         ──► Markdown files (CMS-like collections; build/server I/O)
+@tarsier/data            ──► REST & GraphQL APIs (platform-neutral clients)
 @tarsier/server-renderer ──► @tarsier/core (no browser-only DOM APIs)
 @tarsier/testing         ──► @tarsier/core, @tarsier/runtime-dom
 @tarsier/devtools        ──► @tarsier/core, @tarsier/reactivity
@@ -61,6 +66,8 @@ Rules enforced by review (and planned for `scripts/verify-packages.ts`):
   `AppOptions`.
 - No circular package dependencies.
 - SSR code never imports browser-only DOM APIs.
+- `@tarsier/content` reads Markdown collections at build/server time; `@tarsier/data` must stay
+  platform-neutral so the same REST and GraphQL clients work in the browser and during SSR.
 
 ## TODO
 

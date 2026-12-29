@@ -22,8 +22,17 @@ features:
       virtual DOM. Planned for Phase 1.
   - title: Full-stack by design
     details:
-      One framework for browser UI, JSX compilation, routing, project tooling, devtools, testing,
-      and server-side rendering with hydration. Planned across Phases 1–4.
+      One framework for browser UI, JSX compilation, routing, CMS-like Markdown content, REST and
+      GraphQL data, project tooling, devtools, testing, and server-side rendering with hydration.
+      Planned across Phases 1–4.
+  - title: Markdown CMS collections
+    details: >-
+      Content is organised like a CMS: typed collections of Markdown files with frontmatter,
+      compiled into pages. Planned for Phase 4.
+  - title: REST & GraphQL data
+    details: >-
+      Typed clients for REST endpoints and GraphQL APIs, with a shared request cache for server
+      rendering and hydration. Planned for Phase 4.
   - title: TypeScript-first
     details:
       Strict TypeScript, ESM packages, and a scoped automatic JSX runtime with typed HTML and SVG

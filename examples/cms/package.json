@@ -1,0 +1,24 @@
+{
+  "name": "@tarsier-examples/cms",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CMS-like Markdown content example application for Tarsier.js (placeholder).",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@tarsier/content": "*",
+    "@tarsier/core": "*",
+    "@tarsier/data": "*",
+    "@tarsier/runtime-dom": "*"
+  },
+  "devDependencies": {
+    "@tarsier/compiler": "*",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,8 +1,8 @@
 # Contributing to Tarsier.js
 
 Thanks for your interest in Tarsier.js! Tarsier.js is a TypeScript-first full-stack framework
-covering browser UI, JSX compilation, routing, CLI, devtools, testing, and server-side rendering
-with hydration.
+covering browser UI, JSX compilation, routing, CMS-like Markdown content, REST and GraphQL data,
+CLI, devtools, testing, and server-side rendering with hydration.
 
 The project is in its initial scaffolding phase: the monorepo structure, configuration, and
 placeholder modules are in place, and the next step is implementing the Phase 1 foundation
@@ -39,7 +39,8 @@ Do not start later-phase features before the foundation exists:
 2. **Phase 2 — Compilation:** `@tarsier/compiler`
 3. **Phase 3 — Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
    `@tarsier/devtools`
-4. **Phase 4 — Server rendering:** `@tarsier/server-renderer`
+4. **Phase 4 — Server rendering, content, and data:** `@tarsier/server-renderer`, `@tarsier/content`,
+   `@tarsier/data`
 
 ## Repository conventions
 
@@ -78,6 +79,12 @@ Do not start later-phase features before the foundation exists:
   must not import `@tarsier/runtime-dom` or browser-only runtime APIs.
 - **SSR is browser-free.** `@tarsier/server-renderer` depends only on `@tarsier/core` and is
   type-checked without the `DOM` library.
+- **Content is Markdown-first and file-based.** `@tarsier/content` models content as CMS-like
+  collections of Markdown files with frontmatter. Filesystem access happens at build/server time;
+  never import browser-only DOM APIs from this package.
+- **Data clients are platform-neutral.** `@tarsier/data` implements REST and GraphQL clients that
+  must work in both the browser and server runtimes. Its TypeScript project omits `DOM` and Node
+  types, so do not rely on browser-only or Node-only globals in public APIs.
 - **Compiler uses TypeScript.** Use the TypeScript compiler API for parsing and transforms instead
   of reimplementing a parser or type checker.
 - **Keep packages focused.** Do not add dependencies that belong to another package.

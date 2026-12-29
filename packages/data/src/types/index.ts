@@ -1,0 +1,19 @@
+// Public type re-exports for @tarsier/data.
+
+export type { RequestCache, RequestCacheOptions } from '../cache/request-cache.js';
+export type {
+  GraphQLClient,
+  GraphQLClientOptions,
+  GraphQLError,
+  GraphQLRequestOptions,
+  GraphQLVariables,
+} from '../graphql/graphql-types.js';
+export type {
+  HttpMethod,
+  QueryParams,
+  QueryValue,
+  RestClient,
+  RestClientOptions,
+  RestMethodOptions,
+  RestRequestOptions,
+} from '../rest/rest-types.js';

@@ -36,8 +36,10 @@ npm install @tarsier/core @tarsier/runtime-dom
 
 # Later phases (also unpublished):
 # npm install @tarsier/router           (Phase 3)
-# npm install @tarsier/server-renderer  (Phase 4)
 # npm install @tarsier/cli              (Phase 3)
+# npm install @tarsier/content          (Phase 4)
+# npm install @tarsier/data             (Phase 4)
+# npm install @tarsier/server-renderer  (Phase 4)
 ```
 
 ## TODO

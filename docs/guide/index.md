@@ -14,6 +14,9 @@ alert, and quick to react. It is designed to cover the whole application stack:
   plugin.
 - **Routing:** client-side routing with route matching, guards, history integration, and navigation
   components.
+- **Content (CMS):** CMS-like content collections built from Markdown files with frontmatter,
+  schemas, and typed queries.
+- **Data:** typed clients for REST endpoints and GraphQL APIs with a shared request cache.
 - **Tooling:** a project CLI, devtools, and testing utilities.
 - **Server:** platform-neutral server-side rendering (string and streaming) with hydration.
 
@@ -21,7 +24,7 @@ Every layer is scaffolded as placeholders today; nothing is implemented yet.
 
 ::: warning Not implemented yet
 This guide describes the intended project and the current scaffold. No runtime, compiler, router,
-SSR, devtools, or CLI functionality exists yet — in the browser or on the server.
+content, data, SSR, devtools, or CLI functionality exists yet — in the browser or on the server.
 :::
 
 ## Project status
@@ -37,6 +40,8 @@ SSR, devtools, or CLI functionality exists yet — in the browser or on the serv
 | CLI               | `@tarsier/cli`             | 3     | Placeholder binary |
 | Devtools          | `@tarsier/devtools`        | 3     | Placeholder throws |
 | Server renderer   | `@tarsier/server-renderer` | 4     | Placeholder throws |
+| Content (CMS)     | `@tarsier/content`         | 4     | Placeholder throws |
+| Data (REST & GQL) | `@tarsier/data`            | 4     | Placeholder throws |
 
 ## Development priorities
 
@@ -44,7 +49,8 @@ SSR, devtools, or CLI functionality exists yet — in the browser or on the serv
 2. **Phase 2 — Compilation:** `@tarsier/compiler`
 3. **Phase 3 — Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
    `@tarsier/devtools`
-4. **Phase 4 — Server rendering:** `@tarsier/server-renderer`
+4. **Phase 4 — Server rendering, content, and data:** `@tarsier/server-renderer`,
+   `@tarsier/content`, `@tarsier/data`
 
 ## Where to go next
 

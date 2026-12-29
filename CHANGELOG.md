@@ -11,11 +11,11 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
 ### Added
 
 - Initial npm workspaces monorepo: `packages/*` and `examples/*`, ESM packages, strict shared
-  TypeScript configuration, and project references across all nine packages.
-- Nine `@tarsier/*` packages with placeholder source modules, typed stub exports, tests, and
+  TypeScript configuration, and project references across all eleven packages.
+- Eleven `@tarsier/*` packages with placeholder source modules, typed stub exports, tests, and
   package READMEs: `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`,
-  `@tarsier/compiler`, `@tarsier/router`, `@tarsier/server-renderer`, `@tarsier/cli`,
-  `@tarsier/devtools`, and `@tarsier/testing`.
+  `@tarsier/compiler`, `@tarsier/router`, `@tarsier/content`, `@tarsier/data`,
+  `@tarsier/server-renderer`, `@tarsier/cli`, `@tarsier/devtools`, and `@tarsier/testing`.
 - Automatic JSX runtime type surface for `@tarsier/core/jsx-runtime` and
   `@tarsier/core/jsx-dev-runtime`, with a module-scoped `JSX` namespace and typed HTML/SVG intrinsic
   elements.
@@ -27,10 +27,14 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
   placeholders.
 - Tooling configuration: ESLint flat config, Prettier, EditorConfig, Vitest + Happy DOM, Changesets,
   and GitHub Actions workflows (`ci.yml`, `test.yml`, `build.yml`, disabled `release.yml`).
-- Six placeholder example applications: `counter`, `todo`, `forms`, `context`, `routing`, and
-  `dashboard`.
+- Seven placeholder example applications: `counter`, `todo`, `forms`, `context`, `routing`,
+  `dashboard`, and `cms`.
 - Tarsier.js logo: a hand-authored SVG tarsier emblem (`docs/public/logo.svg`) wired into the
   VitePress nav bar and favicon and shown in the root README.
+- Full-stack content and data layers: `@tarsier/content` (CMS-like Markdown collections,
+  frontmatter, typed queries), `@tarsier/data` (REST and GraphQL clients with a shared request
+  cache), the `examples/cms` Markdown content tree (`posts`, `pages`, `authors`), and the
+  Content & CMS / REST & GraphQL guide and API pages.
 
 ### Changed
 
