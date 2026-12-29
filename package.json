@@ -84,6 +84,7 @@
     "start": "node scripts/start.mjs",
     "test": "npm run build && vitest run",
     "test:watch": "vitest",
+    "unpublish:old": "node scripts/migrate-scope.mjs --cleanup-only",
     "typecheck": "tsc -b tsconfig.json && tsc -p tests/tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit && npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {

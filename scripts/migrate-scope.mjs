@@ -38,6 +38,7 @@ const oldScope = '@jobet1995';
 const newScope = '@tarsierjs';
 const oldVersion = '0.1.0';
 const dryRun = process.argv.includes('--dry-run');
+const cleanupOnly = process.argv.includes('--cleanup-only');
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 function run(command, args, cwd = projectRoot) {
@@ -97,34 +98,38 @@ for (const directory of packageOrder) {
   manifests.push({ directory, manifest });
 }
 
-for (const { directory, manifest } of manifests) {
-  if (isPublished(manifest.name, manifest.version)) {
-    console.log(`Already published: ${manifest.name}@${manifest.version} (skipping publish).`);
-    continue;
+if (!cleanupOnly) {
+  for (const { directory, manifest } of manifests) {
+    if (isPublished(manifest.name, manifest.version)) {
+      console.log(`Already published: ${manifest.name}@${manifest.version} (skipping publish).`);
+      continue;
+    }
+    console.log(`\n=== Publishing ${manifest.name}@${manifest.version} ===`);
+    await run(
+      npmCommand,
+      ['publish', '--access', 'public', ...(dryRun ? ['--dry-run'] : [])],
+      path.join(projectRoot, 'packages', directory),
+    );
   }
-  console.log(`\n=== Publishing ${manifest.name}@${manifest.version} ===`);
-  await run(
-    npmCommand,
-    ['publish', '--access', 'public', ...(dryRun ? ['--dry-run'] : [])],
-    path.join(projectRoot, 'packages', directory),
-  );
-}
 
-if (dryRun) {
-  console.log(
-    '\nDry run complete. No packages were published and the old scope was left untouched.',
-  );
-  process.exit(0);
-}
-
-for (const { manifest } of manifests) {
-  if (!isPublished(manifest.name, manifest.version)) {
-    throw new Error(`Verification failed: ${manifest.name}@${manifest.version} is not on npm.`);
+  if (dryRun) {
+    console.log(
+      '\nDry run complete. No packages were published and the old scope was left untouched.',
+    );
+    process.exit(0);
   }
-}
-console.log('\nAll @tarsierjs packages are verified on npm. Cleaning up old scope...');
 
-for (const { directory } of manifests) {
+  for (const { manifest } of manifests) {
+    if (!isPublished(manifest.name, manifest.version)) {
+      throw new Error(`Verification failed: ${manifest.name}@${manifest.version} is not on npm.`);
+    }
+  }
+  console.log('\nAll @tarsierjs packages are verified on npm. Cleaning up old scope...');
+} else {
+  console.log('Cleanup-only mode: skipping publish and verification.');
+}
+
+for (const { directory } of [...manifests].reverse()) {
   const oldName = `${oldScope}/${directory}`;
   const newName = `${newScope}/${directory}`;
   if (!isPublished(oldName, oldVersion)) {
@@ -132,6 +137,10 @@ for (const { directory } of manifests) {
     continue;
   }
   console.log(`\n=== Removing ${oldName}@${oldVersion} ===`);
+  if (dryRun) {
+    console.log('(dry run) Would unpublish, or deprecate if unpublish is rejected.');
+    continue;
+  }
   try {
     await run(npmCommand, ['unpublish', `${oldName}@${oldVersion}`, '--force']);
   } catch {
@@ -141,5 +150,7 @@ for (const { directory } of manifests) {
 }
 
 console.log(
-  '\nMigration complete: packages are published under @tarsierjs and the old scope is cleaned up.',
+  dryRun
+    ? '\nDry run complete. No registry changes were made.'
+    : '\nMigration complete: old @jobet1995 packages are unpublished or deprecated.',
 );
