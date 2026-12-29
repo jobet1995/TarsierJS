@@ -64,7 +64,7 @@ function compilePattern(pattern: string): readonly PatternSegment[] {
       const name = rawSegment.slice(1);
       if (name.length === 0) {
         throw new Error(
-          `@tarsier/router: invalid dynamic route segment "${rawSegment}" in "${pattern}".`,
+          `@jobet1995/router: invalid dynamic route segment "${rawSegment}" in "${pattern}".`,
         );
       }
       segments.push({ kind: 'param', name });
@@ -238,7 +238,7 @@ export function matchRoute(
   while (true) {
     const key = `${pathname}?${stringifyQuery(query)}`;
     if (visited.has(key)) {
-      throw new Error(`@tarsier/router: redirect loop detected for "${pathname}".`);
+      throw new Error(`@jobet1995/router: redirect loop detected for "${pathname}".`);
     }
     visited.add(key);
 
@@ -249,7 +249,7 @@ export function matchRoute(
     if (record.redirect !== undefined) {
       redirectCount += 1;
       if (redirectCount > 32) {
-        throw new Error(`@tarsier/router: too many redirects while resolving "${pathname}".`);
+        throw new Error(`@jobet1995/router: too many redirects while resolving "${pathname}".`);
       }
 
       const interpolated = interpolateRedirect(record.redirect, matched.params);

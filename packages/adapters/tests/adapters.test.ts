@@ -2,7 +2,7 @@
 import { Readable } from 'node:stream';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { describe, expect, it, vi } from 'vitest';
-import type { ApiRequest, TarsierServer } from '@tarsier/server';
+import type { ApiRequest, TarsierServer } from '@jobet1995/server';
 import { toFetchHandler } from '../src/fetch/fetch-adapter.js';
 import { toNodeHandler } from '../src/node/node-adapter.js';
 

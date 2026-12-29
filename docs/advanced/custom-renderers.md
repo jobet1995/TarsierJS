@@ -4,11 +4,11 @@ title: Custom renderers
 
 # Custom renderers
 
-`@tarsier/core` never imports a browser runtime. Instead, `createApp` receives a platform adapter
+`@jobet1995/core` never imports a browser runtime. Instead, `createApp` receives a platform adapter
 through `AppOptions`:
 
 ```ts
-import type { AppOptions, RendererAdapter } from '@tarsier/core';
+import type { AppOptions, RendererAdapter } from '@jobet1995/core';
 
 // RendererAdapter<Container> = {
 //   mount(component: AnyComponent, container: Container): RenderHandle;
@@ -29,11 +29,11 @@ import type { AppOptions, RendererAdapter } from '@tarsier/core';
 
 ## Browser DOM renderer
 
-`@tarsier/runtime-dom` implements the adapter:
+`@jobet1995/runtime-dom` implements the adapter:
 
 ```ts
-import { createApp } from '@tarsier/core';
-import { createRenderer } from '@tarsier/runtime-dom';
+import { createApp } from '@jobet1995/core';
+import { createRenderer } from '@jobet1995/runtime-dom';
 
 const app = createApp(App, {
   renderer: createRenderer(),
@@ -60,7 +60,7 @@ app.mount();
 
 ### Low-level runtime exports
 
-`@tarsier/runtime-dom` also exports the building blocks used by bindings and custom integrations:
+`@jobet1995/runtime-dom` also exports the building blocks used by bindings and custom integrations:
 
 | Export                                                | Purpose                                                                                                                                     |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -75,7 +75,7 @@ app.mount();
 
 ## Server rendering and hydration
 
-`@tarsier/server-renderer` is platform-neutral (no browser DOM APIs) and exports:
+`@jobet1995/server-renderer` is platform-neutral (no browser DOM APIs) and exports:
 
 - `renderToString(component)` renders a component tree to an HTML string. It creates an ownership
   root, renders, and disposes the root before returning (so `onCleanup` runs; `onMount` does not run
@@ -87,10 +87,10 @@ app.mount();
 - `serializeState(state)` serialises JSON safe for embedding in HTML, escaping `<`, `>`, `&`, and
   U+2028/U+2029; `undefined` becomes `null`.
 - `hydrate(component, container, options?)` delegates to the client runtime hook registered by
-  `@tarsier/runtime-dom` (`Symbol.for("tarsier.hydrate")`). `@tarsier/runtime-dom` must be loaded on
+  `@jobet1995/runtime-dom` (`Symbol.for("tarsier.hydrate")`). `@jobet1995/runtime-dom` must be loaded on
   the client for `hydrate` to work; otherwise it throws.
 
-Types exported by `@tarsier/server-renderer`: `HydrationHandle`, `HydrationMismatch`,
+Types exported by `@jobet1995/server-renderer`: `HydrationHandle`, `HydrationMismatch`,
 `HydrationOptions`.
 
 ### Hydration semantics

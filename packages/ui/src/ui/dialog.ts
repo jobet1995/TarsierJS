@@ -1,7 +1,7 @@
 // Headless `Dialog` primitive.
-import type { ComponentReturn } from '@tarsier/core';
-import { jsx, jsxs } from '@tarsier/core/jsx-runtime';
-import type { ComponentScopeState } from '@tarsier/core/internal';
+import type { ComponentReturn } from '@jobet1995/core';
+import { jsx, jsxs } from '@jobet1995/core/jsx-runtime';
+import type { ComponentScopeState } from '@jobet1995/core/internal';
 import type { DialogProps } from './ui-types.js';
 import {
   eventKey,

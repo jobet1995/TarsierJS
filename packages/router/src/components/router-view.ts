@@ -1,6 +1,6 @@
 // `<RouterView>` component: renders the component for the current route match.
-import type { ComponentReturn } from '@tarsier/core';
-import { jsx } from '@tarsier/core/jsx-runtime';
+import type { ComponentReturn } from '@jobet1995/core';
+import { jsx } from '@jobet1995/core/jsx-runtime';
 import { getActiveRouter } from '../router/active-router.js';
 
 /**

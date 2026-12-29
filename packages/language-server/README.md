@@ -1,4 +1,4 @@
-# @tarsier/language-server
+# @jobet1995/language-server
 
 > Editor-tooling facade for `.trs`, `.trx`, `.trc`, `.tsx`, `.ts`, and Markdown documents in
 > Tarsier.js projects.
@@ -12,12 +12,12 @@ stdio/JSON-RPC transport and VS Code client are still planned.
 
 Types: `LanguageServer`, `LanguageServerOptions`, `TextDocument`, `Position`, `Range`,
 `CompletionItem`, `DocumentSymbol`, `Location` (plus `CompilerDiagnostic` from
-`@tarsier/compiler` is used in return types).
+`@jobet1995/compiler` is used in return types).
 
 ## Usage
 
 ```ts
-import { createLanguageServer } from '@tarsier/language-server';
+import { createLanguageServer } from '@jobet1995/language-server';
 
 const server = createLanguageServer({ workspaceRoot: process.cwd() });
 
@@ -43,7 +43,7 @@ server.dispose();
 - **Diagnostics:** compiler-backed for `.trs` (SFC parsing plus compile diagnostics), `.trx`/`.tsx`/
   `.ts` via TypeScript parse diagnostics, `.trc` as TypeScript, and Markdown. Accepts a
   `TextDocument` or an open document URI.
-- **Completions:** `@tarsier/*` imports, `.trs` `@style`/`@style global` sections, CSS properties,
+- **Completions:** `@jobet1995/*` imports, `.trs` `@style`/`@style global` sections, CSS properties,
   JSX tags/components, and JSX attributes. Accepts a document or open URI plus a zero-based
   `Position`.
 - **Document symbols:** components, functions, consts, variables, interfaces, types, classes, and
@@ -66,4 +66,4 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/compiler`
+- `@jobet1995/compiler`

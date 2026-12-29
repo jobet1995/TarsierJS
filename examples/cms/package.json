@@ -1,6 +1,6 @@
 {
   "name": "@tarsier-examples/cms",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "CMS-like Markdown content example application for Tarsier.js.",
   "type": "module",
@@ -12,13 +12,13 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@tarsier/content": "*",
-    "@tarsier/core": "*",
-    "@tarsier/data": "*",
-    "@tarsier/runtime-dom": "*"
+    "@jobet1995/content": "*",
+    "@jobet1995/core": "*",
+    "@jobet1995/data": "*",
+    "@jobet1995/runtime-dom": "*"
   },
   "devDependencies": {
-    "@tarsier/compiler": "*",
+    "@jobet1995/compiler": "*",
     "typescript": "~6.0.3",
     "vite": "^8.4.6"
   }

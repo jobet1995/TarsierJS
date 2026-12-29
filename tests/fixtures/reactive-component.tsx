@@ -1,7 +1,7 @@
 // Signal-backed fixture component used by reactive integration tests.
-import type { Component } from '@tarsier/core';
-import type { JSX } from '@tarsier/core/jsx-runtime';
-import { createSignal } from '@tarsier/reactivity';
+import type { Component } from '@jobet1995/core';
+import type { JSX } from '@jobet1995/core/jsx-runtime';
+import { createSignal } from '@jobet1995/reactivity';
 
 export function createReactiveCounter(): Component {
   const [count, setCount] = createSignal(0);

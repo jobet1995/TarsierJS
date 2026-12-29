@@ -1,4 +1,4 @@
-// Public type re-exports for @tarsier/auth.
+// Public type re-exports for @jobet1995/auth.
 
 export type {
   OAuthFetch,

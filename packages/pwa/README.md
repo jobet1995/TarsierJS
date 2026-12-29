@@ -1,4 +1,4 @@
-# @tarsier/pwa
+# @jobet1995/pwa
 
 > Web App Manifest validation, service worker generation, and browser registration for Tarsier.js.
 
@@ -18,7 +18,7 @@ Types: `WebManifest`, `ManifestIcon`, `ManifestDisplay`, `ServiceWorkerOptions`,
 ## Usage
 
 ```ts
-import { defineManifest, generateServiceWorker, registerServiceWorker } from '@tarsier/pwa';
+import { defineManifest, generateServiceWorker, registerServiceWorker } from '@jobet1995/pwa';
 
 const manifest = defineManifest({
   name: 'Tarsier App',

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { compileSfc, parseSfc } from '../src/index.js';
 
 const counterSource = [
-  "import { createSignal } from '@tarsier/reactivity';",
+  "import { createSignal } from '@jobet1995/reactivity';",
   '',
   'export default function Counter() {',
   '  const [count, setCount] = createSignal(0);',
@@ -71,7 +71,7 @@ describe('single-file components (.trs)', () => {
       scopeId: 'demo-scope',
     });
 
-    expect(result.code).toContain('@tarsier/core/jsx-runtime');
+    expect(result.code).toContain('@jobet1995/core/jsx-runtime');
     expect(result.code).toContain('export default function Counter');
     expect(result.code).not.toContain('@style');
     expect(result.code).not.toContain('<button');
@@ -113,7 +113,7 @@ describe('single-file components (.trs)', () => {
   it('emits development-runtime calls when dev mode is enabled', () => {
     const dev = compileSfc(counterSource, { fileName: 'Counter.trs', dev: true });
 
-    expect(dev.code).toContain('@tarsier/core/jsx-dev-runtime');
+    expect(dev.code).toContain('@jobet1995/core/jsx-dev-runtime');
     expect(dev.code).toContain('jsxDEV');
   });
 

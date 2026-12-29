@@ -2,7 +2,7 @@
 title: Router API
 ---
 
-# `@tarsier/router` API
+# `@jobet1995/router` API
 
 Client-side routing with reactive route state, nested route matching, navigation guards, history
 integration, and `<Link>` / `<RouterView>` components.
@@ -31,7 +31,7 @@ integration, and `<Link>` / `<RouterView>` components.
 ## Usage
 
 ```ts
-import { createRouter, defineRoutes } from '@tarsier/router';
+import { createRouter, defineRoutes } from '@jobet1995/router';
 import Home from './pages/Home.trs';
 import Post from './pages/Post.trs';
 

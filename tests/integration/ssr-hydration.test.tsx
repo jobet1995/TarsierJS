@@ -1,7 +1,7 @@
-import type { JSX } from '@tarsier/core/jsx-runtime';
-import { createSignal } from '@tarsier/reactivity';
-import '@tarsier/runtime-dom';
-import { hydrate, renderToString } from '@tarsier/server-renderer';
+import type { JSX } from '@jobet1995/core/jsx-runtime';
+import { createSignal } from '@jobet1995/reactivity';
+import '@jobet1995/runtime-dom';
+import { hydrate, renderToString } from '@jobet1995/server-renderer';
 import { describe, expect, it, vi } from 'vitest';
 
 describe('SSR and hydration (integration)', () => {

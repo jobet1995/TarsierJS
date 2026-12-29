@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/runtime-dom.
+// Public entry point for @jobet1995/runtime-dom.
 //
 // Direct DOM renderer that subscribes to fine-grained reactive bindings and
 // updates only the affected nodes.

@@ -1,6 +1,6 @@
 // Browser entry point for the Forms example.
-import { createApp } from '@tarsier/core';
-import { createRenderer } from '@tarsier/runtime-dom';
+import { createApp } from '@jobet1995/core';
+import { createRenderer } from '@jobet1995/runtime-dom';
 import { App } from './app.trx';
 
 const container = document.getElementById('root');

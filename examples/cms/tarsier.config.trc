@@ -1,10 +1,10 @@
 ﻿// Tarsier.js project configuration (.trc uses TypeScript syntax).
-// Direct .trc loading in @tarsier/cli is planned; this file documents the intended config.
+// Direct .trc loading in @jobet1995/cli is planned; this file documents the intended config.
 export default {
   app: {
     entry: 'src/main.trx',
   },
   compiler: {
-    jsxImportSource: '@tarsier/core',
+    jsxImportSource: '@jobet1995/core',
   },
 };

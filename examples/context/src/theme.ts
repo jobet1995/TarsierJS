@@ -1,4 +1,4 @@
-import { createContext } from '@tarsier/core';
+import { createContext } from '@jobet1995/core';
 
 export type ThemeName = 'light' | 'dark';
 

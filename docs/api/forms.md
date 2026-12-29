@@ -2,20 +2,20 @@
 title: Forms API
 ---
 
-# `@tarsier/forms` API
+# `@jobet1995/forms` API
 
 Typed reactive form state, validation, and submission.
 
 ## Exports
 
-| Export       | Kind     | Description                                                              |
-| ------------ | -------- | ------------------------------------------------------------------------ |
-| `createForm` | function | Creates a typed form controller backed by `@tarsier/reactivity` signals  |
-| `required`   | function | Validator rejecting `null`, `undefined`, empty arrays, and blank strings |
-| `minLength`  | function | Validator requiring a string of at least `length` characters (inclusive) |
-| `maxLength`  | function | Validator requiring a string of at most `length` characters (inclusive)  |
-| `pattern`    | function | Validator requiring a string to match a `RegExp`                         |
-| `email`      | function | Validator accepting email-shaped strings                                 |
+| Export       | Kind     | Description                                                               |
+| ------------ | -------- | ------------------------------------------------------------------------- |
+| `createForm` | function | Creates a typed form controller backed by `@jobet1995/reactivity` signals |
+| `required`   | function | Validator rejecting `null`, `undefined`, empty arrays, and blank strings  |
+| `minLength`  | function | Validator requiring a string of at least `length` characters (inclusive)  |
+| `maxLength`  | function | Validator requiring a string of at most `length` characters (inclusive)   |
+| `pattern`    | function | Validator requiring a string to match a `RegExp`                          |
+| `email`      | function | Validator accepting email-shaped strings                                  |
 
 ## Types
 

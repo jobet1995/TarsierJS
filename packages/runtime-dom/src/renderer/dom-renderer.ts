@@ -1,5 +1,5 @@
 // Direct DOM renderer with fine-grained component reactivity.
-import type { AnyComponent, Component, RenderHandle, TarsierElement } from '@tarsier/core';
+import type { AnyComponent, Component, RenderHandle, TarsierElement } from '@jobet1995/core';
 import {
   Fragment,
   createComponentScope,
@@ -11,7 +11,7 @@ import {
   type ComponentScopeState,
   type ContextProviderInfo,
   type RuntimeElement,
-} from '@tarsier/core/internal';
+} from '@jobet1995/core/internal';
 import {
   createEffect,
   createRoot,
@@ -21,7 +21,7 @@ import {
   type Accessor,
   type Owner,
   type Setter,
-} from '@tarsier/reactivity';
+} from '@jobet1995/reactivity';
 import type { ClassValue } from '../attributes/class.js';
 import { setClass } from '../attributes/class.js';
 import { setAttribute } from '../attributes/set-attribute.js';
@@ -93,7 +93,7 @@ const SVG_ATTR_ALIASES: Readonly<Record<string, string>> = {
 function resolveDocument(explicit?: Document): Document {
   if (explicit) return explicit;
   if (typeof document !== 'undefined') return document;
-  throw new Error('@tarsier/runtime-dom: a Document is required when no global document exists.');
+  throw new Error('@jobet1995/runtime-dom: a Document is required when no global document exists.');
 }
 
 function normalizeChildren(value: unknown): unknown[] {
@@ -621,7 +621,7 @@ class ComponentState implements MountedState {
       });
     });
     if (instanceOwner === null) {
-      throw new Error('@tarsier/runtime-dom: failed to create a component owner.');
+      throw new Error('@jobet1995/runtime-dom: failed to create a component owner.');
     }
     this.instanceOwner = instanceOwner;
     this.disposeInstanceOwner = disposeOwner;
@@ -643,7 +643,7 @@ class ComponentState implements MountedState {
     if (this.disposed) return;
     const rendered = runWithComponentScope(this.scope, () => this.component(this.props));
     if (rendered !== null && !isRuntimeElement(rendered)) {
-      throw new Error('@tarsier/core: components must return a Tarsier element or null.');
+      throw new Error('@jobet1995/core: components must return a Tarsier element or null.');
     }
     runWithOwner(this.instanceOwner, () => {
       this.output.update(rendered, this.scope.contexts, this.instanceOwner);
@@ -762,7 +762,7 @@ function classifyValue(value: unknown): ClassifiedValue {
     };
   }
   if (!isRuntimeElement(value)) {
-    throw new Error('@tarsier/runtime-dom: unsupported render value.');
+    throw new Error('@jobet1995/runtime-dom: unsupported render value.');
   }
   if (isFragmentType(value.type)) {
     return { kind: 'fragment', descriptor: value };
@@ -777,7 +777,7 @@ function classifyValue(value: unknown): ClassifiedValue {
     }
     return { kind: 'component', descriptor: value };
   }
-  throw new Error('@tarsier/runtime-dom: invalid element type.');
+  throw new Error('@jobet1995/runtime-dom: invalid element type.');
 }
 
 class MountedNode {
@@ -944,7 +944,7 @@ function createRootMounted(
   const mounted = createRoot((dispose) => {
     const owner = getOwner();
     if (owner === null) {
-      throw new Error('@tarsier/runtime-dom: failed to create the root owner.');
+      throw new Error('@jobet1995/runtime-dom: failed to create the root owner.');
     }
     const node = new MountedNode(container, null, document);
     const context: RenderContext = new Map<symbol, unknown>();
@@ -1143,7 +1143,7 @@ export function hydrateInContainer(
 ): RenderHandle {
   if (!isDomContainer(container)) {
     throw new Error(
-      '@tarsier/runtime-dom: hydrate() requires a DOM Element or DocumentFragment container.',
+      '@jobet1995/runtime-dom: hydrate() requires a DOM Element or DocumentFragment container.',
     );
   }
   const document = container.ownerDocument ?? resolveDocument();
@@ -1162,7 +1162,7 @@ export function hydrateInContainer(
       previewRoot.rootNode.unmount();
       previewRoot.disposeRoot();
       throw new Error(
-        `@tarsier/runtime-dom: hydration mismatch at ${first?.path ?? '/'} (expected ${first?.expected ?? ''}, got ${first?.actual ?? ''}).`,
+        `@jobet1995/runtime-dom: hydration mismatch at ${first?.path ?? '/'} (expected ${first?.expected ?? ''}, got ${first?.actual ?? ''}).`,
       );
     }
   }

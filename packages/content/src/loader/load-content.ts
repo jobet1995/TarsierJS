@@ -64,7 +64,7 @@ async function loadCollection(
     files = await collectMarkdownFiles(collectionDir);
   } catch (error) {
     throw new Error(
-      `@tarsier/content: failed to load collection "${collection.name}" from ${collectionDir}: ${errorMessage(error)}`,
+      `@jobet1995/content: failed to load collection "${collection.name}" from ${collectionDir}: ${errorMessage(error)}`,
     );
   }
 
@@ -86,7 +86,7 @@ async function loadCollection(
       source = await readFile(filePath, 'utf8');
     } catch (error) {
       throw new Error(
-        `@tarsier/content: failed to read content file ${displayPath}: ${errorMessage(error)}`,
+        `@jobet1995/content: failed to read content file ${displayPath}: ${errorMessage(error)}`,
       );
     }
 
@@ -95,7 +95,7 @@ async function loadCollection(
       parsed = parseFrontmatter(source);
     } catch (error) {
       throw new Error(
-        `@tarsier/content: failed to parse frontmatter in ${displayPath}: ${errorMessage(error)}`,
+        `@jobet1995/content: failed to parse frontmatter in ${displayPath}: ${errorMessage(error)}`,
       );
     }
 
@@ -105,12 +105,12 @@ async function loadCollection(
         data = collection.schema.parse(parsed.data);
       } catch (error) {
         throw new Error(
-          `@tarsier/content: frontmatter schema validation failed for ${displayPath}: ${errorMessage(error)}`,
+          `@jobet1995/content: frontmatter schema validation failed for ${displayPath}: ${errorMessage(error)}`,
         );
       }
       if (typeof data !== 'object' || data === null) {
         throw new Error(
-          `@tarsier/content: invalid frontmatter in ${displayPath}: schema.parse() must return an object.`,
+          `@jobet1995/content: invalid frontmatter in ${displayPath}: schema.parse() must return an object.`,
         );
       }
     }
@@ -138,7 +138,7 @@ export async function loadContent(options: LoadContentOptions): Promise<LoadedCo
   for (const collection of options.collections) {
     if (collections.has(collection.name)) {
       throw new Error(
-        `@tarsier/content: duplicate collection name "${collection.name}" in loadContent().`,
+        `@jobet1995/content: duplicate collection name "${collection.name}" in loadContent().`,
       );
     }
     collections.set(collection.name, collection);

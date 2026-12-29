@@ -4,14 +4,14 @@ title: Head & SEO
 
 # Head & SEO
 
-`@tarsier/head` manages document head entries — title, meta, link, script, style, and base — as
+`@jobet1995/head` manages document head entries — title, meta, link, script, style, and base — as
 platform-neutral descriptors so the same entries can be collected during server rendering and
 rendered into HTML.
 
 ## Usage
 
 ```ts
-import { createHead, renderHead } from '@tarsier/head';
+import { createHead, renderHead } from '@jobet1995/head';
 
 const head = createHead({
   titleTemplate: '%s · Tarsier.js',

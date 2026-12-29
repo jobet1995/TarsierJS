@@ -1,8 +1,8 @@
 // Render helper: mounts a component into a DOM container through
-// @tarsier/runtime-dom, tracks the mount for automatic cleanup, and feeds the
+// @jobet1995/runtime-dom, tracks the mount for automatic cleanup, and feeds the
 // active container to `screen`.
-import type { AnyComponent, RenderHandle } from '@tarsier/core';
-import { createRenderer } from '@tarsier/runtime-dom';
+import type { AnyComponent, RenderHandle } from '@jobet1995/core';
+import { createRenderer } from '@jobet1995/runtime-dom';
 import { registerRender, unregisterRender } from './cleanup.js';
 
 /** Options for `render`. */
@@ -41,7 +41,7 @@ export function render(component: AnyComponent, options?: RenderOptions): Render
     isDefault = false;
   } else {
     if (typeof document === 'undefined' || document.body === null) {
-      throw new Error('@tarsier/testing: render() requires a DOM document with a body.');
+      throw new Error('@jobet1995/testing: render() requires a DOM document with a body.');
     }
     container = document.createElement('div');
     document.body.appendChild(container);

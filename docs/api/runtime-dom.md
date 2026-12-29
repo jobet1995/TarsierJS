@@ -2,7 +2,7 @@
 title: Runtime DOM API
 ---
 
-# `@tarsier/runtime-dom` API
+# `@jobet1995/runtime-dom` API
 
 Direct DOM renderer, reactive bindings, attributes, events, and directives for browser
 applications. See [Custom renderers](/advanced/custom-renderers) for the renderer contract, SSR, and
@@ -43,8 +43,8 @@ be used. The renderer and directives fall back to the container's `ownerDocument
 ## Usage
 
 ```tsx
-import { createApp } from '@tarsier/core';
-import { createRenderer } from '@tarsier/runtime-dom';
+import { createApp } from '@jobet1995/core';
+import { createRenderer } from '@jobet1995/runtime-dom';
 
 const renderer = createRenderer();
 const app = createApp(App, { renderer, container: document.getElementById('root')! });
@@ -54,8 +54,8 @@ app.mount();
 Low-level reactive binding example:
 
 ```ts
-import { createSignal } from '@tarsier/reactivity';
-import { createDynamicAttribute, createDynamicChild, setStyle } from '@tarsier/runtime-dom';
+import { createSignal } from '@jobet1995/reactivity';
+import { createDynamicAttribute, createDynamicChild, setStyle } from '@jobet1995/runtime-dom';
 
 const [label, setLabel] = createSignal('Hello');
 const button = document.createElement('button');
@@ -80,7 +80,7 @@ setStyle(button, { color: 'tomato', marginTop: 8 });
 - **`applyShow`:** stores the original inline `display`, toggles `display: none` in place, and
   restores the original value on disposal without recreating the element.
 - **Hydration hook:** loading this package registers `Symbol.for('tarsier.hydrate')` on
-  `globalThis`, which `@tarsier/server-renderer`'s `hydrate()` delegates to. Hydration compares
+  `globalThis`, which `@jobet1995/server-renderer`'s `hydrate()` delegates to. Hydration compares
   markup, reports mismatches, and mounts the client tree (it does not adopt server DOM nodes yet).
 - **Multiple mounts:** mounting into a container that already has a Tarsier tree unmounts the
   previous tree first. `unmount()` is idempotent.

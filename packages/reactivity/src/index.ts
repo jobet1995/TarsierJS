@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/reactivity.
+// Public entry point for @jobet1995/reactivity.
 //
 // Ownership and cleanup implemented here are the single source of truth for
 // the whole framework.

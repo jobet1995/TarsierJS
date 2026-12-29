@@ -6,7 +6,7 @@ export function createTextNode(text: string, document?: Document): Text {
     (typeof globalThis.document !== 'undefined'
       ? globalThis.document
       : (() => {
-          throw new Error('@tarsier/runtime-dom: a Document is required for createTextNode().');
+          throw new Error('@jobet1995/runtime-dom: a Document is required for createTextNode().');
         })());
   return doc.createTextNode(text);
 }

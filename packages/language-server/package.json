@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/language-server",
+  "name": "@jobet1995/language-server",
   "version": "0.1.0",
   "description": "Language-server and editor-tooling foundation for .trs single-file components and Tarsier.js projects.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/compiler": "^0.1.0"
+    "@jobet1995/compiler": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

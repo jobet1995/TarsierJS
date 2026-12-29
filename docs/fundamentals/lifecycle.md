@@ -6,16 +6,16 @@ title: Lifecycle
 
 Tarsier.js has two lifecycle APIs, both integrated with reactive ownership:
 
-| API                                        | Package                     | Behaviour                                                                                                          |
-| ------------------------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `onMount(callback)`                        | `@tarsier/core`             | Registers a callback during component rendering; runs after the component's first output is inserted into the DOM. |
-| `onCleanup(cleanup)`                       | `@tarsier/core` (re-export) | Re-exported from `@tarsier/reactivity`; registers cleanup on the active owner or enclosing effect.                 |
-| `createRoot` / `getOwner` / `runWithOwner` | `@tarsier/core` (re-export) | Re-exported from `@tarsier/reactivity`.                                                                            |
+| API                                        | Package                       | Behaviour                                                                                                          |
+| ------------------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `onMount(callback)`                        | `@jobet1995/core`             | Registers a callback during component rendering; runs after the component's first output is inserted into the DOM. |
+| `onCleanup(cleanup)`                       | `@jobet1995/core` (re-export) | Re-exported from `@jobet1995/reactivity`; registers cleanup on the active owner or enclosing effect.               |
+| `createRoot` / `getOwner` / `runWithOwner` | `@jobet1995/core` (re-export) | Re-exported from `@jobet1995/reactivity`.                                                                          |
 
 ## `onMount`
 
 ```tsx
-import { onMount } from '@tarsier/core';
+import { onMount } from '@jobet1995/core';
 
 function Panel() {
   onMount(() => {
@@ -33,7 +33,7 @@ function Panel() {
 
 ## `onCleanup` and ownership
 
-`onCleanup` is the same function as `@tarsier/reactivity`'s `onCleanup`; core only re-exports it.
+`onCleanup` is the same function as `@jobet1995/reactivity`'s `onCleanup`; core only re-exports it.
 Calling it registers a cleanup on the active owner or enclosing effect. Cleanups run when that owner
 is disposed or the enclosing effect re-runs, in LIFO (reverse registration) order. Calling
 `onCleanup` outside an active owner throws.

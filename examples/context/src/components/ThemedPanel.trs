@@ -1,4 +1,4 @@
-import { useContext } from '@tarsier/core';
+import { useContext } from '@jobet1995/core';
 import { ThemeContext } from '../theme';
 
 export default function ThemedPanel() {

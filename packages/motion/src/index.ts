@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/motion.
+// Public entry point for @jobet1995/motion.
 //
 // CSS-driven presence and transition primitives for Tarsier.js interfaces.
 export { Presence } from './presence/presence.js';

@@ -1,6 +1,6 @@
-import { jsx } from '@tarsier/core/jsx-runtime';
-import { onCleanup } from '@tarsier/core';
-import type { AnyComponent, ComponentReturn } from '@tarsier/core';
+import { jsx } from '@jobet1995/core/jsx-runtime';
+import { onCleanup } from '@jobet1995/core';
+import type { AnyComponent, ComponentReturn } from '@jobet1995/core';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '../src/index.js';
 

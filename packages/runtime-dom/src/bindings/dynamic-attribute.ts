@@ -1,5 +1,5 @@
 // Fine-grained dynamic attribute binding.
-import { createEffect, createRoot } from '@tarsier/reactivity';
+import { createEffect, createRoot } from '@jobet1995/reactivity';
 import { setAttribute } from '../attributes/set-attribute.js';
 import { setClass } from '../attributes/class.js';
 import { setStyle } from '../attributes/style.js';

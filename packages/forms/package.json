@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/forms",
+  "name": "@jobet1995/forms",
   "version": "0.1.0",
   "description": "Typed form state, field tracking, validation, and submission for Tarsier.js applications.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/reactivity": "^0.1.0"
+    "@jobet1995/reactivity": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

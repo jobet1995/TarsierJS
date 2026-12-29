@@ -1,4 +1,4 @@
-# @tarsier/auth
+# @jobet1995/auth
 
 > Sessions, password hashing, and OAuth 2.0 / PKCE helpers for Tarsier.js applications.
 
@@ -17,7 +17,7 @@ Types: `Auth`, `AuthOptions`, `Session`, `SessionStore`, `PasswordHasher`, `OAut
 ## Usage
 
 ```ts
-import { createAuth, defineOAuthProvider } from '@tarsier/auth';
+import { createAuth, defineOAuthProvider } from '@jobet1995/auth';
 
 const auth = createAuth({
   sessions: {
@@ -58,7 +58,7 @@ await auth.logout(session.id);
   `globalThis.fetch`), including the pending `code_verifier`, and maps standard token response fields
   to `OAuthTokens`. Token endpoint errors include the provider id and HTTP status/error detail.
 - **Storage is injected:** no database driver or cookie/CSRF middleware is bundled. Compose cookie
-  and CSRF helpers as middleware around `@tarsier/server` handlers. Multiple OAuth providers each
+  and CSRF helpers as middleware around `@jobet1995/server` handlers. Multiple OAuth providers each
   keep their own pending verifier stack.
 
 ## Scripts

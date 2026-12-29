@@ -1,4 +1,4 @@
-// Public type re-exports for @tarsier/language-server.
+// Public type re-exports for @jobet1995/language-server.
 
 export type {
   CompletionItem,

@@ -5,7 +5,7 @@ import type {
   HeaderMap,
   HttpMethod,
   TarsierServer,
-} from '@tarsier/server';
+} from '@jobet1995/server';
 import {
   isNullBodyStatus,
   normalizeStatus,

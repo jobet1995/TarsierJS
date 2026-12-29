@@ -1,4 +1,4 @@
-# @tarsier/config
+# @jobet1995/config
 
 > Typed, validated environment configuration with explicit public/private boundaries.
 
@@ -13,7 +13,7 @@ Types: `EnvRecord`, `ConfigDefinition`, `RuntimeConfig`.
 ## Usage
 
 ```ts
-import { defineConfig } from '@tarsier/config';
+import { defineConfig } from '@jobet1995/config';
 
 const config = defineConfig({
   publicPrefix: 'PUBLIC_',

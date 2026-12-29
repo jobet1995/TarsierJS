@@ -1,7 +1,7 @@
 # Changesets
 
 This folder is managed by [Changesets](https://github.com/changesets/changesets) and tracks
-versioning and changelog intent for the public `@tarsier/*` packages.
+versioning and changelog intent for the public `@jobet1995/*` packages.
 
 ## Adding a changeset
 

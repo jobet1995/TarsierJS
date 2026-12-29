@@ -7,7 +7,7 @@ import {
   parseSfc,
   parseSourceFile,
   type CompilerDiagnostic,
-} from '@tarsier/compiler';
+} from '@jobet1995/compiler';
 import { parseArguments } from '../utilities/arguments.js';
 import { createLogger } from '../utilities/logger.js';
 

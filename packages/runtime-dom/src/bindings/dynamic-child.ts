@@ -1,5 +1,5 @@
 // Fine-grained dynamic child binding.
-import { createEffect, createRoot } from '@tarsier/reactivity';
+import { createEffect, createRoot } from '@jobet1995/reactivity';
 import type { DomChild } from '../elements/element-types.js';
 
 /** Produces the current child value for a dynamic binding. */
@@ -24,7 +24,7 @@ export function createDynamicChild(
 ): () => void {
   const document = parent.ownerDocument ?? globalThis.document;
   if (!document) {
-    throw new Error('@tarsier/runtime-dom: a Document is required for createDynamicChild().');
+    throw new Error('@jobet1995/runtime-dom: a Document is required for createDynamicChild().');
   }
 
   let nodes: Node[] = [];

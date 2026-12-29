@@ -1,5 +1,5 @@
 // Public types for the Tarsier.js language server / editor tooling.
-import type { CompilerDiagnostic } from '@tarsier/compiler';
+import type { CompilerDiagnostic } from '@jobet1995/compiler';
 
 /** An open editor document. */
 export interface TextDocument {

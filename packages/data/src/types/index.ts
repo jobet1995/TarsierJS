@@ -1,4 +1,4 @@
-// Public type re-exports for @tarsier/data.
+// Public type re-exports for @jobet1995/data.
 
 export type { RequestCache, RequestCacheOptions } from '../cache/request-cache.js';
 export type {

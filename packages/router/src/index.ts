@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/router.
+// Public entry point for @jobet1995/router.
 //
 // Client-side routing: route matching, reactive router state, guards, history
 // integration, and the <Link> / <RouterView> components.

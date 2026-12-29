@@ -70,12 +70,12 @@ describe('generators', () => {
     expect(packageJson.name).toBe('my-app');
     expect(packageJson.scripts.dev).toBe('tarsier dev');
     expect(packageJson.scripts.start).toBe('tarsier start .');
-    expect(packageJson.dependencies['@tarsier/core']).toBe('^0.1.0');
-    expect(packageJson.dependencies['@tarsier/reactivity']).toBe('^0.1.0');
+    expect(packageJson.dependencies['@jobet1995/core']).toBe('^0.1.0');
+    expect(packageJson.dependencies['@jobet1995/reactivity']).toBe('^0.1.0');
 
     const main = await readFile(path.join(target, 'src', 'main.trx'), 'utf8');
-    expect(main).toContain("from '@tarsier/core'");
-    expect(main).toContain("from '@tarsier/runtime-dom'");
+    expect(main).toContain("from '@jobet1995/core'");
+    expect(main).toContain("from '@jobet1995/runtime-dom'");
     expect(main).toContain("from './app.trx'");
     expect(main).toContain("import './styles.css'");
 
@@ -84,14 +84,14 @@ describe('generators', () => {
     expect(app).toContain('export function App()');
 
     const counter = await readFile(path.join(target, 'src', 'components', 'Counter.trs'), 'utf8');
-    expect(counter).toContain("from '@tarsier/reactivity'");
+    expect(counter).toContain("from '@jobet1995/reactivity'");
     expect(counter).toContain('export default function Counter()');
 
     const styles = await readFile(path.join(target, 'src', 'styles.css'), 'utf8');
     expect(styles).toContain('font-family');
 
     const viteConfig = await readFile(path.join(target, 'vite.config.ts'), 'utf8');
-    expect(viteConfig).toContain("from '@tarsier/compiler/vite'");
+    expect(viteConfig).toContain("from '@jobet1995/compiler/vite'");
     expect(viteConfig).toContain('tarsierCompilerPlugin()');
 
     const html = await readFile(path.join(target, 'index.html'), 'utf8');
@@ -110,7 +110,7 @@ describe('generators', () => {
       dependencies: Record<string, string>;
     };
     expect(packageJson.name).toBe('acme-tarsier-app');
-    expect(packageJson.dependencies['@tarsier/reactivity']).toBeUndefined();
+    expect(packageJson.dependencies['@jobet1995/reactivity']).toBeUndefined();
 
     const html = await readFile(path.join(target, 'index.html'), 'utf8');
     expect(html).toContain('acme-tarsier-app');
@@ -122,7 +122,7 @@ describe('generators', () => {
     const routerPackage = JSON.parse(
       await readFile(path.join(routerTarget, 'package.json'), 'utf8'),
     ) as { dependencies: Record<string, string> };
-    expect(routerPackage.dependencies['@tarsier/router']).toBe('^0.1.0');
+    expect(routerPackage.dependencies['@jobet1995/router']).toBe('^0.1.0');
     expect(await listTree(routerTarget)).toEqual([
       '.gitignore',
       'index.html',

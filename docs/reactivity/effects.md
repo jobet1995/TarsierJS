@@ -8,7 +8,7 @@ title: Effects
 a signal or memo read during its execution changes:
 
 ```ts
-import { createEffect, createRoot, createSignal, onCleanup } from '@tarsier/reactivity';
+import { createEffect, createRoot, createSignal, onCleanup } from '@jobet1995/reactivity';
 
 createRoot((dispose) => {
   const [count, setCount] = createSignal(0);
@@ -40,7 +40,7 @@ createRoot((dispose) => {
   a flush is rethrown) and the failing effect is disposed.
 - **Options.** `EffectOptions` accepts a debug `name` label.
 
-`onCleanup` (from `@tarsier/reactivity`, re-exported by `@tarsier/core`) registers cleanup work
+`onCleanup` (from `@jobet1995/reactivity`, re-exported by `@jobet1995/core`) registers cleanup work
 against the active owner or enclosing effect. Calling it outside an active owner throws.
 
 ## Types

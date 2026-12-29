@@ -4,16 +4,16 @@
 // preset classes/attributes, respects `prefers-reduced-motion`, and removes
 // children once the leave duration elapses. Timers and media-query
 // subscriptions are torn down with the component instance.
-import type { ComponentChildren, ComponentReturn, TarsierElement } from '@tarsier/core';
-import { onCleanup, onMount } from '@tarsier/core';
+import type { ComponentChildren, ComponentReturn, TarsierElement } from '@jobet1995/core';
+import { onCleanup, onMount } from '@jobet1995/core';
 import {
   createElementDescriptor,
   getActiveComponentScope,
   isRuntimeElement,
   type ComponentScopeState,
   type RuntimeElement,
-} from '@tarsier/core/internal';
-import { jsx } from '@tarsier/core/jsx-runtime';
+} from '@jobet1995/core/internal';
+import { jsx } from '@jobet1995/core/jsx-runtime';
 import type { PresenceProps, TransitionName } from './presence-types.js';
 
 const DEFAULT_DURATION_MS = 300;

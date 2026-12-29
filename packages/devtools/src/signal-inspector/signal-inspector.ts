@@ -1,5 +1,5 @@
-// Live signal inspection backed by @tarsier/reactivity subscriptions.
-import { createEffect, createRoot } from '@tarsier/reactivity';
+// Live signal inspection backed by @jobet1995/reactivity subscriptions.
+import { createEffect, createRoot } from '@jobet1995/reactivity';
 
 /** A snapshot of a single reactive signal. */
 export interface SignalSnapshot {

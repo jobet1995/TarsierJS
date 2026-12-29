@@ -1,4 +1,4 @@
-// Public type re-exports for @tarsier/server-renderer.
+// Public type re-exports for @jobet1995/server-renderer.
 export type {
   HydrationHandle,
   HydrationMismatch,

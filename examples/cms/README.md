@@ -1,6 +1,6 @@
 # CMS example
 
-Demonstrates Tarsier.js's CMS-like content layer with `@tarsier/content`:
+Demonstrates Tarsier.js's CMS-like content layer with `@jobet1995/content`:
 
 - `.trm` files under `content/` are grouped into `posts`, `pages`, and `authors` collections.
 - `src/content.ts` imports the files with Vite `?raw`, parses YAML frontmatter, validates typed
@@ -41,7 +41,7 @@ examples/cms/
 ```
 
 In a Node or SSG/server-rendering context, use `loadContent({ root, collections })` from
-`@tarsier/content` to read the same directory structure from disk instead of `?raw` imports.
+`@jobet1995/content` to read the same directory structure from disk instead of `?raw` imports.
 
 ## File types used
 

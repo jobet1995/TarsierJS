@@ -9,7 +9,7 @@
       "patterns": [
         {
           "name": "meta.export.tarsier",
-          "match": "(\\bfrom\\s+)(['\"])(@tarsier/[\\w@./-]+)(['\"])",
+          "match": "(\\bfrom\\s+)(['\"])(@jobet1995/[\\w@./-]+)(['\"])",
           "captures": {
             "1": { "name": "keyword.control.from.tarsier" },
             "2": { "name": "punctuation.definition.string.begin.tarsier" },

@@ -1,4 +1,4 @@
-# @tarsier/forms
+# @jobet1995/forms
 
 > Typed reactive form state, field tracking, validation, and submission for Tarsier.js applications.
 
@@ -8,7 +8,7 @@
 
 | Export       | Description                                                                              |
 | ------------ | ---------------------------------------------------------------------------------------- |
-| `createForm` | Creates a typed reactive form controller backed by `@tarsier/reactivity` signals         |
+| `createForm` | Creates a typed reactive form controller backed by `@jobet1995/reactivity` signals       |
 | `required`   | Rejects `null`, `undefined`, empty arrays, and strings that are empty or whitespace-only |
 | `minLength`  | Requires a string at least `length` characters long (inclusive)                          |
 | `maxLength`  | Requires a string at most `length` characters long (inclusive)                           |
@@ -21,7 +21,7 @@ Types: `Form`, `FormOptions`, `FormValues`, `FieldName`, `FieldState`, `Validato
 ## Usage
 
 ```ts
-import { createForm, email, minLength, required } from '@tarsier/forms';
+import { createForm, email, minLength, required } from '@jobet1995/forms';
 
 interface ContactForm {
   name: string;
@@ -80,4 +80,4 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/reactivity`
+- `@jobet1995/reactivity`

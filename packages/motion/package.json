@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/motion",
+  "name": "@jobet1995/motion",
   "version": "0.1.0",
   "description": "CSS-driven presence and transition primitives for Tarsier.js interfaces.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/core": "^0.1.0"
+    "@jobet1995/core": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

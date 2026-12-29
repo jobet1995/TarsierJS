@@ -1,4 +1,4 @@
-# @tarsier/i18n
+# @jobet1995/i18n
 
 > Reactive locales, message catalogs, and interpolation for Tarsier.js applications.
 
@@ -16,7 +16,7 @@ Types: `I18n`, `I18nOptions`, `MessageCatalog`, `TranslationParams`.
 ## Usage
 
 ```ts
-import { createI18n, formatMessage } from '@tarsier/i18n';
+import { createI18n, formatMessage } from '@jobet1995/i18n';
 
 const i18n = createI18n({
   locale: 'en',
@@ -69,4 +69,4 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/reactivity`
+- `@jobet1995/reactivity`

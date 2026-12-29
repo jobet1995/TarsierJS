@@ -1,4 +1,4 @@
-// Built-in validators for @tarsier/forms.
+// Built-in validators for @jobet1995/forms.
 //
 // Every validator returns a structured `ValidationResult` (never throws for
 // invalid input), so validators can be composed and awaited uniformly.

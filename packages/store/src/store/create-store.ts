@@ -1,5 +1,5 @@
-// Named reactive store backed by @tarsier/reactivity signals.
-import { createSignal } from '@tarsier/reactivity';
+// Named reactive store backed by @jobet1995/reactivity signals.
+import { createSignal } from '@jobet1995/reactivity';
 import type { Store, StoreOptions } from './store-types.js';
 
 interface Subscription<TState extends object> {

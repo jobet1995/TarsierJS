@@ -1,8 +1,8 @@
-import { Fragment, jsx, jsxs } from '@tarsier/core/jsx-runtime';
-import { createSignal } from '@tarsier/reactivity';
+import { Fragment, jsx, jsxs } from '@jobet1995/core/jsx-runtime';
+import { createSignal } from '@jobet1995/reactivity';
 import { describe, expect, it, vi } from 'vitest';
 import { hydrate, renderToString } from '../src/index.js';
-import '@tarsier/runtime-dom';
+import '@jobet1995/runtime-dom';
 
 describe('hydration', () => {
   it('attaches the client runtime to server-rendered markup and supports updates', () => {

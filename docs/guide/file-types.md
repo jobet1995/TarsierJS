@@ -56,7 +56,7 @@ section: the browser entry, the app shell, and shared JSX modules. The syntax is
 
 ```tsx
 // src/app.trx
-import type { JSX } from '@tarsier/core/jsx-runtime';
+import type { JSX } from '@jobet1995/core/jsx-runtime';
 
 export function App(): JSX.Element {
   return <main>See changes. React instantly.</main>;
@@ -99,7 +99,7 @@ export default {
     entry: 'src/main.trx',
   },
   compiler: {
-    jsxImportSource: '@tarsier/core',
+    jsxImportSource: '@jobet1995/core',
   },
 };
 ```
@@ -119,10 +119,10 @@ export default {
 
 ## Tooling status
 
-| Area                                | Status                                                                                                                                                                                                                                                                                                                                      |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| VS Code icons + grammars            | Available in `editors/vscode`: all four extensions get their own Tarsier family logo, their own language ids, and grammars (`source.tarsier`, `source.trx`, `source.trm`, `source.trc`), plus `tarsier.injection` / `tarsier.export-injection` for Tarsier import and re-export specifiers across `.ts`, `.tsx`, `.trs`, `.trx`, and `.trc` |
-| Compiler (`@tarsier/compiler`)      | Implemented: `parseSfc`/`compileSfc` with scoped CSS, automatic JSX/TS transforms, reactive thunk transform, static analysis, and the Vite plugin for `.trs`, `.trx`, `.tsx`, and `.trc` (with virtual CSS modules)                                                                                                                         |
-| Content loader (`@tarsier/content`) | Implemented: `loadContent` discovers `.trm` (and `.md`) entries in collections, parses frontmatter, compiles Markdown, validates schemas, queries entries, and builds a search index                                                                                                                                                        |
-| CLI (`@tarsier/cli`)                | Implemented: `tarsier start <project>` scaffolds if needed and starts, `tarsier create` scaffolds `.trx`/`.trs`/`.trc` projects with `src/components/`, `src/routes/`, and `public/`; `dev`, `build`, `preview`, `check`, and `generate` commands work. Loading `tarsier.config.trc` directly is still planned                              |
-| Plain `tsc`                         | Checks `.ts` / `.tsx` only; `.trs`, `.trx`, and `.trc` are compiled by `@tarsier/compiler`/the Vite plugin, and `.trm` is handled by the content loader                                                                                                                                                                                     |
+| Area                                  | Status                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| VS Code icons + grammars              | Available in `editors/vscode`: all four extensions get their own Tarsier family logo, their own language ids, and grammars (`source.tarsier`, `source.trx`, `source.trm`, `source.trc`), plus `tarsier.injection` / `tarsier.export-injection` for Tarsier import and re-export specifiers across `.ts`, `.tsx`, `.trs`, `.trx`, and `.trc` |
+| Compiler (`@jobet1995/compiler`)      | Implemented: `parseSfc`/`compileSfc` with scoped CSS, automatic JSX/TS transforms, reactive thunk transform, static analysis, and the Vite plugin for `.trs`, `.trx`, `.tsx`, and `.trc` (with virtual CSS modules)                                                                                                                         |
+| Content loader (`@jobet1995/content`) | Implemented: `loadContent` discovers `.trm` (and `.md`) entries in collections, parses frontmatter, compiles Markdown, validates schemas, queries entries, and builds a search index                                                                                                                                                        |
+| CLI (`@jobet1995/cli`)                | Implemented: `tarsier start <project>` scaffolds if needed and starts, `tarsier create` scaffolds `.trx`/`.trs`/`.trc` projects with `src/components/`, `src/routes/`, and `public/`; `dev`, `build`, `preview`, `check`, and `generate` commands work. Loading `tarsier.config.trc` directly is still planned                              |
+| Plain `tsc`                           | Checks `.ts` / `.tsx` only; `.trs`, `.trx`, and `.trc` are compiled by `@jobet1995/compiler`/the Vite plugin, and `.trm` is handled by the content loader                                                                                                                                                                                   |

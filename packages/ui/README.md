@@ -1,4 +1,4 @@
-# @tarsier/ui
+# @jobet1995/ui
 
 > Headless, unstyled, accessible UI primitives built for Tarsier.js direct DOM rendering.
 
@@ -22,8 +22,8 @@ Props types are exported from the package root: `DialogProps` (`open`, `onOpenCh
 ## Usage
 
 ```tsx
-import { Dialog, Switch, Tabs } from '@tarsier/ui';
-import { createSignal } from '@tarsier/reactivity';
+import { Dialog, Switch, Tabs } from '@jobet1995/ui';
+import { createSignal } from '@jobet1995/reactivity';
 
 function Settings() {
   const [open, setOpen] = createSignal(false);
@@ -73,4 +73,4 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/core`
+- `@jobet1995/core`

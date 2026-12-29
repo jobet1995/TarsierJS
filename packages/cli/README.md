@@ -1,4 +1,4 @@
-# @tarsier/cli
+# @jobet1995/cli
 
 > Project scaffolding and development commands for Tarsier.js.
 
@@ -10,10 +10,10 @@
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tarsier start <project>`        | Scaffolds `project` when missing/empty (default `basic` template), or starts an existing project without overwriting, then runs the Vite dev server                                                                                         |
 | `tarsier create <dir>`           | Scaffolds a project (`basic`, `minimal`, or `router`) with the full folder structure (`src/components/`, `src/routes/`, `public/`), `package.json`, `vite.config.ts`, `tarsier.config.trc`, `index.html`, styles, and `.trx`/`.trs` sources |
-| `tarsier dev [dir]`              | Starts the Vite dev server with `@tarsier/compiler/vite`                                                                                                                                                                                    |
+| `tarsier dev [dir]`              | Starts the Vite dev server with `@jobet1995/compiler/vite`                                                                                                                                                                                  |
 | `tarsier build [dir]`            | Builds the application for production through Vite                                                                                                                                                                                          |
 | `tarsier preview [dir]`          | Serves the production build locally                                                                                                                                                                                                         |
-| `tarsier check [dir]`            | Parses `.ts`/`.tsx`/`.trs`/`.trx`/`.trc` files with `@tarsier/compiler` and reports diagnostics (`--json` available)                                                                                                                        |
+| `tarsier check [dir]`            | Parses `.ts`/`.tsx`/`.trs`/`.trx`/`.trc` files with `@jobet1995/compiler` and reports diagnostics (`--json` available)                                                                                                                      |
 | `tarsier generate <type> <name>` | Generates a `.trs` component (`src/components`) or route page (`src/routes`)                                                                                                                                                                |
 
 `create` options: `-t/--template`, `--name`, `-f/--force`. `start` options: `-t/--template`,
@@ -51,7 +51,7 @@ node packages/cli/dist/cli.js check my-app
 Programmatic API:
 
 ```ts
-import { generateComponent, generateProject, runCli } from '@tarsier/cli';
+import { generateComponent, generateProject, runCli } from '@jobet1995/cli';
 
 const exitCode = await runCli(['create', 'my-app'], { cwd: process.cwd() });
 await generateComponent({ name: 'Card', directory: 'src/components' });
@@ -97,8 +97,8 @@ my-app/
 ## Notes
 
 - `tarsier create` writes a `tarsier.config.trc` file, but commands do not load `.trc` configuration
-  yet; they configure Vite through `@tarsier/compiler/vite`. Direct `.trc` loading is planned.
-- `dev`, `build`, and `preview` dynamically import `vite` and `@tarsier/compiler/vite` from the
+  yet; they configure Vite through `@jobet1995/compiler/vite`. Direct `.trc` loading is planned.
+- `dev`, `build`, and `preview` dynamically import `vite` and `@jobet1995/compiler/vite` from the
   project, with clear errors when they are missing.
 
 ## Scripts
@@ -113,5 +113,5 @@ npm test
 
 ## Dependencies
 
-No runtime dependencies. `vite` and `@tarsier/compiler` are loaded dynamically from the target
+No runtime dependencies. `vite` and `@jobet1995/compiler` are loaded dynamically from the target
 project when `dev`, `build`, or `preview` runs.

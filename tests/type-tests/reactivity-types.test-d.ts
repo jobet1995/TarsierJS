@@ -7,7 +7,7 @@ import type {
   Setter,
   Signal,
   SignalOptions,
-} from '@tarsier/reactivity';
+} from '@jobet1995/reactivity';
 import {
   batch,
   createEffect,
@@ -18,7 +18,7 @@ import {
   onCleanup,
   runWithOwner,
   untrack,
-} from '@tarsier/reactivity';
+} from '@jobet1995/reactivity';
 
 describe('reactivity types', () => {
   it('types signals as accessor/setter tuples', () => {

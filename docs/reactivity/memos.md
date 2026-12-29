@@ -7,7 +7,7 @@ title: Memos
 `createMemo` creates a cached derived value. It returns a read-only `Accessor<T>`:
 
 ```ts
-import { createMemo, createSignal } from '@tarsier/reactivity';
+import { createMemo, createSignal } from '@jobet1995/reactivity';
 
 const [count, setCount] = createSignal(2);
 const doubled = createMemo(() => count() * 2);

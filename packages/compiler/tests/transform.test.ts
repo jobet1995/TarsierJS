@@ -24,7 +24,7 @@ describe('transform', () => {
   it('erases TypeScript-only syntax before JSX lowering', () => {
     const source = parseSourceFile(
       [
-        "import type { JSX } from '@tarsier/core/jsx-runtime';",
+        "import type { JSX } from '@jobet1995/core/jsx-runtime';",
         'interface Props { readonly label: string }',
         'type Value = number;',
         'export function Badge(props: Props): JSX.Element {',
@@ -44,7 +44,7 @@ describe('transform', () => {
     expect(erasedText).toContain('<span>');
 
     const loweredText = sourceText(transformJsx(erased));
-    expect(loweredText).toContain('@tarsier/core/jsx-runtime');
+    expect(loweredText).toContain('@jobet1995/core/jsx-runtime');
     expect(loweredText).not.toContain('<span>');
     expect(loweredText).toContain('props.label');
   });
@@ -83,7 +83,7 @@ describe('transform', () => {
     const source = parseSourceFile('export const App = () => <div>dev</div>;', 'App.tsx');
     const text = sourceText(transformJsx(source, { development: true }));
 
-    expect(text).toContain('@tarsier/core/jsx-dev-runtime');
+    expect(text).toContain('@jobet1995/core/jsx-dev-runtime');
     expect(text).toContain('jsxDEV');
   });
 });

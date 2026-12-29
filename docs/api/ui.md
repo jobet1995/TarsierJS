@@ -2,7 +2,7 @@
 title: UI API
 ---
 
-# `@tarsier/ui` API
+# `@jobet1995/ui` API
 
 Headless, unstyled, accessible UI primitives. Components return Tarsier elements, apply ARIA and
 keyboard behaviour, and ship no visual styles.
@@ -30,8 +30,8 @@ keyboard behaviour, and ship no visual styles.
 ## Usage
 
 ```tsx
-import { Dialog, Switch, Tabs } from '@tarsier/ui';
-import { createSignal } from '@tarsier/reactivity';
+import { Dialog, Switch, Tabs } from '@jobet1995/ui';
+import { createSignal } from '@jobet1995/reactivity';
 
 function Settings() {
   const [open, setOpen] = createSignal(false);

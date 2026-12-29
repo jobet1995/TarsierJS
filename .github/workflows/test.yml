@@ -51,5 +51,5 @@ jobs:
         run: npm run typecheck
 
   # TODO(Phase 3+): add an `e2e` job with Playwright once the examples can boot.
-  # It should build the examples through @tarsier/compiler's Vite plugin and
+  # It should build the examples through @jobet1995/compiler's Vite plugin and
   # exercise them in a browser. See tests/e2e/README.md.

@@ -1,4 +1,4 @@
-import { createSignal } from '@tarsier/reactivity';
+import { createSignal } from '@jobet1995/reactivity';
 import {
   createForm,
   email,
@@ -6,7 +6,7 @@ import {
   minLength,
   pattern,
   required,
-} from '@tarsier/forms';
+} from '@jobet1995/forms';
 
 type Topic = 'general' | 'support' | 'feedback';
 
@@ -41,7 +41,7 @@ export default function ContactForm() {
       ],
     },
     async onSubmit(values) {
-      // Replace this with a real request through @tarsier/data or fetch().
+      // Replace this with a real request through @jobet1995/data or fetch().
       await Promise.resolve(values);
       setSubmitted(`Thanks, ${values.name.trim()}! Your ${values.topic} message was received.`);
     },

@@ -79,6 +79,7 @@
     "lint": "eslint .",
     "prestart": "npm run build",
     "preview:docs": "vitepress preview docs",
+    "publish:packages": "npm run build && node scripts/publish.mjs",
     "start": "node scripts/start.mjs",
     "test": "npm run build && vitest run",
     "test:watch": "vitest",

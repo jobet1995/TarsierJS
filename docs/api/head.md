@@ -2,7 +2,7 @@
 title: Head API
 ---
 
-# `@tarsier/head` API
+# `@jobet1995/head` API
 
 Platform-neutral document head management and SSR HTML rendering.
 

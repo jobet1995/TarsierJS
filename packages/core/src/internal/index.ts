@@ -1,5 +1,5 @@
-// Internal runtime surface shared by @tarsier/runtime-dom and
-// @tarsier/server-renderer. Not part of the documented public API.
+// Internal runtime surface shared by @jobet1995/runtime-dom and
+// @jobet1995/server-renderer. Not part of the documented public API.
 export { Fragment } from '../jsx-runtime/fragment.js';
 export {
   TARSIER_ELEMENT_TYPE,

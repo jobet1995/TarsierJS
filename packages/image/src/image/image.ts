@@ -1,11 +1,11 @@
 // Responsive, layout-shift-safe image component.
-import type { ComponentReturn } from '@tarsier/core';
-import { jsx } from '@tarsier/core/jsx-runtime';
+import type { ComponentReturn } from '@jobet1995/core';
+import { jsx } from '@jobet1995/core/jsx-runtime';
 import type { ImageProps } from './image-types.js';
 import { getOptimizedImage } from './optimize-image.js';
 
 function fail(message: string): never {
-  throw new Error(`@tarsier/image: Image: ${message}`);
+  throw new Error(`@jobet1995/image: Image: ${message}`);
 }
 
 function assertDimension(value: number | undefined, name: string): void {

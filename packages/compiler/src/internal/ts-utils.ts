@@ -80,7 +80,7 @@ export function compileModuleText(
     target: ts.ScriptTarget.ES2022,
     module: ts.ModuleKind.ESNext,
     jsx: development ? ts.JsxEmit.ReactJSXDev : ts.JsxEmit.ReactJSX,
-    jsxImportSource: options?.jsxImportSource ?? '@tarsier/core',
+    jsxImportSource: options?.jsxImportSource ?? '@jobet1995/core',
     sourceMap: options?.sourceMap ?? false,
     removeComments: false,
   };

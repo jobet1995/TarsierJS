@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/devtools",
+  "name": "@jobet1995/devtools",
   "version": "0.1.0",
   "description": "Framework inspection, debugging, and performance tooling for Tarsier.js.",
   "license": "MIT",
@@ -35,8 +35,8 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/core": "^0.1.0",
-    "@tarsier/reactivity": "^0.1.0"
+    "@jobet1995/core": "^0.1.0",
+    "@jobet1995/reactivity": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

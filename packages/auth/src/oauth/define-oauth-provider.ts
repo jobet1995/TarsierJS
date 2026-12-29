@@ -125,7 +125,7 @@ export function defineOAuthProvider(options: OAuthProviderOptions): OAuthProvide
       const fetcher = injectedFetch ?? resolveGlobalFetch();
       if (fetcher === undefined) {
         throw new Error(
-          `@tarsier/auth: OAuth token exchange failed for provider "${options.id}": no fetch implementation is available.`,
+          `@jobet1995/auth: OAuth token exchange failed for provider "${options.id}": no fetch implementation is available.`,
         );
       }
 
@@ -155,7 +155,7 @@ export function defineOAuthProvider(options: OAuthProviderOptions): OAuthProvide
       } catch (error) {
         const reason = error instanceof Error ? error.message : String(error);
         throw new Error(
-          `@tarsier/auth: OAuth token exchange failed for provider "${options.id}": ${reason}`,
+          `@jobet1995/auth: OAuth token exchange failed for provider "${options.id}": ${reason}`,
           { cause: error },
         );
       }
@@ -171,7 +171,7 @@ export function defineOAuthProvider(options: OAuthProviderOptions): OAuthProvide
         const statusLabel = response.status !== undefined ? ` (${response.status})` : '';
         const suffix = detail.length > 0 ? `: ${detail}` : '.';
         throw new Error(
-          `@tarsier/auth: OAuth token exchange failed for provider "${options.id}"${statusLabel}${suffix}`,
+          `@jobet1995/auth: OAuth token exchange failed for provider "${options.id}"${statusLabel}${suffix}`,
         );
       }
 
@@ -180,13 +180,13 @@ export function defineOAuthProvider(options: OAuthProviderOptions): OAuthProvide
         payload = await response.json();
       } catch (error) {
         throw new Error(
-          `@tarsier/auth: OAuth token exchange failed for provider "${options.id}": response was not valid JSON.`,
+          `@jobet1995/auth: OAuth token exchange failed for provider "${options.id}": response was not valid JSON.`,
           { cause: error },
         );
       }
       if (!isRecord(payload)) {
         throw new Error(
-          `@tarsier/auth: OAuth token exchange failed for provider "${options.id}": response was not a JSON object.`,
+          `@jobet1995/auth: OAuth token exchange failed for provider "${options.id}": response was not a JSON object.`,
         );
       }
       if (typeof payload.error === 'string' && payload.error.length > 0) {
@@ -195,14 +195,14 @@ export function defineOAuthProvider(options: OAuthProviderOptions): OAuthProvide
             ? `: ${payload.error_description}`
             : '';
         throw new Error(
-          `@tarsier/auth: OAuth token exchange failed for provider "${options.id}": ${payload.error}${description}`,
+          `@jobet1995/auth: OAuth token exchange failed for provider "${options.id}": ${payload.error}${description}`,
         );
       }
 
       const accessToken = optionalTokenString(payload, 'access_token', 'accessToken');
       if (accessToken === undefined) {
         throw new Error(
-          `@tarsier/auth: OAuth token exchange failed for provider "${options.id}": response did not include an access token.`,
+          `@jobet1995/auth: OAuth token exchange failed for provider "${options.id}": response did not include an access token.`,
         );
       }
 

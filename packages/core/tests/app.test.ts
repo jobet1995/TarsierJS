@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { createEffect, createSignal } from '@tarsier/reactivity';
+import { createEffect, createSignal } from '@jobet1995/reactivity';
 import { describe, expect, it } from 'vitest';
 import type { RendererAdapter } from '../src/index.js';
 import { createApp, onCleanup } from '../src/index.js';

@@ -1,4 +1,4 @@
-# @tarsier/server
+# @jobet1995/server
 
 > Platform-neutral server runtime with REST API routes, GraphQL endpoint handling, and middleware
 > for Tarsier.js.
@@ -21,7 +21,7 @@ Types: `ApiRequest`, `ApiResponse`, `ApiHandler`, `HeaderMap`, `HttpMethod`, `Re
 ## Usage
 
 ```ts
-import { createGraphQLHandler, createRestRouter, createServer } from '@tarsier/server';
+import { createGraphQLHandler, createRestRouter, createServer } from '@jobet1995/server';
 
 const rest = createRestRouter([
   {
@@ -76,13 +76,13 @@ const response = await server.handle({
 ## Host adapters
 
 ```ts
-import { toNodeHandler } from '@tarsier/adapters/node';
-// or: import { toFetchHandler } from '@tarsier/adapters/fetch';
+import { toNodeHandler } from '@jobet1995/adapters/node';
+// or: import { toFetchHandler } from '@jobet1995/adapters/fetch';
 
 const handler = toNodeHandler(server);
 ```
 
-See `@tarsier/adapters` for Node HTTP and Fetch API bindings.
+See `@jobet1995/adapters` for Node HTTP and Fetch API bindings.
 
 ## Scripts
 

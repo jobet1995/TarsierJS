@@ -2,17 +2,17 @@
 title: Adapters API
 ---
 
-# `@tarsier/adapters` API
+# `@jobet1995/adapters` API
 
-Host adapters connecting the platform-neutral `@tarsier/server` to Node HTTP and Fetch API runtimes.
+Host adapters connecting the platform-neutral `@jobet1995/server` to Node HTTP and Fetch API runtimes.
 The package has **no root entry point**; import the host-specific subpath:
 
 ```ts
-import { toNodeHandler } from '@tarsier/adapters/node';
-import { toFetchHandler } from '@tarsier/adapters/fetch';
+import { toNodeHandler } from '@jobet1995/adapters/node';
+import { toFetchHandler } from '@jobet1995/adapters/fetch';
 ```
 
-## `@tarsier/adapters/node`
+## `@jobet1995/adapters/node`
 
 | Export          | Kind     | Description                                              |
 | --------------- | -------- | -------------------------------------------------------- |
@@ -22,8 +22,8 @@ Types: `NodeHttpHandler = (request: IncomingMessage, response: ServerResponse) =
 
 ```ts
 import { createServer as createHttpServer } from 'node:http';
-import { createServer } from '@tarsier/server';
-import { toNodeHandler } from '@tarsier/adapters/node';
+import { createServer } from '@jobet1995/server';
+import { toNodeHandler } from '@jobet1995/adapters/node';
 
 const server = createServer({ rest: [restRouter], fallback: renderPage });
 createHttpServer(toNodeHandler(server)).listen(3000);
@@ -45,7 +45,7 @@ Behavior:
 - Uncaught errors produce a JSON `500` response `{ "error": "Internal Server Error" }` when headers
   have not been sent.
 
-## `@tarsier/adapters/fetch`
+## `@jobet1995/adapters/fetch`
 
 | Export           | Kind     | Description                                                                 |
 | ---------------- | -------- | --------------------------------------------------------------------------- |
@@ -54,8 +54,8 @@ Behavior:
 Types: `FetchHandler = (request: Request) => Promise<Response>`.
 
 ```ts
-import { createServer } from '@tarsier/server';
-import { toFetchHandler } from '@tarsier/adapters/fetch';
+import { createServer } from '@jobet1995/server';
+import { toFetchHandler } from '@jobet1995/adapters/fetch';
 
 const server = createServer({ rest: [restRouter], fallback: renderPage });
 export default { fetch: toFetchHandler(server) };

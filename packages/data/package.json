@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/data",
+  "name": "@jobet1995/data",
   "version": "0.1.0",
   "description": "Typed REST and GraphQL data clients with request caching for Tarsier.js applications.",
   "license": "MIT",

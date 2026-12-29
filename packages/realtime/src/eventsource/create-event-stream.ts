@@ -5,7 +5,7 @@
 // `EventSource` implementation is available it is used directly; otherwise a
 // `fetch` streaming fallback parses `text/event-stream` frames itself,
 // supports reconnects, and sends the last event id via `Last-Event-ID`.
-import { createSignal } from '@tarsier/reactivity';
+import { createSignal } from '@jobet1995/reactivity';
 import type { ConnectionStatus } from '../realtime/realtime-types.js';
 import type { EventStream, EventStreamOptions } from './event-stream-types.js';
 
@@ -105,7 +105,7 @@ function getTimers(): TimerFunctions {
     clearTimeout?: unknown;
   };
   if (typeof scope.setTimeout !== 'function' || typeof scope.clearTimeout !== 'function') {
-    throw new Error('@tarsier/realtime: timer functions are not available.');
+    throw new Error('@jobet1995/realtime: timer functions are not available.');
   }
   return scope as unknown as TimerFunctions;
 }
@@ -630,7 +630,7 @@ export function createEventStream(options: EventStreamOptions): EventStream {
       return;
     }
     setStatus('closed');
-    throw new Error('@tarsier/realtime: no EventSource or fetch implementation is available.');
+    throw new Error('@jobet1995/realtime: no EventSource or fetch implementation is available.');
   }
 
   function close(): void {

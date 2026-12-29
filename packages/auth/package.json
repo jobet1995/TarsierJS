@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/auth",
+  "name": "@jobet1995/auth",
   "version": "0.1.0",
   "description": "Sessions, password hashing, and OAuth providers for Tarsier.js applications.",
   "license": "MIT",

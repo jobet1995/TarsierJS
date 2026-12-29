@@ -1,7 +1,7 @@
-import { jsx } from '@tarsier/core/jsx-runtime';
-import type { AnyComponent, ComponentReturn } from '@tarsier/core';
-import { createEffect } from '@tarsier/reactivity';
-import { mount } from '@tarsier/runtime-dom';
+import { jsx } from '@jobet1995/core/jsx-runtime';
+import type { AnyComponent, ComponentReturn } from '@jobet1995/core';
+import { createEffect } from '@jobet1995/reactivity';
+import { mount } from '@jobet1995/runtime-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Link, RouterView, createRouter, defineRoutes } from '../src/index.js';
 import type { HistoryAdapter, RouteRecord } from '../src/index.js';

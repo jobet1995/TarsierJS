@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-import { jsx } from '@tarsier/core/jsx-runtime';
-import { mount } from '@tarsier/runtime-dom';
+import { jsx } from '@jobet1995/core/jsx-runtime';
+import { mount } from '@jobet1995/runtime-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Image, optimizeImage } from '../src/index.js';
 import type { ImageProps } from '../src/index.js';

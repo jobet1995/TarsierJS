@@ -64,7 +64,7 @@ export function readContextValue<T>(context: Context<T>): T {
 export function registerMountHook(callback: () => void): void {
   const scope = activeScope;
   if (scope === null) {
-    throw new Error('@tarsier/core: onMount() must be called during component rendering.');
+    throw new Error('@jobet1995/core: onMount() must be called during component rendering.');
   }
   if (scope.mounted) return;
   scope.mountHooks.push(callback);

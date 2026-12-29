@@ -1,12 +1,12 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import { createGraphQLClient, createRequestCache, createRestClient } from '@tarsier/data';
+import { createGraphQLClient, createRequestCache, createRestClient } from '@jobet1995/data';
 import type {
   GraphQLClient,
   GraphQLClientOptions,
   RequestCache,
   RestClient,
   RestClientOptions,
-} from '@tarsier/data';
+} from '@jobet1995/data';
 
 describe('data types', () => {
   it('types REST and GraphQL client factories', () => {

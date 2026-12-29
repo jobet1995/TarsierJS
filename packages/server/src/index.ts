@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/server.
+// Public entry point for @jobet1995/server.
 //
 // Platform-neutral server runtime, REST API routes, GraphQL endpoint handling,
 // and middleware.

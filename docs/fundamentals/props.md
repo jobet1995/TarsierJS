@@ -8,7 +8,7 @@ Props are plain objects passed to a component function. Declare the shape you ac
 `Component<P>`:
 
 ```tsx
-import type { Component } from '@tarsier/core';
+import type { Component } from '@jobet1995/core';
 
 interface BadgeProps {
   readonly label: string;

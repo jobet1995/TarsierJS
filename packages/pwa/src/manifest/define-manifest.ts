@@ -17,7 +17,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function fail(message: string): never {
-  throw new Error(`@tarsier/pwa: defineManifest(): ${message}`);
+  throw new Error(`@jobet1995/pwa: defineManifest(): ${message}`);
 }
 
 function requireString(record: Record<string, unknown>, key: string, alias?: string): string {

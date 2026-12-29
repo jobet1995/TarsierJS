@@ -18,23 +18,23 @@ packages are implemented and covered by automated tests:
   navigation components (`Link`, `RouterView`).
 - **Content (CMS):** content is organised the way a CMS organises it — collections of `.trm`
   Markdown files with frontmatter, typed schemas, Markdown compilation, and a search index
-  (`@tarsier/content`).
+  (`@jobet1995/content`).
 - **Data:** typed REST and GraphQL clients with a shared request cache for server rendering and
-  browser code (`@tarsier/data`).
-- **Forms & i18n:** typed form state with validation (`@tarsier/forms`) and reactive message
-  catalogs with interpolation (`@tarsier/i18n`).
-- **Head & SEO:** SSR-ready document head descriptor management (`@tarsier/head`).
+  browser code (`@jobet1995/data`).
+- **Forms & i18n:** typed form state with validation (`@jobet1995/forms`) and reactive message
+  catalogs with interpolation (`@jobet1995/i18n`).
+- **Head & SEO:** SSR-ready document head descriptor management (`@jobet1995/head`).
 - **Server API:** platform-neutral REST routes, GraphQL endpoint handling, middleware, and host
-  adapters (`@tarsier/server`, `@tarsier/adapters`).
+  adapters (`@jobet1995/server`, `@jobet1995/adapters`).
 - **Application & ecosystem modules:** optional first-party packages for authentication
-  (`@tarsier/auth`), stores (`@tarsier/store`), realtime (`@tarsier/realtime`), config
-  (`@tarsier/config`), headless UI (`@tarsier/ui`), motion (`@tarsier/motion`), images
-  (`@tarsier/image`), PWA (`@tarsier/pwa`), host adapters (`@tarsier/adapters`), and editor tooling
-  (`@tarsier/language-server`).
-- **Tooling:** one-command project start, scaffolding, and dev commands (`@tarsier/cli`),
-  framework inspection (`@tarsier/devtools`), and testing utilities (`@tarsier/testing`).
+  (`@jobet1995/auth`), stores (`@jobet1995/store`), realtime (`@jobet1995/realtime`), config
+  (`@jobet1995/config`), headless UI (`@jobet1995/ui`), motion (`@jobet1995/motion`), images
+  (`@jobet1995/image`), PWA (`@jobet1995/pwa`), host adapters (`@jobet1995/adapters`), and editor tooling
+  (`@jobet1995/language-server`).
+- **Tooling:** one-command project start, scaffolding, and dev commands (`@jobet1995/cli`),
+  framework inspection (`@jobet1995/devtools`), and testing utilities (`@jobet1995/testing`).
 - **Server rendering:** platform-neutral server-side rendering (string and streaming) with
-  hydration (`@tarsier/server-renderer`), kept free of browser-only APIs.
+  hydration (`@jobet1995/server-renderer`), kept free of browser-only APIs.
 
 > ## Project status
 >
@@ -57,31 +57,31 @@ packages are implemented and covered by automated tests:
 ```text
 tarsierjs/
 ├── packages/
-│   ├── reactivity/        # @tarsier/reactivity
-│   ├── core/              # @tarsier/core
-│   ├── runtime-dom/       # @tarsier/runtime-dom
-│   ├── compiler/          # @tarsier/compiler
-│   ├── router/            # @tarsier/router
-│   ├── content/           # @tarsier/content — CMS-like Markdown content
-│   ├── data/              # @tarsier/data — REST & GraphQL clients
-│   ├── server-renderer/   # @tarsier/server-renderer
-│   ├── forms/             # @tarsier/forms — typed forms & validation
-│   ├── i18n/              # @tarsier/i18n — reactive i18n
-│   ├── head/              # @tarsier/head — head & SEO metadata
-│   ├── server/            # @tarsier/server — REST & GraphQL API routes
-│   ├── auth/              # @tarsier/auth — sessions & OAuth
-│   ├── store/             # @tarsier/store — named reactive stores
-│   ├── realtime/          # @tarsier/realtime — WebSocket & SSE
-│   ├── config/            # @tarsier/config — typed env configuration
-│   ├── ui/                # @tarsier/ui — headless UI primitives
-│   ├── motion/            # @tarsier/motion — presence & transitions
-│   ├── image/             # @tarsier/image — responsive images
-│   ├── pwa/               # @tarsier/pwa — manifest, service worker
-│   ├── adapters/          # @tarsier/adapters — Node & Fetch host adapters
-│   ├── language-server/   # @tarsier/language-server — editor tooling
-│   ├── cli/               # @tarsier/cli
-│   ├── devtools/          # @tarsier/devtools
-│   └── testing/           # @tarsier/testing
+│   ├── reactivity/        # @jobet1995/reactivity
+│   ├── core/              # @jobet1995/core
+│   ├── runtime-dom/       # @jobet1995/runtime-dom
+│   ├── compiler/          # @jobet1995/compiler
+│   ├── router/            # @jobet1995/router
+│   ├── content/           # @jobet1995/content — CMS-like Markdown content
+│   ├── data/              # @jobet1995/data — REST & GraphQL clients
+│   ├── server-renderer/   # @jobet1995/server-renderer
+│   ├── forms/             # @jobet1995/forms — typed forms & validation
+│   ├── i18n/              # @jobet1995/i18n — reactive i18n
+│   ├── head/              # @jobet1995/head — head & SEO metadata
+│   ├── server/            # @jobet1995/server — REST & GraphQL API routes
+│   ├── auth/              # @jobet1995/auth — sessions & OAuth
+│   ├── store/             # @jobet1995/store — named reactive stores
+│   ├── realtime/          # @jobet1995/realtime — WebSocket & SSE
+│   ├── config/            # @jobet1995/config — typed env configuration
+│   ├── ui/                # @jobet1995/ui — headless UI primitives
+│   ├── motion/            # @jobet1995/motion — presence & transitions
+│   ├── image/             # @jobet1995/image — responsive images
+│   ├── pwa/               # @jobet1995/pwa — manifest, service worker
+│   ├── adapters/          # @jobet1995/adapters — Node & Fetch host adapters
+│   ├── language-server/   # @jobet1995/language-server — editor tooling
+│   ├── cli/               # @jobet1995/cli
+│   ├── devtools/          # @jobet1995/devtools
+│   └── testing/           # @jobet1995/testing
 ├── examples/              # counter, todo, forms, context, routing, dashboard, cms
 ├── default-app/           # generated default starter from `npm start` (gitignored, recreated each run)
 ├── editors/vscode/        # VS Code extension: icons + grammars for .trs/.trx/.trm/.trc
@@ -103,33 +103,33 @@ tarsierjs/
 
 All 25 packages are implemented. Versions remain `0.1.0` until the first release.
 
-| Package                    | Responsibility                                                                              | Status                |
-| -------------------------- | ------------------------------------------------------------------------------------------- | --------------------- |
-| `@tarsier/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                                       | Implemented (`0.1.0`) |
-| `@tarsier/core`            | Public APIs, component types, automatic JSX runtime, context, app boundary                  | Implemented (`0.1.0`) |
-| `@tarsier/runtime-dom`     | Browser renderer, elements, attributes, events, directives, dynamic bindings                | Implemented (`0.1.0`) |
-| `@tarsier/compiler`        | TypeScript compiler API parsing, JSX, `.trs` SFC / `.trx` / `.trc` compilation, Vite plugin | Implemented (`0.1.0`) |
-| `@tarsier/testing`         | `render`, `cleanup`, `screen`, event helpers, matcher types                                 | Implemented (`0.1.0`) |
-| `@tarsier/router`          | Routes, matching, navigation, history, guards, `Link`, `RouterView`                         | Implemented (`0.1.0`) |
-| `@tarsier/cli`             | `start`, `create`, `dev`, `build`, `preview`, `check`, `generate` commands                  | Implemented (`0.1.0`) |
-| `@tarsier/devtools`        | Inspector, component tree, signal inspector, timeline, performance, bridge                  | Implemented (`0.1.0`) |
-| `@tarsier/server-renderer` | Platform-neutral `renderToString`, `renderToStream`, `hydrate`                              | Implemented (`0.1.0`) |
-| `@tarsier/content`         | CMS-like collections of `.trm` Markdown files, frontmatter, Markdown, search                | Implemented (`0.1.0`) |
-| `@tarsier/data`            | Typed REST and GraphQL clients with a shared request cache                                  | Implemented (`0.1.0`) |
-| `@tarsier/forms`           | Typed form state, field tracking, validation, submission                                    | Implemented (`0.1.0`) |
-| `@tarsier/i18n`            | Reactive locales, message catalogs, interpolation                                           | Implemented (`0.1.0`) |
-| `@tarsier/head`            | SSR-ready document head and SEO metadata management                                         | Implemented (`0.1.0`) |
-| `@tarsier/server`          | REST routes, GraphQL endpoint handler, middleware, platform-neutral server                  | Implemented (`0.1.0`) |
-| `@tarsier/auth`            | Sessions, password hashing, and OAuth providers                                             | Implemented (`0.1.0`) |
-| `@tarsier/store`           | Named reactive global stores                                                                | Implemented (`0.1.0`) |
-| `@tarsier/realtime`        | Reactive WebSocket and Server-Sent Events clients                                           | Implemented (`0.1.0`) |
-| `@tarsier/config`          | Typed, validated environment configuration                                                  | Implemented (`0.1.0`) |
-| `@tarsier/ui`              | Headless, unstyled accessible UI primitives                                                 | Implemented (`0.1.0`) |
-| `@tarsier/motion`          | CSS-driven `Presence` and transition primitives                                             | Implemented (`0.1.0`) |
-| `@tarsier/image`           | Responsive `Image` component and build-time optimization                                    | Implemented (`0.1.0`) |
-| `@tarsier/pwa`             | Web app manifest, service worker generation, and registration                               | Implemented (`0.1.0`) |
-| `@tarsier/adapters`        | Node HTTP (`./node`) and Fetch (`./fetch`) host adapters for `@tarsier/server`              | Implemented (`0.1.0`) |
-| `@tarsier/language-server` | Editor-tooling foundation for `.trs`, `.trx`, `.trm`, `.trc`, and Tarsier.js projects       | Implemented (`0.1.0`) |
+| Package                      | Responsibility                                                                              | Status                |
+| ---------------------------- | ------------------------------------------------------------------------------------------- | --------------------- |
+| `@jobet1995/reactivity`      | Signals, effects, memos, ownership, cleanup, batching                                       | Implemented (`0.1.0`) |
+| `@jobet1995/core`            | Public APIs, component types, automatic JSX runtime, context, app boundary                  | Implemented (`0.1.0`) |
+| `@jobet1995/runtime-dom`     | Browser renderer, elements, attributes, events, directives, dynamic bindings                | Implemented (`0.1.0`) |
+| `@jobet1995/compiler`        | TypeScript compiler API parsing, JSX, `.trs` SFC / `.trx` / `.trc` compilation, Vite plugin | Implemented (`0.1.0`) |
+| `@jobet1995/testing`         | `render`, `cleanup`, `screen`, event helpers, matcher types                                 | Implemented (`0.1.0`) |
+| `@jobet1995/router`          | Routes, matching, navigation, history, guards, `Link`, `RouterView`                         | Implemented (`0.1.0`) |
+| `@jobet1995/cli`             | `start`, `create`, `dev`, `build`, `preview`, `check`, `generate` commands                  | Implemented (`0.1.0`) |
+| `@jobet1995/devtools`        | Inspector, component tree, signal inspector, timeline, performance, bridge                  | Implemented (`0.1.0`) |
+| `@jobet1995/server-renderer` | Platform-neutral `renderToString`, `renderToStream`, `hydrate`                              | Implemented (`0.1.0`) |
+| `@jobet1995/content`         | CMS-like collections of `.trm` Markdown files, frontmatter, Markdown, search                | Implemented (`0.1.0`) |
+| `@jobet1995/data`            | Typed REST and GraphQL clients with a shared request cache                                  | Implemented (`0.1.0`) |
+| `@jobet1995/forms`           | Typed form state, field tracking, validation, submission                                    | Implemented (`0.1.0`) |
+| `@jobet1995/i18n`            | Reactive locales, message catalogs, interpolation                                           | Implemented (`0.1.0`) |
+| `@jobet1995/head`            | SSR-ready document head and SEO metadata management                                         | Implemented (`0.1.0`) |
+| `@jobet1995/server`          | REST routes, GraphQL endpoint handler, middleware, platform-neutral server                  | Implemented (`0.1.0`) |
+| `@jobet1995/auth`            | Sessions, password hashing, and OAuth providers                                             | Implemented (`0.1.0`) |
+| `@jobet1995/store`           | Named reactive global stores                                                                | Implemented (`0.1.0`) |
+| `@jobet1995/realtime`        | Reactive WebSocket and Server-Sent Events clients                                           | Implemented (`0.1.0`) |
+| `@jobet1995/config`          | Typed, validated environment configuration                                                  | Implemented (`0.1.0`) |
+| `@jobet1995/ui`              | Headless, unstyled accessible UI primitives                                                 | Implemented (`0.1.0`) |
+| `@jobet1995/motion`          | CSS-driven `Presence` and transition primitives                                             | Implemented (`0.1.0`) |
+| `@jobet1995/image`           | Responsive `Image` component and build-time optimization                                    | Implemented (`0.1.0`) |
+| `@jobet1995/pwa`             | Web app manifest, service worker generation, and registration                               | Implemented (`0.1.0`) |
+| `@jobet1995/adapters`        | Node HTTP (`./node`) and Fetch (`./fetch`) host adapters for `@jobet1995/server`            | Implemented (`0.1.0`) |
+| `@jobet1995/language-server` | Editor-tooling foundation for `.trs`, `.trx`, `.trm`, `.trc`, and Tarsier.js projects       | Implemented (`0.1.0`) |
 
 Each package has its own `package.json`, `tsconfig.json` (composite project), `README.md`, `src/`,
 and `tests/`. All packages are ESM (`"type": "module"`) and publish `dist/` with declaration files
@@ -141,53 +141,53 @@ server, developer tooling, server rendering, and hydration.
 ## Dependency architecture
 
 ```text
-@tarsier/reactivity
+@jobet1995/reactivity
         ↑
-    @tarsier/core
+    @jobet1995/core
         ↑
- @tarsier/runtime-dom
+ @jobet1995/runtime-dom
 
-@tarsier/compiler ──► typescript (compiler API)
-@tarsier/router          ──► @tarsier/core, @tarsier/runtime-dom
-@tarsier/content         ──► .trm Markdown files (CMS-like collections; build/server I/O)
-@tarsier/data            ──► REST & GraphQL APIs (platform-neutral clients)
-@tarsier/forms           ──► @tarsier/reactivity
-@tarsier/i18n            ──► @tarsier/reactivity
-@tarsier/head            ──► document head descriptors (no DOM globals)
-@tarsier/server          ──► REST & GraphQL API routes, middleware
-@tarsier/auth            ──► session/OAuth interfaces (storage injected, no DB driver)
-@tarsier/store           ──► @tarsier/reactivity
-@tarsier/realtime        ──► @tarsier/reactivity
-@tarsier/config          ──► typed env records (no process globals)
-@tarsier/ui, motion, image ──► @tarsier/core
-@tarsier/pwa             ──► build-time manifest/service worker + browser registration
-@tarsier/adapters        ──► @tarsier/server (./node and ./fetch subpaths)
-@tarsier/language-server ──► @tarsier/compiler (diagnostics)
-@tarsier/server-renderer ──► @tarsier/core (platform-neutral; no DOM library)
-@tarsier/testing         ──► @tarsier/core, @tarsier/runtime-dom
-@tarsier/devtools        ──► @tarsier/core, @tarsier/reactivity
-@tarsier/cli             ──► development/build tooling only
+@jobet1995/compiler ──► typescript (compiler API)
+@jobet1995/router          ──► @jobet1995/core, @jobet1995/runtime-dom
+@jobet1995/content         ──► .trm Markdown files (CMS-like collections; build/server I/O)
+@jobet1995/data            ──► REST & GraphQL APIs (platform-neutral clients)
+@jobet1995/forms           ──► @jobet1995/reactivity
+@jobet1995/i18n            ──► @jobet1995/reactivity
+@jobet1995/head            ──► document head descriptors (no DOM globals)
+@jobet1995/server          ──► REST & GraphQL API routes, middleware
+@jobet1995/auth            ──► session/OAuth interfaces (storage injected, no DB driver)
+@jobet1995/store           ──► @jobet1995/reactivity
+@jobet1995/realtime        ──► @jobet1995/reactivity
+@jobet1995/config          ──► typed env records (no process globals)
+@jobet1995/ui, motion, image ──► @jobet1995/core
+@jobet1995/pwa             ──► build-time manifest/service worker + browser registration
+@jobet1995/adapters        ──► @jobet1995/server (./node and ./fetch subpaths)
+@jobet1995/language-server ──► @jobet1995/compiler (diagnostics)
+@jobet1995/server-renderer ──► @jobet1995/core (platform-neutral; no DOM library)
+@jobet1995/testing         ──► @jobet1995/core, @jobet1995/runtime-dom
+@jobet1995/devtools        ──► @jobet1995/core, @jobet1995/reactivity
+@jobet1995/cli             ──► development/build tooling only
 ```
 
 Architecture rules:
 
-- **Ownership lives in one place.** `@tarsier/reactivity` owns ownership and cleanup. Core's
+- **Ownership lives in one place.** `@jobet1995/reactivity` owns ownership and cleanup. Core's
   `src/ownership/index.ts` and `src/lifecycle/on-cleanup.ts` only re-export it, and a core test
   asserts the re-export is the same function.
 - **Core stays platform-neutral.** `createApp` accepts a `RendererAdapter` through `AppOptions`;
-  `@tarsier/runtime-dom` supplies the browser implementation (`createRenderer()`). Core never
+  `@jobet1995/runtime-dom` supplies the browser implementation (`createRenderer()`). Core never
   imports runtime-dom.
-- **SSR stays browser-free.** `@tarsier/server-renderer` depends only on `@tarsier/core` and is
+- **SSR stays browser-free.** `@jobet1995/server-renderer` depends only on `@jobet1995/core` and is
   type-checked without the `DOM` library. Its `hydrate` delegates to the DOM renderer through a
-  global hook registered by `@tarsier/runtime-dom`.
-- **Content and data stay platform-neutral.** `@tarsier/content` parses/compiles Markdown without
+  global hook registered by `@jobet1995/runtime-dom`.
+- **Content and data stay platform-neutral.** `@jobet1995/content` parses/compiles Markdown without
   browser-only APIs; only its `loadContent` filesystem loader touches Node at build/server time.
-  `@tarsier/data` provides REST and GraphQL clients that work in both the browser and server
+  `@jobet1995/data` provides REST and GraphQL clients that work in both the browser and server
   runtimes through an injectable fetch contract.
 - **Application and ecosystem modules stay platform-neutral.** Forms, i18n, head, server, auth,
   store, realtime, config, UI, motion, image, and language-server packages omit `DOM` and Node types
-  from their public APIs. Browser- or host-specific code is isolated: `@tarsier/pwa` enables `DOM`
-  for registration, and `@tarsier/adapters` splits `./node` and `./fetch` into separate subpaths so
+  from their public APIs. Browser- or host-specific code is isolated: `@jobet1995/pwa` enables `DOM`
+  for registration, and `@jobet1995/adapters` splits `./node` and `./fetch` into separate subpaths so
   neither host bundles the other.
 - **No cycles.** Workspace dependencies follow the graph above; examples depend on the packages they
   demonstrate.
@@ -277,22 +277,22 @@ npm start --workspace @tarsier-examples/cms
 
 # Or from an example directory
 cd examples/counter
-npm start        # alias for `npm run dev` (Vite dev server with @tarsier/compiler/vite)
+npm start        # alias for `npm run dev` (Vite dev server with @jobet1995/compiler/vite)
 npm run build    # production build
 npm run preview  # preview the build
 ```
 
 Examples demonstrate:
 
-| Example     | What it shows                                                                                    |
-| ----------- | ------------------------------------------------------------------------------------------------ |
-| `counter`   | Reactive signal binding compiled into a fine-grained DOM update                                  |
-| `todo`      | Reactive list add/toggle/remove with `.trs` child components                                     |
-| `forms`     | `createForm` values, touched state, validators, and submission through reactive DOM bindings     |
-| `context`   | `createContext` / `useContext` with a reactive provider value                                    |
-| `routing`   | `createRouter`, `defineRoutes`, `Link`, `RouterView`, route params, redirects, and scoped styles |
-| `dashboard` | `computed`/`createMemo` and batched updates across `.trs` cards                                  |
-| `cms`       | `.trm` content parsed with `@tarsier/content`, rendered as HTML, and searched with a built index |
+| Example     | What it shows                                                                                      |
+| ----------- | -------------------------------------------------------------------------------------------------- |
+| `counter`   | Reactive signal binding compiled into a fine-grained DOM update                                    |
+| `todo`      | Reactive list add/toggle/remove with `.trs` child components                                       |
+| `forms`     | `createForm` values, touched state, validators, and submission through reactive DOM bindings       |
+| `context`   | `createContext` / `useContext` with a reactive provider value                                      |
+| `routing`   | `createRouter`, `defineRoutes`, `Link`, `RouterView`, route params, redirects, and scoped styles   |
+| `dashboard` | `computed`/`createMemo` and batched updates across `.trs` cards                                    |
+| `cms`       | `.trm` content parsed with `@jobet1995/content`, rendered as HTML, and searched with a built index |
 
 ## Documentation
 
@@ -305,7 +305,7 @@ npm run build:docs    # production build into docs/.vitepress/dist
 npm run preview:docs  # preview the production build
 ```
 
-Every `@tarsier/*` package has an API reference page under [`docs/api/`](./docs/api/), and
+Every `@jobet1995/*` package has an API reference page under [`docs/api/`](./docs/api/), and
 [`docs/guide/cli.md`](./docs/guide/cli.md) covers `tarsier start`, all CLI commands, templates, and
 the generated project structure. Start at [`docs/index.md`](./docs/index.md) or
 [`docs/guide/index.md`](./docs/guide/index.md).
@@ -320,18 +320,18 @@ lockfiles). Docker is not used in this repository.
 
 ### Package installation
 
-`@tarsier/*` packages are standard ESM packages with conditional `exports` (`types`, `import`,
+`@jobet1995/*` packages are standard ESM packages with conditional `exports` (`types`, `import`,
 `default`), so applications can install them with npm, pnpm, Yarn, Bun, or Deno (`npm:` specifiers).
 The packages are `0.1.0` and not yet published; the install commands below become available with the
 first release. Until then, use the workspace examples or link local packages.
 
-| Tool | Install command                                       |
-| ---- | ----------------------------------------------------- |
-| npm  | `npm install @tarsier/core @tarsier/runtime-dom`      |
-| pnpm | `pnpm add @tarsier/core @tarsier/runtime-dom`         |
-| Yarn | `yarn add @tarsier/core @tarsier/runtime-dom`         |
-| Bun  | `bun add @tarsier/core @tarsier/runtime-dom`          |
-| Deno | `deno add npm:@tarsier/core npm:@tarsier/runtime-dom` |
+| Tool | Install command                                           |
+| ---- | --------------------------------------------------------- |
+| npm  | `npm install @jobet1995/core @jobet1995/runtime-dom`      |
+| pnpm | `pnpm add @jobet1995/core @jobet1995/runtime-dom`         |
+| Yarn | `yarn add @jobet1995/core @jobet1995/runtime-dom`         |
+| Bun  | `bun add @jobet1995/core @jobet1995/runtime-dom`          |
+| Deno | `deno add npm:@jobet1995/core npm:@jobet1995/runtime-dom` |
 
 See [`docs/guide/installation.md`](./docs/guide/installation.md) for CLI commands, Deno notes, and
 the package layer list.
@@ -351,21 +351,22 @@ npm run format:check
 
 ### Root scripts
 
-| Script                 | What it does                                                                                                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build`        | Builds all twenty-five packages with `tsc -b` (project references, declarations, source maps).                                                                      |
-| `npm test`             | Runs `npm run build`, then Vitest (unit, integration, and type tests) with Happy DOM.                                                                               |
-| `npm run test:watch`   | Runs Vitest in watch mode. Build first; integration tests import `dist/` outputs.                                                                                   |
-| `npm run typecheck`    | Builds packages, then type-checks root tests, `scripts/`, tooling configs, and every workspace.                                                                     |
-| `npm run lint`         | Runs ESLint (flat config, TypeScript + Prettier compatibility).                                                                                                     |
-| `npm run format`       | Formats the repository with Prettier.                                                                                                                               |
-| `npm run format:check` | Checks formatting without writing.                                                                                                                                  |
-| `npm run clean`        | Removes TypeScript build outputs with `tsc -b --clean` (does not remove `node_modules` or caches).                                                                  |
-| `npm start`            | Runs `prestart` (`npm run build`), generates the default project structure in `default-app/`, then starts its Vite dev server; extra flags pass through after `--`. |
-| `npm run changeset`    | Starts the Changesets CLI to record a version bump.                                                                                                                 |
-| `npm run dev:docs`     | Starts the VitePress dev server.                                                                                                                                    |
-| `npm run build:docs`   | Builds the VitePress site.                                                                                                                                          |
-| `npm run preview:docs` | Previews the built VitePress site.                                                                                                                                  |
+| Script                     | What it does                                                                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run build`            | Builds all twenty-five packages with `tsc -b` (project references, declarations, source maps).                                                                      |
+| `npm test`                 | Runs `npm run build`, then Vitest (unit, integration, and type tests) with Happy DOM.                                                                               |
+| `npm run test:watch`       | Runs Vitest in watch mode. Build first; integration tests import `dist/` outputs.                                                                                   |
+| `npm run typecheck`        | Builds packages, then type-checks root tests, `scripts/`, tooling configs, and every workspace.                                                                     |
+| `npm run lint`             | Runs ESLint (flat config, TypeScript + Prettier compatibility).                                                                                                     |
+| `npm run format`           | Formats the repository with Prettier.                                                                                                                               |
+| `npm run format:check`     | Checks formatting without writing.                                                                                                                                  |
+| `npm run clean`            | Removes TypeScript build outputs with `tsc -b --clean` (does not remove `node_modules` or caches).                                                                  |
+| `npm start`                | Runs `prestart` (`npm run build`), generates the default project structure in `default-app/`, then starts its Vite dev server; extra flags pass through after `--`. |
+| `npm run publish:packages` | Builds and publishes all 25 `@jobet1995/*` packages in dependency order; flags such as `--dry-run` or `--otp=<code>` pass through after `--`.                       |
+| `npm run changeset`        | Starts the Changesets CLI to record a version bump.                                                                                                                 |
+| `npm run dev:docs`         | Starts the VitePress dev server.                                                                                                                                    |
+| `npm run build:docs`       | Builds the VitePress site.                                                                                                                                          |
+| `npm run preview:docs`     | Previews the built VitePress site.                                                                                                                                  |
 
 Every package also exposes `build`, `typecheck`, and `clean` scripts that operate on its own
 `tsconfig.json`; every example exposes `start` (alias for `dev`), `dev`, `build`, `preview`, and
@@ -395,15 +396,15 @@ Tarsier.js uses the **automatic JSX runtime**:
 {
   "compilerOptions": {
     "jsx": "react-jsx",
-    "jsxImportSource": "@tarsier/core"
+    "jsxImportSource": "@jobet1995/core"
   }
 }
 ```
 
 Runtime entry points:
 
-- `@tarsier/core/jsx-runtime` — `jsx`, `jsxs`, `Fragment`, and the `JSX` namespace
-- `@tarsier/core/jsx-dev-runtime` — `jsxDEV`, `Fragment`, and the `JSX` namespace
+- `@jobet1995/core/jsx-runtime` — `jsx`, `jsxs`, `Fragment`, and the `JSX` namespace
+- `@jobet1995/core/jsx-dev-runtime` — `jsxDEV`, `Fragment`, and the `JSX` namespace
 
 The `JSX` namespace is exported from the runtime modules (module-scoped, not global). It types
 standard HTML and SVG tags through TypeScript's `HTMLElementTagNameMap` and
@@ -413,7 +414,7 @@ come from `packages/core/src/jsx-runtime/index.ts`.
 
 How updates work:
 
-- The Vite plugin (`@tarsier/compiler/vite`) compiles `.trs`, `.trx`, and `.tsx` modules and wraps
+- The Vite plugin (`@jobet1995/compiler/vite`) compiles `.trs`, `.trx`, and `.tsx` modules and wraps
   dynamic intrinsic attributes/children in fine-grained reactive thunks, so signal changes update
   only the affected DOM nodes.
 - Dynamic component props and child components re-render the affected component subtree.
@@ -454,7 +455,7 @@ followed by one trailing `@style` section. Styles are scoped to the component by
 accordingly, and the Vite plugin serves the styles through a virtual CSS module.
 
 ```text
-import { createSignal } from '@tarsier/reactivity';
+import { createSignal } from '@jobet1995/reactivity';
 
 export default function Counter() {
   const [count, setCount] = createSignal(0);
@@ -479,7 +480,7 @@ export default function Counter() {
 - **JSX is the only markup syntax** — the same automatic runtime and `JSX` types as `.tsx` files.
 - **`@style` rules:** at most one per file, must be the last section, and starts at column 0 on its
   own line; everything after it is CSS. Use `@style global` for document-wide styles.
-- **Status:** implemented in `@tarsier/compiler` (`parseSfc`, `compileSfc`) and the Vite plugin,
+- **Status:** implemented in `@jobet1995/compiler` (`parseSfc`, `compileSfc`) and the Vite plugin,
   with working samples in `examples/*/src/components/*.trs`.
 
 Read [`docs/fundamentals/single-file-components.md`](./docs/fundamentals/single-file-components.md)
@@ -500,11 +501,11 @@ folder in VS Code and press F5). It then:
 - ships its own grammars: `source.tarsier` (`.trs` layout, `@style` directives, embedded
   TypeScript/TSX + CSS), `source.trx` (Tarsier modules, embedded TSX), `source.trm` (YAML
   frontmatter + Markdown), and `source.trc` (Tarsier config, embedded TypeScript). Import and
-  re-export specifiers (`@tarsier/*`, `*.trs`, `*.trx`) are scoped by `tarsier.injection` and
+  re-export specifiers (`@jobet1995/*`, `*.trs`, `*.trx`) are scoped by `tarsier.injection` and
   `tarsier.export-injection`, injected into `source.ts`, `source.tsx`, `source.tarsier`,
   `source.trx`, and `source.trc` — so plain TypeScript/TSX files keep their built-in syntax and only
   gain Tarsier scopes on import/re-export specifiers. Language configuration covers brackets,
-  comments, and folding. The LSP client for `@tarsier/language-server` is planned.
+  comments, and folding. The LSP client for `@jobet1995/language-server` is planned.
 
 The extension has no runtime code and is not published to the Marketplace. Windows Explorer file
 association needs an OS-level installer; per-extension `.ico` assets (`icons/trs.ico`,
@@ -512,14 +513,14 @@ association needs an OS-level installer; per-extension `.ico` assets (`icons/trs
 
 ## Package layers
 
-| Layer                  | Packages                                                                                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Foundation             | `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`                                                                                   |
-| Compilation            | `@tarsier/compiler`                                                                                                                              |
-| Developer experience   | `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`, `@tarsier/devtools`                                                                       |
-| Server, content & data | `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`                                                                                  |
-| Application features   | `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config` |
-| Ecosystem & platform   | `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`, `@tarsier/adapters`, `@tarsier/language-server`                              |
+| Layer                  | Packages                                                                                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundation             | `@jobet1995/reactivity`, `@jobet1995/core`, `@jobet1995/runtime-dom`                                                                                             |
+| Compilation            | `@jobet1995/compiler`                                                                                                                                            |
+| Developer experience   | `@jobet1995/testing`, `@jobet1995/router`, `@jobet1995/cli`, `@jobet1995/devtools`                                                                               |
+| Server, content & data | `@jobet1995/server-renderer`, `@jobet1995/content`, `@jobet1995/data`                                                                                            |
+| Application features   | `@jobet1995/forms`, `@jobet1995/i18n`, `@jobet1995/head`, `@jobet1995/server`, `@jobet1995/auth`, `@jobet1995/store`, `@jobet1995/realtime`, `@jobet1995/config` |
+| Ecosystem & platform   | `@jobet1995/ui`, `@jobet1995/motion`, `@jobet1995/image`, `@jobet1995/pwa`, `@jobet1995/adapters`, `@jobet1995/language-server`                                  |
 
 The [capability map](docs/guide/capabilities.md) lists every package and export.
 
@@ -527,13 +528,13 @@ The [capability map](docs/guide/capabilities.md) lists every package and export.
 
 - **TypeScript is pinned to `~6.0.3`.** TypeScript 7.x is the latest release, but
   `typescript-eslint@8.x` only accepts `>=4.8.4 <6.1.0`. Revisit the pin when the lint toolchain
-  supports TypeScript 7. `@tarsier/compiler` also depends on `typescript` so the compiler API is
+  supports TypeScript 7. `@jobet1995/compiler` also depends on `typescript` so the compiler API is
   available at runtime.
 - **Vite 8 and Vitest 5** power the examples, tests, and docs. VitePress is pinned to
   `2.0.0-alpha.21`, which uses the same Vite 8.4.6 as the root workspace. VitePress 1.6.4 was
   avoided because it pulls Vite 5 and vulnerable `esbuild` / `launch-editor` versions; revisit the
   pin when VitePress 2 reaches stable. Vitest's Oxc transformer is configured to use
-  `@tarsier/core` as the JSX import source for `.tsx` tests.
+  `@jobet1995/core` as the JSX import source for `.tsx` tests.
 - **Install scripts:** the current dependency tree needs no install-script approvals. The previous
   `allowScripts.esbuild` approval was removed once VitePress switched to Vite 8, which has no
   `esbuild` dependency (and therefore no blocked install scripts on npm 12).
@@ -545,18 +546,18 @@ The [capability map](docs/guide/capabilities.md) lists every package and export.
 
 These items are genuinely not implemented yet and are documented as planned:
 
-| Area                      | Current state                                                                                                                                                                                                           |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Publishing                | Packages are `0.1.0` and unpublished; the release workflow is disabled with `if: ${{ false }}`. `scripts/release.ts` and `scripts/verify-packages.ts` throw.                                                            |
-| `scripts/*.ts`            | The `scripts/start.mjs` starter is implemented; the other build/changelog/clean/generate-types/release/verify orchestration scripts remain placeholders, and root scripts call `tsc -b` and other tools directly.       |
-| CLI config loading        | `tarsier create` scaffolds `tarsier.config.trc` and `tarsier check` parses `.trc` syntax, but CLI commands do not yet load `.trc` configuration directly (they configure Vite through `@tarsier/compiler/vite`).        |
-| VS Code extension / LSP   | Declarative extension only: grammars, language configuration, icons, and theme; no LSP client and no Marketplace publish. Windows Explorer file association needs an OS installer.                                      |
-| Language server transport | `createLanguageServer` implements diagnostics, completions, definitions, and symbols as a facade; an LSP stdio/JSON-RPC transport is planned.                                                                           |
-| E2E and benchmark suites  | `tests/e2e/README.md` and `tests/benchmarks/README.md` describe planned Playwright/browser and micro-benchmark suites; neither runner is installed or measured yet.                                                     |
-| Coverage reporting        | No coverage provider is configured yet.                                                                                                                                                                                 |
-| Hydration DOM reuse       | Hydration compares server HTML with client output, reports mismatches, and (by default) fails fast; with `recover: true` it mounts fresh client DOM. Reusing existing server DOM nodes in place is not implemented yet. |
-| Deno docs                 | Packages are Deno-compatible ESM and can be imported with `npm:` specifiers, but dedicated Deno JSX configuration docs and published-package smoke tests are planned.                                                   |
-| Release smoke tests       | Published-package smoke tests for npm, pnpm, Yarn, Bun, and Deno (including CLI execution) are planned for the release workflow.                                                                                        |
+| Area                      | Current state                                                                                                                                                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Publishing                | Packages are `0.1.0` and unpublished; the release workflow is disabled with `if: ${{ false }}`. `scripts/release.ts` and `scripts/verify-packages.ts` throw.                                                                     |
+| `scripts/*.ts`            | `scripts/start.mjs` and `scripts/publish.mjs` are implemented; the other build/changelog/clean/generate-types/release/verify orchestration scripts remain placeholders, and root scripts call `tsc -b` and other tools directly. |
+| CLI config loading        | `tarsier create` scaffolds `tarsier.config.trc` and `tarsier check` parses `.trc` syntax, but CLI commands do not yet load `.trc` configuration directly (they configure Vite through `@jobet1995/compiler/vite`).               |
+| VS Code extension / LSP   | Declarative extension only: grammars, language configuration, icons, and theme; no LSP client and no Marketplace publish. Windows Explorer file association needs an OS installer.                                               |
+| Language server transport | `createLanguageServer` implements diagnostics, completions, definitions, and symbols as a facade; an LSP stdio/JSON-RPC transport is planned.                                                                                    |
+| E2E and benchmark suites  | `tests/e2e/README.md` and `tests/benchmarks/README.md` describe planned Playwright/browser and micro-benchmark suites; neither runner is installed or measured yet.                                                              |
+| Coverage reporting        | No coverage provider is configured yet.                                                                                                                                                                                          |
+| Hydration DOM reuse       | Hydration compares server HTML with client output, reports mismatches, and (by default) fails fast; with `recover: true` it mounts fresh client DOM. Reusing existing server DOM nodes in place is not implemented yet.          |
+| Deno docs                 | Packages are Deno-compatible ESM and can be imported with `npm:` specifiers, but dedicated Deno JSX configuration docs and published-package smoke tests are planned.                                                            |
+| Release smoke tests       | Published-package smoke tests for npm, pnpm, Yarn, Bun, and Deno (including CLI execution) are planned for the release workflow.                                                                                                 |
 
 ## Contributing
 

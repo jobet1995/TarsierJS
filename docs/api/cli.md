@@ -2,7 +2,7 @@
 title: CLI API
 ---
 
-# `@tarsier/cli` API
+# `@jobet1995/cli` API
 
 Programmatic command entry points, project/template generators, and file-system utilities behind
 the `tarsier` binary. See [CLI & project commands](/guide/cli) for command-line usage and the
@@ -37,7 +37,7 @@ generated project structure.
 ## Programmatic usage
 
 ```ts
-import { generateComponent, generateProject, runCli, startCommand } from '@tarsier/cli';
+import { generateComponent, generateProject, runCli, startCommand } from '@jobet1995/cli';
 
 // Dispatch exactly like the binary:
 const exitCode = await runCli(['start', 'my-app', '--port', '5173']);

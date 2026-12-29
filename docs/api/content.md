@@ -2,7 +2,7 @@
 title: Content API
 ---
 
-# `@tarsier/content` API
+# `@jobet1995/content` API
 
 CMS-like Markdown collections, frontmatter parsing, Markdown compilation, and full-text search.
 

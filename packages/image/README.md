@@ -1,4 +1,4 @@
-# @tarsier/image
+# @jobet1995/image
 
 > Responsive, layout-shift-safe images and deterministic build-time image optimization planning
 > for Tarsier.js.
@@ -18,7 +18,7 @@ Types: `ImageProps`, `ImageFormat` (`'avif' | 'webp' | 'png' | 'jpg'`), `ImageOp
 ## Usage
 
 ```ts
-import { optimizeImage } from '@tarsier/image';
+import { optimizeImage } from '@jobet1995/image';
 
 const result = await optimizeImage('/images/hero-1200x630.png', {
   formats: ['avif', 'webp', 'png'],
@@ -29,7 +29,7 @@ const result = await optimizeImage('/images/hero-1200x630.png', {
 ```
 
 ```tsx
-import { Image } from '@tarsier/image';
+import { Image } from '@jobet1995/image';
 
 export function Hero() {
   return (
@@ -63,7 +63,7 @@ export function Hero() {
     or `?w=&h=` query parameters when present.
   - **Planning only:** actual AVIF/WebP encoding requires an external encoder; this package does
     not bundle a native image encoder or CDN service.
-- Platform-neutral component built on `@tarsier/core`; works in `.tsx`, `.trs`, and SSR.
+- Platform-neutral component built on `@jobet1995/core`; works in `.tsx`, `.trs`, and SSR.
 
 ## Scripts
 
@@ -77,4 +77,4 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/core`
+- `@jobet1995/core`

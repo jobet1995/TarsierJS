@@ -1,4 +1,4 @@
-// Public type re-exports for @tarsier/content.
+// Public type re-exports for @jobet1995/content.
 
 export type {
   CollectionDefinition,

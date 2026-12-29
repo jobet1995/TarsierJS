@@ -1,4 +1,4 @@
-// Programmatic API and command registry for @tarsier/cli.
+// Programmatic API and command registry for @jobet1995/cli.
 import { buildCommand } from './commands/build.js';
 import { checkCommand } from './commands/check.js';
 import { createCommand } from './commands/create.js';

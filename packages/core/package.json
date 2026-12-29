@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/core",
+  "name": "@jobet1995/core",
   "version": "0.1.0",
   "description": "Public framework APIs, components, automatic JSX runtime, context, and application interfaces for Tarsier.js.",
   "license": "MIT",
@@ -50,7 +50,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/reactivity": "^0.1.0"
+    "@jobet1995/reactivity": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

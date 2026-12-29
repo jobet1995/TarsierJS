@@ -4,7 +4,7 @@ title: CLI & project commands
 
 # CLI & project commands
 
-`@tarsier/cli` provides one unified command to scaffold and start a project, plus commands for
+`@jobet1995/cli` provides one unified command to scaffold and start a project, plus commands for
 explicit scaffolding, development, builds, previews, diagnostics, and code generation.
 
 In a built repository checkout, the executable is `packages/cli/dist/cli.js`. Once packages are
@@ -83,9 +83,9 @@ my-app/
 
 | Template  | Dependencies added       | Contents                                                                                              |
 | --------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `basic`   | `@tarsier/reactivity`    | `App` renders the reactive `src/components/Counter.trs` component with scoped styles                  |
+| `basic`   | `@jobet1995/reactivity`  | `App` renders the reactive `src/components/Counter.trs` component with scoped styles                  |
 | `minimal` | none beyond core/runtime | Simple `App` shell with `.gitkeep` placeholders in `src/components/` and `src/routes/`                |
-| `router`  | `@tarsier/router`        | Wires `createRouter`, `defineRoutes`, `RouterView`, `NavBar.trs`, `HomePage.trs`, and `AboutPage.trs` |
+| `router`  | `@jobet1995/router`      | Wires `createRouter`, `defineRoutes`, `RouterView`, `NavBar.trs`, `HomePage.trs`, and `AboutPage.trs` |
 
 Every generated `package.json` includes:
 
@@ -142,10 +142,10 @@ Each example also has `start` and `dev` scripts that run Vite directly.
 
 ## Notes
 
-- Commands configure Vite through `@tarsier/compiler/vite`. `tarsier create` and `tarsier start`
+- Commands configure Vite through `@jobet1995/compiler/vite`. `tarsier create` and `tarsier start`
   scaffold `tarsier.config.trc`, and `tarsier check` parses `.trc` syntax, but commands do not load
   `.trc` configuration directly yet — that remains planned.
-- `dev`, `build`, and `preview` dynamically load `vite` and `@tarsier/compiler/vite` with clear
+- `dev`, `build`, and `preview` dynamically load `vite` and `@jobet1995/compiler/vite` with clear
   errors when the required packages are not installed.
-- See the [CLI API](/api/cli) for programmatic exports and [`@tarsier/cli` README](https://github.com/jobet1995/tarsierjs/tree/master/packages/cli)
+- See the [CLI API](/api/cli) for programmatic exports and [`@jobet1995/cli` README](https://github.com/jobet1995/tarsierjs/tree/master/packages/cli)
   for the package overview.

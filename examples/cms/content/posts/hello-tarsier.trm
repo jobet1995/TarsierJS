@@ -23,7 +23,7 @@ direct DOM updates, and code-first `.trs` single-file components.
 > See changes. React instantly.
 
 ```ts
-import { createSignal } from '@tarsier/reactivity';
+import { createSignal } from '@jobet1995/reactivity';
 
 const [count, setCount] = createSignal(0);
 ```

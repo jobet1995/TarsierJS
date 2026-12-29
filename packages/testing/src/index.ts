@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/testing.
+// Public entry point for @jobet1995/testing.
 //
 // Component and application testing helpers for Happy DOM environments.
 export { render } from './render.js';

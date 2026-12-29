@@ -1,6 +1,6 @@
 // Platform-neutral streaming server-side rendering.
-import type { AnyComponent } from '@tarsier/core';
-import { createRoot, getOwner, runWithOwner } from '@tarsier/core';
+import type { AnyComponent } from '@jobet1995/core';
+import { createRoot, getOwner, runWithOwner } from '@jobet1995/core';
 import { renderChunks } from './rendering.js';
 
 /**

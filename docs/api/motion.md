@@ -2,7 +2,7 @@
 title: Motion API
 ---
 
-# `@tarsier/motion` API
+# `@jobet1995/motion` API
 
 CSS-driven presence and transition primitives.
 
@@ -21,8 +21,8 @@ durationMs? = 300; respectReducedMotion? = true }`.
 ## Usage
 
 ```tsx
-import { Presence } from '@tarsier/motion';
-import { createSignal } from '@tarsier/reactivity';
+import { Presence } from '@jobet1995/motion';
+import { createSignal } from '@jobet1995/reactivity';
 
 function Toast() {
   const [visible, setVisible] = createSignal(true);

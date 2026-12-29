@@ -42,7 +42,7 @@ async function deriveBits(
   const subtle = getSubtleCrypto();
   if (subtle === undefined) {
     throw new Error(
-      '@tarsier/auth: the default password hasher requires Web Crypto (crypto.subtle).',
+      '@jobet1995/auth: the default password hasher requires Web Crypto (crypto.subtle).',
     );
   }
   const key = await subtle.importKey('raw', encodeUtf8(password), { name: 'PBKDF2' }, false, [

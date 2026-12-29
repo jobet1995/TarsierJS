@@ -31,45 +31,45 @@ alert, and quick to react. It covers the whole application stack:
 All 25 packages are implemented and covered by automated tests. Packages remain `0.1.0` and are not
 yet published to npm.
 
-| Area                  | Package                    | Status      |
-| --------------------- | -------------------------- | ----------- |
-| Reactivity            | `@tarsier/reactivity`      | Implemented |
-| Core APIs and JSX     | `@tarsier/core`            | Implemented |
-| Browser renderer      | `@tarsier/runtime-dom`     | Implemented |
-| Compiler              | `@tarsier/compiler`        | Implemented |
-| Testing utilities     | `@tarsier/testing`         | Implemented |
-| Router                | `@tarsier/router`          | Implemented |
-| CLI                   | `@tarsier/cli`             | Implemented |
-| Devtools              | `@tarsier/devtools`        | Implemented |
-| Server renderer       | `@tarsier/server-renderer` | Implemented |
-| Content (CMS)         | `@tarsier/content`         | Implemented |
-| Data (REST & GraphQL) | `@tarsier/data`            | Implemented |
-| Forms                 | `@tarsier/forms`           | Implemented |
-| i18n                  | `@tarsier/i18n`            | Implemented |
-| Head & SEO            | `@tarsier/head`            | Implemented |
-| Server API routes     | `@tarsier/server`          | Implemented |
-| Auth                  | `@tarsier/auth`            | Implemented |
-| Store                 | `@tarsier/store`           | Implemented |
-| Realtime              | `@tarsier/realtime`        | Implemented |
-| Config                | `@tarsier/config`          | Implemented |
-| UI primitives         | `@tarsier/ui`              | Implemented |
-| Motion                | `@tarsier/motion`          | Implemented |
-| Image                 | `@tarsier/image`           | Implemented |
-| PWA                   | `@tarsier/pwa`             | Implemented |
-| Host adapters         | `@tarsier/adapters`        | Implemented |
-| Language server       | `@tarsier/language-server` | Implemented |
+| Area                  | Package                      | Status      |
+| --------------------- | ---------------------------- | ----------- |
+| Reactivity            | `@jobet1995/reactivity`      | Implemented |
+| Core APIs and JSX     | `@jobet1995/core`            | Implemented |
+| Browser renderer      | `@jobet1995/runtime-dom`     | Implemented |
+| Compiler              | `@jobet1995/compiler`        | Implemented |
+| Testing utilities     | `@jobet1995/testing`         | Implemented |
+| Router                | `@jobet1995/router`          | Implemented |
+| CLI                   | `@jobet1995/cli`             | Implemented |
+| Devtools              | `@jobet1995/devtools`        | Implemented |
+| Server renderer       | `@jobet1995/server-renderer` | Implemented |
+| Content (CMS)         | `@jobet1995/content`         | Implemented |
+| Data (REST & GraphQL) | `@jobet1995/data`            | Implemented |
+| Forms                 | `@jobet1995/forms`           | Implemented |
+| i18n                  | `@jobet1995/i18n`            | Implemented |
+| Head & SEO            | `@jobet1995/head`            | Implemented |
+| Server API routes     | `@jobet1995/server`          | Implemented |
+| Auth                  | `@jobet1995/auth`            | Implemented |
+| Store                 | `@jobet1995/store`           | Implemented |
+| Realtime              | `@jobet1995/realtime`        | Implemented |
+| Config                | `@jobet1995/config`          | Implemented |
+| UI primitives         | `@jobet1995/ui`              | Implemented |
+| Motion                | `@jobet1995/motion`          | Implemented |
+| Image                 | `@jobet1995/image`           | Implemented |
+| PWA                   | `@jobet1995/pwa`             | Implemented |
+| Host adapters         | `@jobet1995/adapters`        | Implemented |
+| Language server       | `@jobet1995/language-server` | Implemented |
 
 ## Package layers
 
-- **Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
-- **Compilation:** `@tarsier/compiler`
-- **Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
-  `@tarsier/devtools`
-- **Server, content & data:** `@tarsier/server-renderer`, `@tarsier/content`, `@tarsier/data`
-- **Application features:** `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`,
-  `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`
-- **Ecosystem & platform:** `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`,
-  `@tarsier/adapters`, `@tarsier/language-server`
+- **Foundation:** `@jobet1995/reactivity`, `@jobet1995/core`, `@jobet1995/runtime-dom`
+- **Compilation:** `@jobet1995/compiler`
+- **Developer experience:** `@jobet1995/testing`, `@jobet1995/router`, `@jobet1995/cli`,
+  `@jobet1995/devtools`
+- **Server, content & data:** `@jobet1995/server-renderer`, `@jobet1995/content`, `@jobet1995/data`
+- **Application features:** `@jobet1995/forms`, `@jobet1995/i18n`, `@jobet1995/head`, `@jobet1995/server`,
+  `@jobet1995/auth`, `@jobet1995/store`, `@jobet1995/realtime`, `@jobet1995/config`
+- **Ecosystem & platform:** `@jobet1995/ui`, `@jobet1995/motion`, `@jobet1995/image`, `@jobet1995/pwa`,
+  `@jobet1995/adapters`, `@jobet1995/language-server`
 
 ## Where to go next
 

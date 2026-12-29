@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/devtools.
+// Public entry point for @jobet1995/devtools.
 export { createInspector } from './inspector/inspector.js';
 export type { Inspector, InspectorOptions } from './inspector/inspector.js';
 export {

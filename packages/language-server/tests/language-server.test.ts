@@ -24,7 +24,7 @@ describe('language server', () => {
   it('returns compiler diagnostics for .trs documents', () => {
     const server = createLanguageServer({ workspaceRoot: '/tmp/app' });
     const valid = [
-      "import { createSignal } from '@tarsier/reactivity';",
+      "import { createSignal } from '@jobet1995/reactivity';",
       '',
       'export default function Counter() {',
       '  const [count, setCount] = createSignal(0);',
@@ -67,7 +67,7 @@ describe('language server', () => {
     expect(syntaxError.some((item) => item.code.startsWith('TS'))).toBe(true);
   });
 
-  it('maps TypeScript/.tsx diagnostics through @tarsier/compiler', () => {
+  it('maps TypeScript/.tsx diagnostics through @jobet1995/compiler', () => {
     const server = createLanguageServer();
     const brokenTs = doc('file:///tmp/app/broken.ts', 'typescript', 'const value = ;\n');
     const tsDiagnostics = server.diagnose(brokenTs);
@@ -125,31 +125,31 @@ describe('language server', () => {
     expect(server.getDiagnostics(uri)).toEqual([]);
   });
 
-  it('provides completions for @tarsier/* imports and .trs blocks', () => {
+  it('provides completions for @jobet1995/* imports and .trs blocks', () => {
     const server = createLanguageServer();
     const importDoc = doc(
       'file:///tmp/app/Counter.trs',
       'tarsier',
-      "import { createSignal } from '@tarsier/'\n",
+      "import { createSignal } from '@jobet1995/'\n",
     );
     const importPosition = { line: 0, character: importDoc.text.length - 2 };
     const imports = server.complete(importDoc, importPosition);
     const importLabels = imports.map((item) => item.label);
-    expect(importLabels).toContain('@tarsier/reactivity');
-    expect(importLabels).toContain('@tarsier/core');
-    expect(imports.every((item) => item.label.startsWith('@tarsier/'))).toBe(true);
+    expect(importLabels).toContain('@jobet1995/reactivity');
+    expect(importLabels).toContain('@jobet1995/core');
+    expect(imports.every((item) => item.label.startsWith('@jobet1995/'))).toBe(true);
 
     const partialImport = doc(
       'file:///tmp/app/Partial.trs',
       'tarsier',
-      "import { core } from '@tarsier/c'\n",
+      "import { core } from '@jobet1995/c'\n",
     );
     const partial = server.complete(partialImport, {
       line: 0,
       character: partialImport.text.length - 2,
     });
-    expect(partial.some((item) => item.label === '@tarsier/core')).toBe(true);
-    expect(partial.some((item) => item.label === '@tarsier/compiler')).toBe(true);
+    expect(partial.some((item) => item.label === '@jobet1995/core')).toBe(true);
+    expect(partial.some((item) => item.label === '@jobet1995/compiler')).toBe(true);
 
     const sectionDoc = doc(
       'file:///tmp/app/Sections.trs',
@@ -193,7 +193,7 @@ describe('language server', () => {
   it('supports go-to-definition and document symbols for .trs files', () => {
     const server = createLanguageServer({ workspaceRoot: '/tmp/app' });
     const source = [
-      "import { createSignal } from '@tarsier/reactivity';",
+      "import { createSignal } from '@jobet1995/reactivity';",
       "import Button from './Button.trs';",
       '',
       'export interface CounterProps {',

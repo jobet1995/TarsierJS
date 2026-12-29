@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/store",
+  "name": "@jobet1995/store",
   "version": "0.1.0",
   "description": "Named reactive stores built on Tarsier.js signals for shared application state.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/reactivity": "^0.1.0"
+    "@jobet1995/reactivity": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

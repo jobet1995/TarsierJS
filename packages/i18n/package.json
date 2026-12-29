@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/i18n",
+  "name": "@jobet1995/i18n",
   "version": "0.1.0",
   "description": "Reactive internationalization, message catalogs, and interpolation for Tarsier.js applications.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/reactivity": "^0.1.0"
+    "@jobet1995/reactivity": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

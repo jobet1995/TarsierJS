@@ -1,4 +1,4 @@
-# @tarsier/router
+# @jobet1995/router
 
 > Client-side routing with reactive route state, nested matching, guards, history integration, and
 > `Link` / `RouterView` components.
@@ -26,7 +26,7 @@ Types: `Router`, `RouterOptions`, `RouteRecord`, `RouteLocation`, `RouteMatch`, 
 ## Usage
 
 ```tsx
-import { createRouter, defineRoutes, Link, RouterView } from '@tarsier/router';
+import { createRouter, defineRoutes, Link, RouterView } from '@jobet1995/router';
 import Home from './pages/Home.trs';
 import Post from './pages/Post.trs';
 
@@ -62,5 +62,5 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/core`
-- `@tarsier/runtime-dom`
+- `@jobet1995/core`
+- `@jobet1995/runtime-dom`

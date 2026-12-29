@@ -1,5 +1,5 @@
-// Router factory backed by fine-grained reactivity from @tarsier/reactivity.
-import { createSignal } from '@tarsier/reactivity';
+// Router factory backed by fine-grained reactivity from @jobet1995/reactivity.
+import { createSignal } from '@jobet1995/reactivity';
 import type { NavigationGuard } from '../navigation/guards.js';
 import type { HistoryAdapter } from '../navigation/history.js';
 import { createHistoryAdapter } from '../navigation/history.js';

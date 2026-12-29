@@ -1,6 +1,6 @@
-import { createApp, createContext, onCleanup, onMount, useContext } from '@tarsier/core';
-import { Fragment, jsx, jsxs } from '@tarsier/core/jsx-runtime';
-import { batch, createSignal } from '@tarsier/reactivity';
+import { createApp, createContext, onCleanup, onMount, useContext } from '@jobet1995/core';
+import { Fragment, jsx, jsxs } from '@jobet1995/core/jsx-runtime';
+import { batch, createSignal } from '@jobet1995/reactivity';
 import { describe, expect, it, vi } from 'vitest';
 import { createRenderer, insert, mount, unmount } from '../src/index.js';
 

@@ -1,4 +1,4 @@
-// Public type re-exports for @tarsier/server.
+// Public type re-exports for @jobet1995/server.
 
 export type { GraphQLHandler, GraphQLHandlerOptions } from '../graphql/graphql-types.js';
 export type {

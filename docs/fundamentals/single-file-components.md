@@ -7,7 +7,7 @@ title: Single-file components
 ::: tip Status: implemented
 `.trs` — short for Tarsier — is Tarsier.js's own single-file component extension: code-first,
 minimal, and deliberately **not** a Vue-style template/script/style split. `parseSfc()` and
-`compileSfc()` in `@tarsier/compiler` compile `.trs` files, and the Vite plugin handles `.trs`
+`compileSfc()` in `@jobet1995/compiler` compile `.trs` files, and the Vite plugin handles `.trs`
 imports (including virtual CSS imports) in development and builds.
 :::
 
@@ -26,7 +26,7 @@ What you already know from TypeScript and JSX is all you need.
 ## Anatomy
 
 ```text
-import { createSignal } from '@tarsier/reactivity';
+import { createSignal } from '@jobet1995/reactivity';
 
 export default function Counter() {
   const [count, setCount] = createSignal(0);
@@ -68,7 +68,7 @@ Everything before `@style` is a normal TypeScript module with JSX. Everything af
    Note that inside a `.trs` file these lines belong at the top of the file, before `@style`.
 
 3. **No new template language.** JSX is the only markup syntax, using the same automatic runtime
-   (`jsxImportSource: "@tarsier/core"`) and the same `JSX` types as `.tsx` files. Conditionals and
+   (`jsxImportSource: "@jobet1995/core"`) and the same `JSX` types as `.tsx` files. Conditionals and
    lists are ordinary JavaScript expressions and array methods.
 4. **One optional `@style` section.** It must be the last thing in the file, start at column 0 on
    its own line, and appear at most once.
@@ -105,7 +105,7 @@ everything else that a single-file format usually adds.
 | `parseSfc(source, fileName?)`  | function | Splits the optional trailing `@style` section and returns `SfcDescriptor` (`fileName`, `code`, `style`).                    |
 | `compileSfc(source, options?)` | function | Compiles the component module, optional CSS, descriptor, and source map into `SfcCompileResult`. Requires a default export. |
 
-Types exported from `@tarsier/compiler`: `SfcDescriptor` (`code`, `style`, `fileName`),
+Types exported from `@jobet1995/compiler`: `SfcDescriptor` (`code`, `style`, `fileName`),
 `SfcStyleBlock` (`content`, `mode`, `loc`), `SfcStyleMode` (`"scoped" | "global"`),
 `SfcSourceLocation`, `SfcCompileOptions`, and `SfcCompileResult` (`code`, `css`, `descriptor`,
 `map?`).
@@ -118,7 +118,7 @@ Types exported from `@tarsier/compiler`: `SfcDescriptor` (`code`, `style`, `file
 style }` with source offsets for the CSS content.
 2. `compileSfc(source, options?)` validates that the module has a default export.
 3. The TypeScript compiler API erases types and compiles JSX with the automatic runtime
-   (`jsxImportSource` defaults to `@tarsier/core`; `dev: true` emits `jsxDEV`). Dynamic expressions in
+   (`jsxImportSource` defaults to `@jobet1995/core`; `dev: true` emits `jsxDEV`). Dynamic expressions in
    intrinsic JSX are wrapped in reactive thunks so the DOM renderer can update them individually.
 4. For scoped styles, intrinsic JSX elements receive `data-tarsier-scope="<scopeId>"` and selectors
    are rewritten to `[data-tarsier-scope="<scopeId>"]` (before pseudo-elements). Nested at-rules such
@@ -127,7 +127,7 @@ style }` with source offsets for the CSS content.
 global` is emitted unchanged.
 5. `compileSfc` returns `{ code, css, descriptor, map? }`: the compiled ESM module, CSS or `null`,
    the parsed descriptor, and the parsed source map.
-6. The Vite plugin (`@tarsier/compiler/vite`) compiles `.trs` imports through `compileSfc`, appends a
+6. The Vite plugin (`@jobet1995/compiler/vite`) compiles `.trs` imports through `compileSfc`, appends a
    virtual `?tarsier-style.css` import when CSS is present, and serves that CSS from memory. It also
    compiles `.trx`, `.tsx`, and `.trc` modules. See the [Compiler API](/api/compiler) for options and
    details.
@@ -163,7 +163,7 @@ See [File types](/guide/file-types) for the full extension family and its toolin
   `source.trx` handles `.trx` modules (embedded TSX), `source.trm` handles `.trm` Markdown (YAML
   frontmatter + Markdown), and `source.trc` handles `.trc` config (embedded TypeScript). The
   `tarsier.injection` and `tarsier.export-injection` grammars layer Tarsier scopes onto import and
-  re-export specifiers (`@tarsier/*`, `*.trs`/`*.trx`) across `.ts`, `.tsx`, `.trs`, `.trx`, and
+  re-export specifiers (`@jobet1995/*`, `*.trs`/`*.trx`) across `.ts`, `.tsx`, `.trs`, `.trx`, and
   `.trc` without replacing VS Code's built-in TypeScript/TSX syntax. Language configuration covers
   brackets, comments, and folding.
 - **Try it:** Extensions view → `...` → **Install Extension from Location…** → select

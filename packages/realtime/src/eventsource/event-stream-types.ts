@@ -1,5 +1,5 @@
 // Public types for the reactive Server-Sent Events stream client.
-import type { Accessor } from '@tarsier/reactivity';
+import type { Accessor } from '@jobet1995/reactivity';
 import type { ConnectionStatus } from '../realtime/realtime-types.js';
 
 /** Options for `createEventStream`. */

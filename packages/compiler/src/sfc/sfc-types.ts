@@ -5,7 +5,7 @@
 // component, optionally followed by one trailing `@style` section holding CSS.
 // Styles are scoped to the component by default; `@style global` opts out.
 //
-//   import { createSignal } from '@tarsier/reactivity';
+//   import { createSignal } from '@jobet1995/reactivity';
 //
 //   export default function Counter() {
 //     const [count, setCount] = createSignal(0);
@@ -51,7 +51,7 @@ export interface SfcCompileOptions {
   readonly dev?: boolean;
   /** Scope id for scoped styles. Generated when omitted. */
   readonly scopeId?: string;
-  /** JSX import source. Defaults to "@tarsier/core". */
+  /** JSX import source. Defaults to "@jobet1995/core". */
   readonly jsxImportSource?: string;
 }
 

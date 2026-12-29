@@ -5,10 +5,10 @@ title: Context
 # Context
 
 Context passes values through the component tree without prop drilling. `createContext` and
-`useContext` are exported from `@tarsier/core`:
+`useContext` are exported from `@jobet1995/core`:
 
 ```ts
-import { createContext, useContext } from '@tarsier/core';
+import { createContext, useContext } from '@jobet1995/core';
 
 const Theme = createContext('light');
 ```
@@ -46,8 +46,8 @@ Context carries ordinary values. To share reactive state, pass a signal accessor
 another reactive getter as the value and call it where needed:
 
 ```tsx
-import { createContext, useContext } from '@tarsier/core';
-import { createSignal, type Accessor } from '@tarsier/reactivity';
+import { createContext, useContext } from '@jobet1995/core';
+import { createSignal, type Accessor } from '@jobet1995/reactivity';
 
 const Theme = createContext<Accessor<'light' | 'dark'>>(() => 'light');
 

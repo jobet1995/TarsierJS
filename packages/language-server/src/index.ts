@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/language-server.
+// Public entry point for @jobet1995/language-server.
 //
 // Editor tooling facade for `.trs`, `.trx`, `.trc`, `.tsx`, and Markdown
 // documents with diagnostics, completions, symbols, and go-to-definition.

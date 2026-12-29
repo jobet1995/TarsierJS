@@ -1,6 +1,6 @@
 // Context example: provide a reactive theme accessor through context.
-import type { JSX } from '@tarsier/core/jsx-runtime';
-import { createSignal } from '@tarsier/reactivity';
+import type { JSX } from '@jobet1995/core/jsx-runtime';
+import { createSignal } from '@jobet1995/reactivity';
 import ThemedPanel from './components/ThemedPanel.trs';
 import { ThemeContext, type ThemeName } from './theme';
 

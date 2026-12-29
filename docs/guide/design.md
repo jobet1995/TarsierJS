@@ -10,18 +10,18 @@ complete application stack without copying the programming model of any other fr
 
 ## The Tarsier way
 
-| Principle                                 | What it means in practice                                                                                                                                                                                                                |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **One reactive model everywhere**         | Signals and ownership are the single mental model. The DOM renderer, forms, i18n, stores, realtime, head, and devtools all read and write the same reactive primitives. No separate state library and no dual reactivity systems.        |
-| **Direct DOM, never a virtual DOM**       | Bindings subscribe to the exact signals they read and update only the affected DOM nodes. There is no virtual DOM tree to diff and no dependency-array tuning.                                                                           |
-| **Code-first `.trs` files**               | A single-file component is a TypeScript + JSX module with one optional trailing `@style` section. No `<template>` language, no `<script setup>`, no `defineProps` macros, no directive prefixes.                                         |
-| **JSX is the only markup**                | Components in `.tsx` and `.trs` share the same syntax, the same typed intrinsic elements, and the same automatic runtime. There is no second template DSL to learn.                                                                      |
-| **Content is first-class**                | The framework ships a CMS-like, file-based content layer: Markdown files in collections with frontmatter, typed schemas, typed queries, and a search index — no external CMS required.                                                   |
-| **Full-stack type continuity**            | Typed content entries, form values, i18n messages, route params, REST/GraphQL clients, server routes, and head descriptors all flow through TypeScript. Public APIs are explicit functions and plain objects.                            |
-| **Platform-neutral core + thin adapters** | Core, compiler, content, data, forms, i18n, head, server, store, realtime, and auth logic avoid DOM/Node globals. Host-specific code lives in adapters (`@tarsier/runtime-dom`, `@tarsier/adapters/node`, `@tarsier/adapters/fetch`).    |
-| **Complete, but modular**                 | Every capability is its own small ESM package. Start with `@tarsier/reactivity` + `@tarsier/core` + `@tarsier/runtime-dom` and add routing, content, forms, auth, UI, PWA, and so on only when needed. Only the foundation is mandatory. |
-| **No hidden magic**                       | No decorators, no code-generation macros, no implicit file-system routing, no implicit env loading, and no `any` in public APIs. Files and functions do what their names say.                                                            |
-| **Honest by construction**                | APIs do not return fake data, documentation distinguishes implemented features from planned ones, and tests prove behavior rather than only asserting scaffolding.                                                                       |
+| Principle                                 | What it means in practice                                                                                                                                                                                                                      |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **One reactive model everywhere**         | Signals and ownership are the single mental model. The DOM renderer, forms, i18n, stores, realtime, head, and devtools all read and write the same reactive primitives. No separate state library and no dual reactivity systems.              |
+| **Direct DOM, never a virtual DOM**       | Bindings subscribe to the exact signals they read and update only the affected DOM nodes. There is no virtual DOM tree to diff and no dependency-array tuning.                                                                                 |
+| **Code-first `.trs` files**               | A single-file component is a TypeScript + JSX module with one optional trailing `@style` section. No `<template>` language, no `<script setup>`, no `defineProps` macros, no directive prefixes.                                               |
+| **JSX is the only markup**                | Components in `.tsx` and `.trs` share the same syntax, the same typed intrinsic elements, and the same automatic runtime. There is no second template DSL to learn.                                                                            |
+| **Content is first-class**                | The framework ships a CMS-like, file-based content layer: Markdown files in collections with frontmatter, typed schemas, typed queries, and a search index — no external CMS required.                                                         |
+| **Full-stack type continuity**            | Typed content entries, form values, i18n messages, route params, REST/GraphQL clients, server routes, and head descriptors all flow through TypeScript. Public APIs are explicit functions and plain objects.                                  |
+| **Platform-neutral core + thin adapters** | Core, compiler, content, data, forms, i18n, head, server, store, realtime, and auth logic avoid DOM/Node globals. Host-specific code lives in adapters (`@jobet1995/runtime-dom`, `@jobet1995/adapters/node`, `@jobet1995/adapters/fetch`).    |
+| **Complete, but modular**                 | Every capability is its own small ESM package. Start with `@jobet1995/reactivity` + `@jobet1995/core` + `@jobet1995/runtime-dom` and add routing, content, forms, auth, UI, PWA, and so on only when needed. Only the foundation is mandatory. |
+| **No hidden magic**                       | No decorators, no code-generation macros, no implicit file-system routing, no implicit env loading, and no `any` in public APIs. Files and functions do what their names say.                                                                  |
+| **Honest by construction**                | APIs do not return fake data, documentation distinguishes implemented features from planned ones, and tests prove behavior rather than only asserting scaffolding.                                                                             |
 
 ## Compared with typical framework models
 
@@ -34,7 +34,7 @@ complete application stack without copying the programming model of any other fr
 | Props                 | Runtime prop objects or macros   | `defineProps`-style macros                                  | Typed function parameters                                                                                                              |
 | Content               | Separate CMS or plugin           | Content module or external integration                      | Built-in Markdown collections + typed queries + search                                                                                 |
 | Data                  | Fetch/query library of choice    | `$fetch` / GraphQL modules                                  | Typed REST + GraphQL clients with shared request cache                                                                                 |
-| Server                | API routes tied to a host        | Server routes tied to a plugin                              | Platform-neutral `@tarsier/server` + tiny Node/Fetch adapters                                                                          |
+| Server                | API routes tied to a host        | Server routes tied to a plugin                              | Platform-neutral `@jobet1995/server` + tiny Node/Fetch adapters                                                                        |
 | Extras                | Add-on libraries                 | Provider ecosystem                                          | Optional official modules: forms, i18n, head, auth, store, realtime, config, UI, motion, image, PWA, search, adapters, language server |
 | Styling               | CSS-in-JS or separate CSS files  | Scoped `<style>` blocks                                     | Optional `@style` section in `.trs`, scoped by default                                                                                 |
 
@@ -43,7 +43,7 @@ complete application stack without copying the programming model of any other fr
 - No virtual DOM, no template DSL, no decorators, no compiler macros.
 - No bundled database driver/ORM — sessions and data access are injected through explicit interfaces
   and stores.
-- No bundled visual design system — `@tarsier/ui` is headless and unstyled on purpose.
+- No bundled visual design system — `@jobet1995/ui` is headless and unstyled on purpose.
 - No mandatory directory conventions beyond `.trs` files and content collections; the CLI scaffolds a
   structure, it does not require one.
 - No runtime image service or external CMS dependency; content and images are built locally.

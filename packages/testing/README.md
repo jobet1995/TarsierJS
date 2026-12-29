@@ -1,4 +1,4 @@
-# @tarsier/testing
+# @jobet1995/testing
 
 > Component and application testing helpers for Happy DOM (and other DOM) environments.
 
@@ -23,7 +23,7 @@ normalizes whitespace and supports exact strings or regular expressions; role qu
 
 ```tsx
 import { afterEach, expect, test } from 'vitest';
-import { cleanup, click, render, screen } from '@tarsier/testing';
+import { cleanup, click, render, screen } from '@jobet1995/testing';
 import { Counter } from './Counter.trs';
 
 afterEach(cleanup);
@@ -35,7 +35,7 @@ test('increments the counter', () => {
 });
 ```
 
-`@tarsier/testing` carries no runtime dependency on Vitest; `TarsierMatchers` describes optional
+`@jobet1995/testing` carries no runtime dependency on Vitest; `TarsierMatchers` describes optional
 `expect.extend` matcher types for test suites that register them.
 
 ## Scripts
@@ -50,5 +50,5 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/core`
-- `@tarsier/runtime-dom`
+- `@jobet1995/core`
+- `@jobet1995/runtime-dom`

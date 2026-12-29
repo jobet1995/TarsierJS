@@ -4,11 +4,11 @@ title: Signals
 
 # Signals
 
-Signals are fine-grained reactive state. `createSignal` from `@tarsier/reactivity` returns a
+Signals are fine-grained reactive state. `createSignal` from `@jobet1995/reactivity` returns a
 readable getter and a writable setter:
 
 ```ts
-import { createSignal } from '@tarsier/reactivity';
+import { createSignal } from '@jobet1995/reactivity';
 
 const [count, setCount] = createSignal(0);
 

@@ -1,6 +1,6 @@
 {
   "name": "@tarsier-examples/forms",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Forms example application for Tarsier.js.",
   "type": "module",
@@ -12,13 +12,13 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@tarsier/core": "*",
-    "@tarsier/forms": "*",
-    "@tarsier/reactivity": "*",
-    "@tarsier/runtime-dom": "*"
+    "@jobet1995/core": "*",
+    "@jobet1995/forms": "*",
+    "@jobet1995/reactivity": "*",
+    "@jobet1995/runtime-dom": "*"
   },
   "devDependencies": {
-    "@tarsier/compiler": "*",
+    "@jobet1995/compiler": "*",
     "typescript": "~6.0.3",
     "vite": "^8.4.6"
   }

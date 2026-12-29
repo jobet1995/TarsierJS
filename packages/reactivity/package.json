@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/reactivity",
+  "name": "@jobet1995/reactivity",
   "version": "0.1.0",
   "description": "Fine-grained reactive primitives, dependency tracking, ownership, and cleanup for Tarsier.js.",
   "license": "MIT",

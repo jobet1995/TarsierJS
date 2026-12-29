@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { createSignal } from '@tarsier/reactivity';
+import { createSignal } from '@jobet1995/reactivity';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   clearComponentTree,

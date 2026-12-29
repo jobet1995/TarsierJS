@@ -1,9 +1,9 @@
-// Public entry point for @tarsier/compiler.
+// Public entry point for @jobet1995/compiler.
 //
 // Parsing, transforms, analysis, and code generation on top of the TypeScript
 // compiler API, including `.trs` single-file components (parseSfc /
 // compileSfc). The Vite plugin is exposed separately through the
-// `@tarsier/compiler/vite` subpath.
+// `@jobet1995/compiler/vite` subpath.
 export { parseSourceFile } from './parser/parser.js';
 export { parseSfc } from './sfc/parse-sfc.js';
 export { compileSfc } from './sfc/compile-sfc.js';

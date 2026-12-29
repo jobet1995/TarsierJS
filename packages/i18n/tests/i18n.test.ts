@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { createEffect, createRoot } from '@tarsier/reactivity';
+import { createEffect, createRoot } from '@jobet1995/reactivity';
 import { describe, expect, it } from 'vitest';
 import { createI18n } from '../src/index.js';
 
@@ -13,7 +13,7 @@ const options = {
 };
 
 describe('createI18n', () => {
-  it('exposes a reactive locale accessor backed by @tarsier/reactivity', () => {
+  it('exposes a reactive locale accessor backed by @jobet1995/reactivity', () => {
     const i18n = createI18n(options);
 
     createRoot((dispose) => {

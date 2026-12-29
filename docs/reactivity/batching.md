@@ -10,7 +10,7 @@ title: Batching
 callback's result:
 
 ```ts
-import { batch, createEffect, createRoot, createSignal } from '@tarsier/reactivity';
+import { batch, createEffect, createRoot, createSignal } from '@jobet1995/reactivity';
 
 const [first, setFirst] = createSignal(0);
 const [second, setSecond] = createSignal(0);
@@ -42,7 +42,7 @@ createRoot(() => {
 `untrack(fn)` runs `fn` with dependency tracking suspended and returns its result:
 
 ```ts
-import { createEffect, createSignal, untrack } from '@tarsier/reactivity';
+import { createEffect, createSignal, untrack } from '@jobet1995/reactivity';
 
 const [tracked, setTracked] = createSignal(0);
 const [ignored, setIgnored] = createSignal(0);
@@ -57,4 +57,4 @@ Reads inside `untrack` do not subscribe the active effect or memo. The previous 
 restored afterwards.
 
 Memos and effects are processed by the internal synchronous scheduler; `batch` and `untrack` are the
-public scheduling APIs exported from `@tarsier/reactivity`.
+public scheduling APIs exported from `@jobet1995/reactivity`.

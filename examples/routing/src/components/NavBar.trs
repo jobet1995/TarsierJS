@@ -1,4 +1,4 @@
-import { Link } from '@tarsier/router';
+import { Link } from '@jobet1995/router';
 
 export default function NavBar() {
   return (

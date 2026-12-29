@@ -5,7 +5,7 @@ title: JSX
 # JSX
 
 Tarsier.js uses JSX with the automatic runtime. JSX compiles to element descriptors that
-`@tarsier/runtime-dom` renders directly to DOM nodes and `@tarsier/server-renderer` renders to HTML.
+`@jobet1995/runtime-dom` renders directly to DOM nodes and `@jobet1995/server-renderer` renders to HTML.
 
 ## Configuration
 
@@ -15,17 +15,17 @@ Tarsier.js uses the automatic JSX runtime:
 {
   "compilerOptions": {
     "jsx": "react-jsx",
-    "jsxImportSource": "@tarsier/core"
+    "jsxImportSource": "@jobet1995/core"
   }
 }
 ```
 
 That resolves to two package subpaths:
 
-| Subpath                         | Exports                                    |
-| ------------------------------- | ------------------------------------------ |
-| `@tarsier/core/jsx-runtime`     | `jsx`, `jsxs`, `Fragment`, `JSX` namespace |
-| `@tarsier/core/jsx-dev-runtime` | `jsxDEV`, `Fragment`, `JSX` namespace      |
+| Subpath                           | Exports                                    |
+| --------------------------------- | ------------------------------------------ |
+| `@jobet1995/core/jsx-runtime`     | `jsx`, `jsxs`, `Fragment`, `JSX` namespace |
+| `@jobet1995/core/jsx-dev-runtime` | `jsxDEV`, `Fragment`, `JSX` namespace      |
 
 `jsx(type, props, key?)` and `jsxs(type, props, key?)` create the same element descriptor object:
 `{ $$typeof: Symbol.for("tarsier.element"), type, props, key }`. `key` comes from the third argument
@@ -62,12 +62,12 @@ SFC compilation rules.
 
 ## Scoped JSX namespace
 
-The `JSX` namespace is exported from `@tarsier/core/jsx-runtime` rather than declared globally. This
+The `JSX` namespace is exported from `@jobet1995/core/jsx-runtime` rather than declared globally. This
 lets Tarsier.js JSX types coexist with other JSX libraries in the same project. Import it explicitly
 when naming element types:
 
 ```ts
-import type { JSX } from '@tarsier/core/jsx-runtime';
+import type { JSX } from '@jobet1995/core/jsx-runtime';
 
 type ButtonElement = JSX.Element;
 ```

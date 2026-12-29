@@ -1,6 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import type { ComponentChildren } from '@tarsier/core';
-import type { JSX } from '@tarsier/core/jsx-runtime';
+import type { ComponentChildren } from '@jobet1995/core';
+import type { JSX } from '@jobet1995/core/jsx-runtime';
 
 describe('JSX types', () => {
   it('maps HTML intrinsic elements to typed attributes', () => {

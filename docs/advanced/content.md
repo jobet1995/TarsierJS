@@ -50,7 +50,7 @@ Markdown body...
 Collections are declared in code with an optional schema for frontmatter:
 
 ```ts
-import { defineCollection, getCollection, loadContent } from '@tarsier/content';
+import { defineCollection, getCollection, loadContent } from '@jobet1995/content';
 
 interface PostData {
   readonly title: string;
@@ -109,7 +109,7 @@ false` disables strikethrough/tables. There is no MDX/JSX compiler: component-li
    browser-side search.
 
 ```ts
-import { buildSearchIndex, restoreSearchIndex } from '@tarsier/content';
+import { buildSearchIndex, restoreSearchIndex } from '@jobet1995/content';
 
 const index = await buildSearchIndex(content, { collections: ['posts'] });
 const serialized = index.serialize(); // JSON string for static hosting

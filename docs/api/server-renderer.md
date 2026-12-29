@@ -2,10 +2,10 @@
 title: Server Renderer API
 ---
 
-# `@tarsier/server-renderer` API
+# `@jobet1995/server-renderer` API
 
 Platform-neutral server-side rendering, HTML escaping, state serialization, and hydration. The
-package depends only on `@tarsier/core` and is type-checked without the `DOM` library.
+package depends only on `@jobet1995/core` and is type-checked without the `DOM` library.
 
 ## Exports
 
@@ -26,7 +26,7 @@ package depends only on `@tarsier/core` and is type-checked without the `DOM` li
 ## Usage
 
 ```tsx
-import { renderToString, serializeState } from '@tarsier/server-renderer';
+import { renderToString, serializeState } from '@jobet1995/server-renderer';
 
 const html = renderToString(App);
 const page = `<!doctype html><html><body><div id="root">${html}</div>
@@ -34,17 +34,17 @@ const page = `<!doctype html><html><body><div id="root">${html}</div>
 ```
 
 ```ts
-import { renderToStream } from '@tarsier/server-renderer';
+import { renderToStream } from '@jobet1995/server-renderer';
 
 for await (const chunk of renderToStream(App)) {
   response.write(chunk);
 }
 ```
 
-Client hydration (after `@tarsier/runtime-dom` is loaded):
+Client hydration (after `@jobet1995/runtime-dom` is loaded):
 
 ```ts
-import { hydrate } from '@tarsier/server-renderer';
+import { hydrate } from '@jobet1995/server-renderer';
 
 const handle = hydrate(App, document.getElementById('root')!, {
   onMismatch: (mismatch) => console.warn(mismatch.path, mismatch.expected, mismatch.actual),
@@ -60,7 +60,7 @@ const handle = hydrate(App, document.getElementById('root')!, {
 - `escapeHtml` escapes the five HTML-sensitive characters. `serializeState` escapes `<`, `>`, `&`,
   U+2028, and U+2029 so JSON can be embedded in a script; `JSON.stringify` returning `undefined`
   becomes `null`.
-- `hydrate` requires `@tarsier/runtime-dom` to have registered the global hydration hook
+- `hydrate` requires `@jobet1995/runtime-dom` to have registered the global hydration hook
   (`Symbol.for('tarsier.hydrate')`); otherwise it throws. It compares the existing container markup
   with a client preview render, reports mismatches via `onMismatch`, and fails fast (throwing on the
   first mismatch) unless `recover: true`. Either way, after comparison it replaces the container

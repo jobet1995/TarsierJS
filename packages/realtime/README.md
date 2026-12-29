@@ -1,4 +1,4 @@
-# @tarsier/realtime
+# @jobet1995/realtime
 
 > Reactive WebSocket and Server-Sent Events clients built on Tarsier.js signals.
 
@@ -17,7 +17,7 @@ Types: `RealtimeClient`, `RealtimeClientOptions`, `RealtimeMessage`, `Connection
 ## Usage
 
 ```ts
-import { createEventStream, createRealtimeClient } from '@tarsier/realtime';
+import { createEventStream, createRealtimeClient } from '@jobet1995/realtime';
 
 const client = createRealtimeClient({ url: 'wss://example.com/realtime' });
 client.status(); // Accessor<'idle' | 'connecting' | 'open' | 'reconnecting' | 'closed'>
@@ -59,4 +59,4 @@ npm test
 
 ## Dependencies
 
-- `@tarsier/reactivity`
+- `@jobet1995/reactivity`

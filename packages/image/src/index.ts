@@ -1,4 +1,4 @@
-// Public entry point for @tarsier/image.
+// Public entry point for @jobet1995/image.
 //
 // Responsive images and build-time image optimization planning.
 export { Image } from './image/image.js';

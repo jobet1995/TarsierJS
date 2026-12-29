@@ -2,7 +2,7 @@
 title: Server API
 ---
 
-# `@tarsier/server` API
+# `@jobet1995/server` API
 
 Platform-neutral REST routes, GraphQL endpoint handling, middleware, and a normalized request/
 response server abstraction.
@@ -46,9 +46,9 @@ response server abstraction.
 Use the sibling adapter packages to connect `createServer` to a real HTTP runtime:
 
 ```ts
-import { createServer } from '@tarsier/server';
-import { toNodeHandler } from '@tarsier/adapters/node';
-// or: import { toFetchHandler } from '@tarsier/adapters/fetch';
+import { createServer } from '@jobet1995/server';
+import { toNodeHandler } from '@jobet1995/adapters/node';
+// or: import { toFetchHandler } from '@jobet1995/adapters/fetch';
 
 const server = createServer({
   rest: [restRouter],

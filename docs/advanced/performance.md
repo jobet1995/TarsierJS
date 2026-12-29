@@ -17,12 +17,12 @@ design property rather than a measured claim.
 - **No virtual DOM:** the renderer creates DOM nodes directly and binds reactive values to them.
   Compiler-emitted thunks update dynamic attributes and children in place while preserving
   unaffected DOM node identity.
-- **Compiler-assisted:** `@tarsier/compiler` classifies JSX attributes and children conservatively
+- **Compiler-assisted:** `@jobet1995/compiler` classifies JSX attributes and children conservatively
   with `isDynamicExpression` and wraps dynamic intrinsic expressions in fine-grained bindings, so
   component functions do not need to re-run on every state change.
 - **Small reactive core:** signals, effects, memos, ownership, and batching are dependency-light
   TypeScript with no runtime dependencies.
-- **Opt-in devtools:** `@tarsier/devtools` is a separate package so inspection code can be left out
+- **Opt-in devtools:** `@jobet1995/devtools` is a separate package so inspection code can be left out
   of production builds.
 
 ## Current state

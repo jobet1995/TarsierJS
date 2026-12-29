@@ -30,7 +30,7 @@ export interface FormOptions<TValues extends object> {
   readonly onSubmit?: (values: TValues) => void | Promise<void>;
 }
 
-/** Typed form controller. Reads are reactive through `@tarsier/reactivity`. */
+/** Typed form controller. Reads are reactive through `@jobet1995/reactivity`. */
 export interface Form<TValues extends object> {
   /** Reactive read of all current values. */
   values(): TValues;

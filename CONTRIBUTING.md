@@ -17,7 +17,7 @@ By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md
 - Node.js `^22.22.0 || ^24.0.0 || >=26.0.0`
 - npm `>=10.9.3`
 - Use **npm** only for this repository (one `package-lock.json`). Do not add pnpm, Yarn, or Bun
-  lockfiles, and do not add Docker configuration. Published `@tarsier/*` packages remain installable
+  lockfiles, and do not add Docker configuration. Published `@jobet1995/*` packages remain installable
   with npm, pnpm, Yarn, Bun, and Deno (`npm:` specifiers).
 
 ## Getting started
@@ -32,23 +32,23 @@ npm run format:check
 ```
 
 `npm install` uses npm workspaces (`packages/*` and `examples/*`). Workspace packages are linked
-into `node_modules/@tarsier/*`; internal dependencies use the `"*"` range, which npm resolves to the
+into `node_modules/@jobet1995/*`; internal dependencies use the `"*"` range, which npm resolves to the
 local workspace package.
 
 ## Package layers
 
 The packages are organised into six implemented layers:
 
-- **Foundation:** `@tarsier/reactivity`, `@tarsier/core`, `@tarsier/runtime-dom`
-- **Compilation:** `@tarsier/compiler`
-- **Developer experience:** `@tarsier/testing`, `@tarsier/router`, `@tarsier/cli`,
-  `@tarsier/devtools`
-- **Server rendering, content, and data:** `@tarsier/server-renderer`, `@tarsier/content`,
-  `@tarsier/data`
-- **Application features:** `@tarsier/forms`, `@tarsier/i18n`, `@tarsier/head`, `@tarsier/server`,
-  `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`, `@tarsier/config`
-- **Ecosystem & platform:** `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, `@tarsier/pwa`,
-  `@tarsier/adapters`, `@tarsier/language-server`
+- **Foundation:** `@jobet1995/reactivity`, `@jobet1995/core`, `@jobet1995/runtime-dom`
+- **Compilation:** `@jobet1995/compiler`
+- **Developer experience:** `@jobet1995/testing`, `@jobet1995/router`, `@jobet1995/cli`,
+  `@jobet1995/devtools`
+- **Server rendering, content, and data:** `@jobet1995/server-renderer`, `@jobet1995/content`,
+  `@jobet1995/data`
+- **Application features:** `@jobet1995/forms`, `@jobet1995/i18n`, `@jobet1995/head`, `@jobet1995/server`,
+  `@jobet1995/auth`, `@jobet1995/store`, `@jobet1995/realtime`, `@jobet1995/config`
+- **Ecosystem & platform:** `@jobet1995/ui`, `@jobet1995/motion`, `@jobet1995/image`, `@jobet1995/pwa`,
+  `@jobet1995/adapters`, `@jobet1995/language-server`
 
 Keep the dependency direction from the [README](./README.md) architecture graph: lower layers must
 never import higher-level packages.
@@ -74,36 +74,36 @@ never import higher-level packages.
 - Document planned work explicitly (in package READMEs, docs pages, and the root README) and use
   `it.todo(...)` for unimplemented test plans instead of pretending a feature works.
 - Errors from public APIs should include the package and operation, for example
-  `@tarsier/forms: unknown field "email".`
+  `@jobet1995/forms: unknown field "email".`
 - Scripts in `scripts/` throw until they do real work. Release automation stays disabled until the
   packages are publishable, and packages remain at `0.1.0` until the first release.
 
 ### Architecture rules
 
-- **Dependency direction:** `@tarsier/reactivity` → `@tarsier/core` → `@tarsier/runtime-dom`.
+- **Dependency direction:** `@jobet1995/reactivity` → `@jobet1995/core` → `@jobet1995/runtime-dom`.
   Never import a higher-level package from a lower-level one.
 - **No cycles.** Check new dependencies against the graph in the README and each package README.
-- **Single ownership implementation.** `@tarsier/reactivity` owns ownership and cleanup. Core's
+- **Single ownership implementation.** `@jobet1995/reactivity` owns ownership and cleanup. Core's
   `src/ownership/index.ts` and `src/lifecycle/on-cleanup.ts` must remain re-exports (or thin
   framework adapters that delegate), never a second implementation.
 - **Core is platform-neutral.** `createApp` receives a `RendererAdapter` from `AppOptions`; core
-  must not import `@tarsier/runtime-dom` or browser-only runtime APIs.
-- **SSR is browser-free.** `@tarsier/server-renderer` depends only on `@tarsier/core` and is
+  must not import `@jobet1995/runtime-dom` or browser-only runtime APIs.
+- **SSR is browser-free.** `@jobet1995/server-renderer` depends only on `@jobet1995/core` and is
   type-checked without the `DOM` library.
-- **Content is Markdown-first and file-based.** `@tarsier/content` models content as CMS-like
+- **Content is Markdown-first and file-based.** `@jobet1995/content` models content as CMS-like
   collections of Markdown files with frontmatter. Filesystem access happens at build/server time;
   never import browser-only DOM APIs from this package.
-- **Data clients are platform-neutral.** `@tarsier/data` implements REST and GraphQL clients that
+- **Data clients are platform-neutral.** `@jobet1995/data` implements REST and GraphQL clients that
   must work in both the browser and server runtimes. Its TypeScript project omits `DOM` and Node
   types, so do not rely on browser-only or Node-only globals in public APIs.
-- **Application and ecosystem modules are platform-neutral.** `@tarsier/forms`, `@tarsier/i18n`,
-  `@tarsier/head`, `@tarsier/server`, `@tarsier/auth`, `@tarsier/store`, `@tarsier/realtime`,
-  `@tarsier/config`, `@tarsier/ui`, `@tarsier/motion`, `@tarsier/image`, and
-  `@tarsier/language-server` must not depend on DOM or Node globals in their public APIs.
-- **Host-specific code is isolated.** `@tarsier/adapters` holds Node (`./node`) and Fetch (`./fetch`)
-  adapters for `@tarsier/server` in separate subpaths; `@tarsier/pwa` is the only optional module
+- **Application and ecosystem modules are platform-neutral.** `@jobet1995/forms`, `@jobet1995/i18n`,
+  `@jobet1995/head`, `@jobet1995/server`, `@jobet1995/auth`, `@jobet1995/store`, `@jobet1995/realtime`,
+  `@jobet1995/config`, `@jobet1995/ui`, `@jobet1995/motion`, `@jobet1995/image`, and
+  `@jobet1995/language-server` must not depend on DOM or Node globals in their public APIs.
+- **Host-specific code is isolated.** `@jobet1995/adapters` holds Node (`./node`) and Fetch (`./fetch`)
+  adapters for `@jobet1995/server` in separate subpaths; `@jobet1995/pwa` is the only optional module
   that enables `DOM` types for browser registration. No other package should add browser-specific
-  dependencies. `@tarsier/auth` injects storage through `SessionStore` and never bundles a database
+  dependencies. `@jobet1995/auth` injects storage through `SessionStore` and never bundles a database
   driver.
 - **Compiler uses TypeScript.** Use the TypeScript compiler API for parsing and transforms instead
   of reimplementing a parser or type checker.
@@ -112,11 +112,11 @@ never import higher-level packages.
 ### JSX
 
 - The automatic runtime is configured with `"jsx": "react-jsx"` and
-  `"jsxImportSource": "@tarsier/core"`.
-- Runtime entry points are `@tarsier/core/jsx-runtime` and `@tarsier/core/jsx-dev-runtime`.
+  `"jsxImportSource": "@jobet1995/core"`.
+- Runtime entry points are `@jobet1995/core/jsx-runtime` and `@jobet1995/core/jsx-dev-runtime`.
 - The `JSX` namespace is module-scoped and exported from the runtime modules. Do not add `any` to
   public JSX types.
-- With `@tarsier/compiler/vite`, dynamic intrinsic attributes and children in `.trs`, `.trx`, and
+- With `@jobet1995/compiler/vite`, dynamic intrinsic attributes and children in `.trs`, `.trx`, and
   `.tsx` files compile into fine-grained reactive thunks. Dynamic component props and child
   components re-render their subtree. Keep this distinction accurate in docs and tests — plain JSX
   without the compiler re-renders components but does not auto-wrap expressions in thunks.
@@ -132,7 +132,7 @@ never import higher-level packages.
   everything after it is CSS.
 - Use `.trs` when a component benefits from co-located scoped styles (PascalCase filenames, for
   example `Counter.trs`) and `.tsx` for plain JSX components.
-- `.trs` compilation lives in `@tarsier/compiler` (`parseSfc`/`compileSfc`) and the Vite plugin.
+- `.trs` compilation lives in `@jobet1995/compiler` (`parseSfc`/`compileSfc`) and the Vite plugin.
   Add tests for parser, scoped CSS, reactive transform, and Vite integration changes.
 
 ### Tests and type tests

@@ -1,4 +1,4 @@
-# @tarsier/data
+# @jobet1995/data
 
 > Typed REST and GraphQL clients with a shared request cache for Tarsier.js applications.
 
@@ -21,7 +21,7 @@ Types include `RestClient`, `RestClientOptions`, `RestRequestOptions`, `GraphQLC
 ## Usage
 
 ```ts
-import { createGraphQLClient, createRequestCache, createRestClient } from '@tarsier/data';
+import { createGraphQLClient, createRequestCache, createRestClient } from '@jobet1995/data';
 
 const cache = createRequestCache({ ttlMs: 5000 });
 

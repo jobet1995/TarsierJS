@@ -1,5 +1,5 @@
 {
-  "name": "@tarsier/realtime",
+  "name": "@jobet1995/realtime",
   "version": "0.1.0",
   "description": "Reactive WebSocket and Server-Sent Events clients for Tarsier.js applications.",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@tarsier/reactivity": "^0.1.0"
+    "@jobet1995/reactivity": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

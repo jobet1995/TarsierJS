@@ -1,6 +1,6 @@
 // Dashboard example: reactive metrics with fine-grained updates.
-import type { JSX } from '@tarsier/core/jsx-runtime';
-import { batch, createMemo, createSignal } from '@tarsier/reactivity';
+import type { JSX } from '@jobet1995/core/jsx-runtime';
+import { batch, createMemo, createSignal } from '@jobet1995/reactivity';
 import StatCard from './components/StatCard.trs';
 
 export function App(): JSX.Element {

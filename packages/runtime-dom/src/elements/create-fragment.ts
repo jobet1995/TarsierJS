@@ -6,7 +6,7 @@ export function createFragment(document?: Document): DocumentFragment {
     (typeof globalThis.document !== 'undefined'
       ? globalThis.document
       : (() => {
-          throw new Error('@tarsier/runtime-dom: a Document is required for createFragment().');
+          throw new Error('@jobet1995/runtime-dom: a Document is required for createFragment().');
         })());
   return doc.createDocumentFragment();
 }

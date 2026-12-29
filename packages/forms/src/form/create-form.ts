@@ -1,6 +1,6 @@
-// Typed reactive form controller backed by @tarsier/reactivity signals.
-import { batch, createSignal } from '@tarsier/reactivity';
-import type { Accessor } from '@tarsier/reactivity';
+// Typed reactive form controller backed by @jobet1995/reactivity signals.
+import { batch, createSignal } from '@jobet1995/reactivity';
+import type { Accessor } from '@jobet1995/reactivity';
 import type { FieldName, FieldState, Form, FormOptions } from './form-types.js';
 import type { ValidationResult, Validator } from '../validation/validation-types.js';
 
@@ -81,7 +81,7 @@ export function createForm<TValues extends object>(options: FormOptions<TValues>
   function requireField(name: string): InternalField {
     const field = fields.get(name);
     if (field === undefined) {
-      throw new Error(`@tarsier/forms: unknown field "${name}".`);
+      throw new Error(`@jobet1995/forms: unknown field "${name}".`);
     }
     return field;
   }

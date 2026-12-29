@@ -41,10 +41,10 @@ export function defineConfig<TConfig extends object>(
       parsed = definition.parse(source);
     } catch (error) {
       if (error instanceof Error) throw error;
-      throw new Error(`@tarsier/config: configuration validation failed: ${String(error)}`);
+      throw new Error(`@jobet1995/config: configuration validation failed: ${String(error)}`);
     }
     if (!isObject(parsed)) {
-      throw new Error('@tarsier/config: parse() must return an object.');
+      throw new Error('@jobet1995/config: parse() must return an object.');
     }
     return parsed;
   }

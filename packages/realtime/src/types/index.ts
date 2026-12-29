@@ -1,4 +1,4 @@
-// Public type re-exports for @tarsier/realtime.
+// Public type re-exports for @jobet1995/realtime.
 
 export type { EventStream, EventStreamOptions } from '../eventsource/event-stream-types.js';
 export type {
