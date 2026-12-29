@@ -66,7 +66,9 @@ export default defineConfig({
     'See changes. React instantly. A TypeScript-first full-stack framework built around fine-grained reactivity and direct DOM rendering, from browser UI to server-side rendering.',
   lang: 'en-US',
   cleanUrls: true,
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
   themeConfig: {
+    logo: '/logo.svg',
     nav: [
       { text: 'Guide', link: '/guide/' },
       { text: 'Fundamentals', link: '/fundamentals/components' },

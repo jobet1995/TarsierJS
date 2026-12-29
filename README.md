@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/public/logo.svg" width="128" height="128" alt="Tarsier.js logo" />
+</p>
+
 # Tarsier.js
 
 **See changes. React instantly.**

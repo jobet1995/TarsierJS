@@ -29,6 +29,8 @@ changelogs are managed with [Changesets](https://github.com/changesets/changeset
   and GitHub Actions workflows (`ci.yml`, `test.yml`, `build.yml`, disabled `release.yml`).
 - Six placeholder example applications: `counter`, `todo`, `forms`, `context`, `routing`, and
   `dashboard`.
+- Tarsier.js logo: a hand-authored SVG tarsier emblem (`docs/public/logo.svg`) wired into the
+  VitePress nav bar and favicon and shown in the root README.
 
 ### Changed
 

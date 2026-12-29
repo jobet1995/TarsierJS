@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="tarsier-logo-title tarsier-logo-desc">
+  <title id="tarsier-logo-title">Tarsier.js logo</title>
+  <desc id="tarsier-logo-desc">A stylized Philippine tarsier with large amber eyes on a midnight navy rounded badge, with a reactive pulse line beneath its face.</desc>
+  <defs>
+    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1C2D52" />
+      <stop offset="0.55" stop-color="#0C1528" />
+      <stop offset="1" stop-color="#060A14" />
+    </linearGradient>
+    <linearGradient id="ring" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE08A" />
+      <stop offset="0.5" stop-color="#FFB020" />
+      <stop offset="1" stop-color="#C96A14" />
+    </linearGradient>
+    <linearGradient id="fur" x1="128" y1="56" x2="128" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E9AE6E" />
+      <stop offset="0.55" stop-color="#CB854B" />
+      <stop offset="1" stop-color="#9E5D30" />
+    </linearGradient>
+    <radialGradient id="ear" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#DA9860" />
+      <stop offset="1" stop-color="#9B5A2F" />
+    </radialGradient>
+    <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFB020" stop-opacity="0.26" />
+      <stop offset="0.6" stop-color="#FF8A1F" stop-opacity="0.08" />
+      <stop offset="1" stop-color="#FF8A1F" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mask" x1="128" y1="84" x2="128" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBE7C9" />
+      <stop offset="1" stop-color="#EBC391" />
+    </linearGradient>
+    <radialGradient id="iris" cx="0.42" cy="0.36" r="0.75">
+      <stop offset="0" stop-color="#FFF3BD" />
+      <stop offset="0.3" stop-color="#FFD35C" />
+      <stop offset="0.62" stop-color="#FFA51F" />
+      <stop offset="1" stop-color="#D9650A" />
+    </radialGradient>
+    <radialGradient id="pupil" cx="0.42" cy="0.36" r="0.8">
+      <stop offset="0" stop-color="#263553" />
+      <stop offset="0.55" stop-color="#0A1122" />
+      <stop offset="1" stop-color="#03060D" />
+    </radialGradient>
+    <linearGradient id="pulse" x1="82" y1="230" x2="174" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE08A" />
+      <stop offset="0.5" stop-color="#FFB020" />
+      <stop offset="1" stop-color="#FF8A1F" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app-icon badge -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)" />
+  <rect x="9.25" y="9.25" width="237.5" height="237.5" rx="54.75" fill="none" stroke="url(#ring)" stroke-opacity="0.65" stroke-width="2.5" />
+
+  <!-- Warm aura behind the tarsier -->
+  <circle cx="128" cy="130" r="96" fill="url(#aura)" />
+
+  <!-- Ears behind the head -->
+  <g stroke="#5C3419" stroke-width="2.5">
+    <g transform="rotate(-16 64 94)">
+      <ellipse cx="64" cy="94" rx="22" ry="25" fill="url(#ear)" />
+      <ellipse cx="64" cy="95" rx="11.5" ry="14" fill="#4A2915" />
+    </g>
+    <g transform="rotate(16 192 94)">
+      <ellipse cx="192" cy="94" rx="22" ry="25" fill="url(#ear)" />
+      <ellipse cx="192" cy="95" rx="11.5" ry="14" fill="#4A2915" />
+    </g>
+  </g>
+
+  <!-- Head silhouette -->
+  <path d="M128 56 C 165 56 198 82 203 124 C 207 158 190 192 161 204 C 149 209 138 210 128 210 C 118 210 107 209 95 204 C 66 192 49 158 53 124 C 58 82 91 56 128 56 Z" fill="url(#fur)" stroke="#6B3D1D" stroke-width="2.5" />
+  <path d="M82 89 C 94 73 111 66 128 66 C 145 66 162 73 174 89 C 160 79 145 76 128 76 C 111 76 96 79 82 89 Z" fill="#F6CE9B" opacity="0.35" />
+
+  <!-- Pale facial mask: eye rings and muzzle -->
+  <g fill="url(#mask)">
+    <circle cx="93" cy="124" r="39" />
+    <circle cx="163" cy="124" r="39" />
+    <ellipse cx="128" cy="169" rx="37" ry="27" />
+  </g>
+
+  <!-- Oversized amber eyes -->
+  <g>
+    <circle cx="93" cy="124" r="34" fill="#291711" />
+    <circle cx="93" cy="124" r="29" fill="url(#iris)" />
+    <circle cx="93" cy="124" r="29" fill="none" stroke="#A8560A" stroke-opacity="0.6" stroke-width="1.5" />
+    <circle cx="93" cy="124" r="17.5" fill="url(#pupil)" />
+    <circle cx="84" cy="114" r="6.2" fill="#FFFFFF" />
+    <circle cx="102" cy="133" r="2.9" fill="#FFFFFF" opacity="0.85" />
+
+    <circle cx="163" cy="124" r="34" fill="#291711" />
+    <circle cx="163" cy="124" r="29" fill="url(#iris)" />
+    <circle cx="163" cy="124" r="29" fill="none" stroke="#A8560A" stroke-opacity="0.6" stroke-width="1.5" />
+    <circle cx="163" cy="124" r="17.5" fill="url(#pupil)" />
+    <circle cx="154" cy="114" r="6.2" fill="#FFFFFF" />
+    <circle cx="172" cy="133" r="2.9" fill="#FFFFFF" opacity="0.85" />
+  </g>
+
+  <!-- Nose and gentle mouth -->
+  <path d="M128 154 C 133 154 138 157 138 162 C 138 167 132 171 128 174 C 124 171 118 167 118 162 C 118 157 123 154 128 154 Z" fill="#3A2115" />
+  <ellipse cx="124.5" cy="159" rx="2.8" ry="1.9" fill="#FFFFFF" opacity="0.32" transform="rotate(-24 124.5 159)" />
+  <path d="M128 173 C 124 180 116 181 111 176 M128 173 C 132 180 140 181 145 176" fill="none" stroke="#4A2B1A" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Reactive pulse: "See changes. React instantly." -->
+  <path d="M86 230 H 104 L 111 223 L 118 237 L 126 219 L 133 230 H 170" fill="none" stroke="url(#pulse)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="82" cy="230" r="2.8" fill="#FFE08A" />
+  <circle cx="174" cy="230" r="2.8" fill="#FF8A1F" />
+</svg>
